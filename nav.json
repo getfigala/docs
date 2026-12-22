@@ -22,6 +22,7 @@
     {"page": "webhooks", "title": "Notifications and webhooks"},
     {"page": "storage", "title": "File storage"},
     {"page": "previews", "title": "Previews"},
+    {"page": "fix-failed-deploys", "title": "Fix failed deploys"},
     {"page": "sites", "title": "Figala Sites"}
   ] },
   { "title": "Reference", "ui": "section_reference", "items": [
