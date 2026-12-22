@@ -5,7 +5,7 @@ description: Every command and option of the figala CLI, with the exit codes and
 
 # CLI reference
 
-The `figala` command, version 0.2.0. It is the same for people and for AI agents: with `--json` (the default
+The `figala` command, version 0.2.1. It is the same for people and for AI agents: with `--json` (the default
 when an agent runs it) the result is JSON on stdout, messages go to stderr, and it never prompts without a person at a
 terminal. `figala help --json` prints this page as JSON.
 
