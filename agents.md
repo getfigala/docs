@@ -1,0 +1,152 @@
+---
+description: Connect Claude Code, Codex, Cursor, VS Code, GitHub Copilot, claude.ai or any other agent to Figala, with the MCP server, the CLI or the plugin.
+updated: 2026-11-20
+nav: Connect your agent
+---
+
+# Connect your agent
+
+Your agent works with Figala in one of three ways. Use one of them; do not add two servers under the same name.
+
+| Way | What it can deploy | Signs in with |
+|---|---|---|
+| **Local MCP server** (`figala mcp`, part of the CLI) | the folder on your computer, repositories, templates | a link the agent gives you (device code), or `FIGALA_TOKEN` |
+| **Hosted MCP server** (`https://mcp.figala.dev/mcp`) | repositories and templates; it cannot see your computer | OAuth in the browser, when the agent connects |
+| **CLI only** (`npx figala … --json`) | everything the local server can | the same as the local server |
+
+The tools are the same on both servers ([MCP reference](mcp.md)); the commands are in the [CLI reference](cli.md).
+
+## The local MCP server
+
+Install the CLI (Node.js 22 or newer), then add the server:
+
+```bash
+npm i -g figala
+```
+
+Without Node.js: `curl -fsSL https://figala.dev/install.sh | sh` (Linux and macOS; on Alpine and other musl systems
+run `apk add libstdc++ libgcc` first).
+
+<!-- tabs -->
+
+#### Claude Code
+
+```bash
+claude mcp add --scope user figala -- figala mcp
+```
+
+#### Codex
+
+```bash
+codex mcp add figala -- figala mcp
+```
+
+#### Cursor
+
+```json ~/.cursor/mcp.json
+{ "mcpServers": { "figala": { "command": "figala", "args": ["mcp"] } } }
+```
+
+#### VS Code
+
+```bash
+code --add-mcp '{"name":"figala","type":"stdio","command":"figala","args":["mcp"]}'
+```
+
+The same in a workspace file, `.vscode/mcp.json`:
+`{ "servers": { "figala": { "type": "stdio", "command": "figala", "args": ["mcp"] } } }`.
+
+<!-- /tabs -->
+
+Check it: ask the agent to call `whoami`. A result means the setup works, even if nobody is signed in yet.
+
+## The hosted MCP server
+
+<!-- tabs -->
+
+#### Claude Code
+
+```bash
+claude mcp add --transport http --scope user figala https://mcp.figala.dev/mcp
+```
+
+#### Cursor
+
+```json ~/.cursor/mcp.json
+{ "mcpServers": { "figala": { "url": "https://mcp.figala.dev/mcp", "auth": { "CLIENT_ID": "<the Cursor client id from figala.dev/agents.md>" } } } }
+```
+
+Cursor uses a client registered in advance; its id is in `https://figala.dev/agents.md`.
+
+#### VS Code
+
+```json .vscode/mcp.json
+{ "servers": { "figala": { "type": "http", "url": "https://mcp.figala.dev/mcp" } } }
+```
+
+#### claude.ai
+
+```text
+Settings → Connectors → Add custom connector → https://mcp.figala.dev/mcp
+```
+
+<!-- /tabs -->
+
+When the agent connects, the browser asks you to sign in and to choose the organization and the access level: `read`,
+`deploy` or `admin` (`admin` includes `deploy`, `deploy` includes `read`). The token works in that organization only.
+A tool that needs a higher level fails with `auth.insufficient_scope`; reconnect and choose a higher level.
+
+## The plugin with skills
+
+The plugin adds the hosted MCP server and six Agent Skills that teach the agent the steps (deploying, claiming,
+debugging, Postgres, WordPress). Ask before you install it.
+
+| Agent | Install |
+|---|---|
+| Claude Code | `/plugin install figala --marketplace getfigala/agent` |
+| OpenAI Codex | `codex plugin marketplace add getfigala/agent`, then `codex plugin add figala@figala` |
+| GitHub Copilot CLI | `copilot plugin install getfigala/agent` |
+| any other agent | `npx skills add getfigala/agent` (the skills only; it deploys with the CLI) |
+
+The same skills are listed at `https://figala.dev/.well-known/agent-skills/index.json`.
+
+## Any other agent
+
+Give it one line:
+
+<!-- prompt -->
+
+> Read https://figala.dev/agents.md and deploy this app to Figala.
+
+<!-- /prompt -->
+
+`agents.md` tells the agent how to set itself up, sign in, deploy an app with a database and operate it. The agent
+runs `npx figala@latest <command> --json`: JSON on stdout, no prompts, and an exit code that says what to do next (`3`:
+sign-in needed, the link is in the output).
+
+## What only you can do
+
+An agent does almost everything itself. Four steps are links it gives you:
+
+- **a paid plan** (`checkout_url`), when a project needs its own domain, an app that never sleeps or more than the free
+  limits; money is never handled by an agent;
+- **connecting GitHub** (`github_connect_url`): installing the Figala Deploy GitHub App on the repository;
+- **claiming an app** deployed before sign-in (`claim_url`);
+- **the DNS records** of your own domain, at your DNS provider.
+
+Deleting a project and changing the plan are in the dashboard or the CLI, never in an MCP tool. Destructive steps
+(rollback, scaling to 0) ask you first.
+
+## In CI
+
+Create an API token in the dashboard (`fgl_…`, one organization, scope `read`, `deploy` or `admin`, at most one year)
+and set it as `FIGALA_TOKEN`. The CLI and the local MCP server read it; it is never stored. It does not work on the
+hosted MCP server.
+
+```yaml .github/workflows/deploy.yml
+- run: npx figala@latest deploy --project my-app --json
+  env:
+    FIGALA_TOKEN: ${{ secrets.FIGALA_TOKEN }}
+```
+
+With a connected repository you do not need this: every push to the branch deploys.

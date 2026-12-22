@@ -1,0 +1,41 @@
+[
+  { "title": "Get started", "ui": "section_get_started", "items": [
+    {"page": "", "title": "Deploy your first app"},
+    {"page": "agents", "title": "Connect your agent"},
+    {"page": "claim", "title": "Deploy before sign-in"},
+    {"page": "migrate", "title": "Migrate from another platform"},
+    {"page": "export", "title": "Export and switching"}
+  ] },
+  { "title": "Frameworks", "ui": "section_frameworks", "items": [
+    {"page": "frameworks", "title": "Overview", "ui": "nav_overview"},
+    {"page": "frameworks/nextjs", "title": "Next.js", "literal": true},
+    {"page": "frameworks/nuxt", "title": "Nuxt", "literal": true},
+    {"page": "frameworks/react-router", "title": "React Router", "literal": true},
+    {"page": "frameworks/nitro", "title": "Nitro", "literal": true},
+    {"page": "frameworks/astro", "title": "Astro", "literal": true}
+  ] },
+  { "title": "Guides", "ui": "section_guides", "items": [
+    {"page": "databases", "title": "Databases"},
+    {"page": "variables", "title": "Variables and secrets"},
+    {"page": "domains", "title": "Custom domains"},
+    {"page": "email", "title": "App email"},
+    {"page": "webhooks", "title": "Notifications and webhooks"},
+    {"page": "storage", "title": "File storage"},
+    {"page": "previews", "title": "Previews"},
+    {"page": "sites", "title": "Figala Sites"}
+  ] },
+  { "title": "Reference", "ui": "section_reference", "items": [
+    {"page": "figala-toml", "title": "figala.toml", "code": true, "literal": true},
+    {"page": "cli", "title": "CLI", "literal": true},
+    {"page": "api", "title": "API", "literal": true},
+    {"page": "mcp", "title": "MCP", "literal": true},
+    {"page": "errors", "title": "Error codes", "ui": "nav_error_codes"},
+    {"page": "limits", "title": "Limits"},
+    {"page": "security", "title": "Security"}
+  ] },
+  { "title": "For agents", "ui": "section_for_agents", "items": [
+    {"href": "/llms.txt", "title": "llms.txt", "code": true, "literal": true},
+    {"href": "/llms-full.txt", "title": "llms-full.txt", "code": true, "literal": true},
+    {"href": "/agents.md", "title": "agents.md", "code": true, "literal": true}
+  ] }
+]

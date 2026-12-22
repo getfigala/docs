@@ -1,0 +1,96 @@
+---
+description: Every limit of Figala in one place, honestly: the edge, the sandbox, builds, memory, databases, logs, email, names, and what Figala does not do.
+updated: 2026-12-08
+---
+
+# Limits
+
+What Figala cannot do, and the numbers your app has to fit. The limits that grow with the plan are on the
+[pricing page](https://figala.dev/pricing.md); this page lists the ones that hold everywhere, and what to do about each.
+
+## Requests (the edge)
+
+Every request goes through Cloudflare's edge and a Cloudflare Tunnel to the servers in Nuremberg.
+
+| What | Limit | What to do |
+|---|---|---|
+| Request body | 100 MB | Upload large files straight to [file storage](storage.md#large-uploads) with a presigned URL. |
+| Time to the first byte of the response | 125 seconds | Stream the response, or move the work to a [job](cli.md#figala-job) or a worker and poll. |
+| SSE and WebSocket | stay open, but send a heartbeat at least every 30 seconds | An idle connection is closed by the edge. |
+| Cookies under `figala.app` | not isolated between apps | `figala.app` is not on the Public Suffix List yet: never set a cookie on `figala.app` itself, and use your own domain for an app with sign-in or payments. |
+| The visitor's address | `CF-Connecting-IP` | The first entry of `X-Forwarded-For` is written by the visitor and can be forged. |
+
+## The sandbox
+
+Apps and builds run under gVisor, a sandbox between your code and the server's kernel.
+
+- **No raw ICMP**: `ping` does not work from an app (an uptime check over HTTP does).
+- **No Docker inside the app**, no privileged containers, no kernel modules.
+- **Outgoing connections are IPv4 only**, and ports 25, 465 and 587 are closed to the internet: send mail through
+  [app email](email.md) or a provider's HTTP API.
+- **Memory is a hard limit.** Above it the app is restarted (`deploy.oom`); the invoice never grows.
+- **Images built for musl (Alpine) are slower** under gVisor than glibc ones (Debian, Ubuntu): prefer a glibc base image.
+
+## Builds
+
+| What | Limit |
+|---|---|
+| Machine | 2 vCPU and 2 GiB of memory per build; a build that needs more fails with `build.oom` |
+| Time | 15 minutes (`build.timeout`) |
+| Upload (`figala deploy`) | 100 MB packed, 1 GB unpacked, 100,000 files |
+| An upload waits | 24 hours for its build |
+| Build minutes and concurrent builds | with the plan |
+
+The dependency cache makes the next build faster; the first build of a project is a cold one.
+
+## Services
+
+- **Memory** is shared by the services of a project, counted as size × instances, within the plan (free 512 MB, Pro
+  1 GB, Business 4 GB, for example two instances of 2 GB). A service takes `256mb`, `512mb`, `1gb`, `2gb` or `4gb` (`size` in `figala.toml`).
+- **0-10 instances** per service (`replicas`). Without it, the plan decides: on Business, in the production environment,
+  a web, static or image service without a volume runs **2 instances on separate machines**; everything else runs 1
+  (previews, workers, crons, services with a volume, every other plan). `replicas = 1` runs one. A service with a volume
+  has one instance, and a new version replaces it with a short stop.
+- **Cron** schedules are five fields, in UTC.
+- **One-off jobs**: at most three at a time per project, each at most an hour.
+- **One region**: Nuremberg, Germany. There is no second region and no edge function.
+
+## Data
+
+- **One database per environment** (Postgres; MariaDB and Valkey from the Pro plan). Point-in-time restore is
+  Postgres only; MariaDB restores the last daily dump, Valkey the last hourly snapshot.
+- **Preview databases** start empty and are not backed up.
+- **Five buckets** per project.
+- **Logs** are kept 30 days; the free plan can search the last day. Above the plan's monthly log volume, one line in ten is kept
+  until the end of the month; the app keeps running.
+
+## Email
+
+Transactional only: no mailboxes, no forwarding, no newsletters or bulk mail. One recipient per message, 10 MB at
+most, and a monthly number with the plan. [App email](email.md#limits).
+
+## Names
+
+- A project's name is 3-24 characters, a service's and a database's 1-20: `[a-z0-9-]`, starting with a letter, without
+  `--`. A name is taken across Figala, since it is part of the address.
+- Names like `www`, `api`, `app`, `admin`, `status`, `mail`, `docs` are reserved; so is every service name that starts
+  with `pg-`.
+
+## Support
+
+E-mail support goes to `support@figala.dev`, from the address of your Figala account (that is how the plan is
+recognised). Pro, Studio and Agency get a reply within 1 business day, Business within 4 business hours and first in the
+queue. Business hours are Monday to Friday, 9:00-17:00 Hungarian time (Europe/Budapest), except Hungarian public holidays;
+one business day is 8 business hours. The free plan has no e-mail support: the docs and the failure explanation help
+(`figala deploy` prints it when a deployment fails; with MCP, `explain_failure`). Paid expert help is in the dashboard, next to a failed deployment.
+
+On the page of a failed deployment the dashboard can also ask an AI system why it failed. It is marked as AI, and the
+language model (Anthropic, in the United States) gets the end of the deployment's logs, the last 100 lines with your
+project's secrets removed, and the rule-based diagnosis. It answers in your language and can be wrong. One answer per
+deployment, at most 10 a month per organization without a subscription and 50 with one; the count resets on the 1st of
+the month (UTC). Agents use the rule-based `explain_failure`: they are language models themselves.
+
+## What Figala does not do
+
+GPUs and running AI models, edge functions, Windows containers, mailboxes and email forwarding, managing your DNS zone,
+and 24/7 phone support. Figala does not buy domains for you yet.
