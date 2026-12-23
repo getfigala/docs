@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Figala",
+  "description": "Documentation for the Figala app hosting platform: deploying web apps, workers and cron jobs, Postgres, custom domains, email and file storage, with the CLI, the MCP server and the API.",
+  "excludeFolders": ["i18n"],
+  "excludeFiles": ["README.md"],
+  "rules": [
+    "Deploy the current folder with `npx figala deploy`; every CLI command accepts `--json`.",
+    "Figala sets the PORT variable; the app must listen on 0.0.0.0:$PORT.",
+    "Reference a database from a service with `${{db.DATABASE_URL}}` in figala.toml.",
+    "Put database migrations in `predeploy`; they run once per deployment, before traffic switches."
+  ]
+}

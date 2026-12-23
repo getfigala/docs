@@ -32,7 +32,8 @@
     {"page": "mcp", "title": "MCP", "literal": true},
     {"page": "errors", "title": "Error codes", "ui": "nav_error_codes"},
     {"page": "limits", "title": "Limits"},
-    {"page": "security", "title": "Security"}
+    {"page": "security", "title": "Security"},
+    {"page": "support", "title": "Support"}
   ] },
   { "title": "For agents", "ui": "section_for_agents", "items": [
     {"href": "/llms.txt", "title": "llms.txt", "code": true, "literal": true},
