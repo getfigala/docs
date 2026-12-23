@@ -1,0 +1,694 @@
+{
+ "checked": "2026-12-23",
+ "pages": {
+  "hosting-with-mcp-server": {
+   "Vercel": [
+    "https://vercel.com/docs/agent-resources/vercel-mcp",
+    "https://vercel.com/changelog/vercels-mcp",
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools/deployments",
+    "https://vercel.com/changelog/vercel-mcp-can-now-deploy-code",
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools/observability",
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools/rolling-releases",
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools/environment-variables",
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools/projects"
+   ],
+   "Netlify": [
+    "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/#mcp-server-support",
+    "https://github.com/netlify/netlify-mcp",
+    "https://github.com/netlify/netlify-mcp/blob/main/src/tools/deploy-tools/deploy-site.ts",
+    "https://github.com/netlify/netlify-mcp/blob/main/src/tools/observability-tools/index.ts",
+    "https://github.com/netlify/netlify-mcp/blob/main/src/tools/extension-tools/initialize-database.ts",
+    "https://github.com/netlify/netlify-mcp/blob/main/src/tools/project-tools/manage-project-env-vars.ts"
+   ],
+   "Render": [
+    "https://render.com/changelog/render-mcp-server-is-now-generally-available",
+    "https://render.com/docs/mcp-server",
+    "https://github.com/render-oss/render-mcp-server",
+    "https://github.com/render-oss/render-mcp-server/blob/main/pkg/logs/tools.go"
+   ],
+   "Railway": [
+    "https://docs.railway.com/ai/mcp-server",
+    "https://railway.com/changelog/2026-04-17-remote-mcp",
+    "https://github.com/railwayapp/cli/blob/master/src/commands/mcp/handler.rs",
+    "https://docs.railway.com/observability/railql",
+    "https://docs.railway.com/ai/railway-agent",
+    "https://docs.railway.com/ai/agent-database-tools"
+   ],
+   "Fly.io": [
+    "https://mcp.fly.io/guide.md"
+   ],
+   "Heroku": [
+    "https://devcenter.heroku.com/articles/heroku-remote-mcp-server",
+    "https://devcenter.heroku.com/changelog-items/3302",
+    "https://devcenter.heroku.com/articles/heroku-mcp-server",
+    "https://github.com/heroku/heroku-mcp-server",
+    "https://github.com/heroku/heroku-mcp-server/blob/main/src/tools/deploy-to-heroku.ts"
+   ],
+   "Cloudflare": [
+    "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+    "https://github.com/cloudflare/mcp",
+    "https://github.com/cloudflare/api-schemas/blob/main/openapi.json"
+   ],
+   "DigitalOcean": [
+    "https://docs.digitalocean.com/reference/mcp/",
+    "https://github.com/digitalocean-labs/mcp-digitalocean/blob/main/pkg/registry/apps/apps.go",
+    "https://github.com/digitalocean-labs/mcp-digitalocean/blob/main/pkg/registry/dbaas/cluster.go",
+    "https://github.com/digitalocean-labs/mcp-digitalocean/blob/main/pkg/registry/apps/README.md",
+    "https://github.com/digitalocean-labs/mcp-digitalocean/blob/main/pkg/registry/apps/spec/app-update-schema.json"
+   ],
+   "Northflank": [
+    "https://northflank.com/docs/v1/application/ai-agents/mcp-server",
+    "https://northflank.com/changelog/november-and-december-2026",
+    "https://github.com/northflank/skills/blob/master/skills/northflank/SKILL.md"
+   ],
+   "Koyeb": [
+    "https://www.koyeb.com/docs/integrations/coding-agents",
+    "https://www.npmjs.com/package/@koyeb/mcp-server"
+   ],
+   "Zeabur": [
+    "https://zeabur.com/docs/en-US/mcp",
+    "https://www.npmjs.com/package/@zeabur/mcp-server"
+   ],
+   "Sliplane": [
+    "https://docs.sliplane.io/mcp/getting-started",
+    "https://github.com/sliplane/mcp",
+    "https://ctrl.sliplane.io/spec.json"
+   ],
+   "Clever Cloud": [
+    "https://github.com/CleverCloud/mcp-simple-server",
+    "https://www.clever.cloud/developers/doc/ai-llms/",
+    "https://github.com/CleverCloud/mcp-simple-server/blob/main/src/catalog/command-catalog.json"
+   ],
+   "Pethost": [
+    "https://github.com/pethost-dev/plugin",
+    "https://pethost.dev/docs/api/"
+   ],
+   "Nodion": [
+    "https://www.nodion.com/en/docs/mcp/"
+   ],
+   "Hostim.dev": [
+    "https://github.com/hostimdev/cli",
+    "https://github.com/hostimdev/cli/blob/main/internal/mcp/tools_write.go",
+    "https://github.com/hostimdev/cli/blob/main/internal/mcp/tools_read.go",
+    "https://hostim.dev/llms.txt"
+   ]
+  },
+  "deploy-without-an-account": {
+   "Cloudflare": [
+    "https://developers.cloudflare.com/workers/platform/claim-deployments/",
+    "https://www.cloudflare.com/drop/"
+   ],
+   "Vercel": [
+    "https://vercel.com/docs/deployments/deploy-without-logging-in",
+    "https://vercel.com/changelog/deploy-without-an-account-using-vercel-cli",
+    "https://vercel.com/docs/drop",
+    "https://vercel.com/docs/deployments/claim-deployments"
+   ],
+   "Netlify": [
+    "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli#anonymous-deploys",
+    "https://cli.netlify.com/commands/deploy/",
+    "https://cli.netlify.com/commands/claim/",
+    "https://docs.netlify.com/deploy/create-deploys",
+    "https://www.netlify.com/blog/thirteen-years-of-netlify-drop"
+   ],
+   "Railway": [
+    "https://docs.railway.com/pricing/free-plan",
+    "https://railway.com/free-vm",
+    "https://blog.railway.com/p/deploy-without-account",
+    "https://railway.com/changelog/2026-08-20-railway-anon"
+   ],
+   "Neon": [
+    "https://neon.com/docs/reference/claimable-neon"
+   ],
+   "Prisma Postgres": [
+    "https://www.prisma.io/docs/postgres/npx-create-db"
+   ],
+   "Convex": [
+    "https://docs.convex.dev/cli/agent-mode"
+   ],
+   "Appwrite Zero": [
+    "https://appwrite.io/docs/zero"
+   ],
+   "OpenPouch": [
+    "https://github.com/openpouch/openpouch"
+   ],
+   "here.now": [
+    "https://here.now/llms.txt"
+   ],
+   "ZeroDeploy": [
+    "https://zerodeploy.dev/agents"
+   ],
+   "Fly.io": [
+    "https://fly.io/agents.md"
+   ],
+   "Pethost": [
+    "https://github.com/pethost-dev/plugin/blob/main/skills/pethost/SKILL.md",
+    "https://pethost.dev/"
+   ],
+   "Nodion": [
+    "https://www.nodion.com/auth.md"
+   ],
+   "Zeabur": [
+    "https://zeabur.com/docs/en-US/mcp"
+   ],
+   "Render": [
+    "https://render.com/docs/llms-full.txt"
+   ],
+   "Heroku": [
+    "https://devcenter.heroku.com/articles/getting-started-with-nodejs"
+   ]
+  },
+  "european-app-hosting": {
+   "Scalingo": [
+    "https://scalingo.com/legal-notice",
+    "https://scalingo.com/datacenters",
+    "https://doc.scalingo.com/platform/internals/regions",
+    "https://en.outscale.com/",
+    "https://scalingo.com/pricing",
+    "https://doc.scalingo.com/databases/about/backup-policies",
+    "https://doc.scalingo.com/platform/app/procfile",
+    "https://doc.scalingo.com/platform/app/task-scheduling/scalingo-scheduler",
+    "https://doc.scalingo.com/platform/app/sending-emails",
+    "https://doc.scalingo.com/platform/getting-started/free-trial",
+    "https://scalingo.com/data-processing-agreement"
+   ],
+   "Clever Cloud": [
+    "https://www.clever.cloud/legal-notice/",
+    "https://www.clever.cloud/developers/doc/manage/regions/index.html.md",
+    "https://www.clever.cloud/pricing/",
+    "https://api.clever-cloud.com/v4/billing/price-system?zone_id=par",
+    "https://api.clever-cloud.com/v2/products/addonproviders",
+    "https://www.clever.cloud/developers/doc/deploy/databases/postgresql/index.html.md",
+    "https://www.clever.cloud/developers/doc/manage/workers/index.html.md",
+    "https://www.clever.cloud/developers/doc/manage/cron/index.html.md",
+    "https://www.clever.cloud/developers/doc/deploy/services/mailpace/index.html.md",
+    "https://www.clever.cloud/general-terms-and-conditions-of-use/clever-cloud-data-processing-agreement/"
+   ],
+   "Sliplane": [
+    "https://sliplane.io/legal",
+    "https://docs.sliplane.io/llms-full.txt",
+    "https://sliplane.io/pricing",
+    "https://docs.sliplane.io/databases/pricing.md",
+    "https://docs.sliplane.io/databases/backups.md",
+    "https://sliplane.io/fair-use",
+    "https://sliplane.io/legal/dpa"
+   ],
+   "Northflank": [
+    "https://northflank.com/about",
+    "https://northflank.com/security",
+    "https://northflank.com/docs/v1/application/billing/resource-plans-and-quotas.md",
+    "https://northflank.com/pricing",
+    "https://northflank.com/docs/v1/application/databases-and-persistence/backup-restore-and-import-data.md",
+    "https://northflank.com/docs/v1/application/run/run-an-image-once-or-on-a-schedule.md",
+    "https://northflank.com/docs/v1/application/run/deploy-to-a-region.md"
+   ],
+   "Nodion": [
+    "https://www.nodion.com/en/legal/",
+    "https://www.nodion.com/en/docs/regions/",
+    "https://www.nodion.com/en/pricing/",
+    "https://www.nodion.com/en/docs/databases/",
+    "https://www.nodion.com/en/blog/2611-managed-postgresql-pgvector-europe/",
+    "https://www.nodion.com/en/docs/billing/",
+    "https://www.nodion.com/en/docs/email/",
+    "https://www.nodion.com/en/docs/applications/",
+    "https://www.nodion.com/en/docs/api/cron-jobs/",
+    "https://www.nodion.com/en/blog/2611-european-s3-object-storage/"
+   ],
+   "Pethost": [
+    "https://pethost.dev/terms/",
+    "https://pethost.dev/privacy/",
+    "https://pethost.dev/",
+    "https://pethost.dev/postgres/",
+    "https://pethost.dev/docs/send-email/"
+   ],
+   "Hostim.dev": [
+    "https://hostim.dev/docs/legal/impressum/",
+    "https://hostim.dev/docs/legal/dpa/",
+    "https://hostim.dev/pricing/",
+    "https://hostim.dev/docs/billing/pricing-model/",
+    "https://hostim.dev/llms.txt",
+    "https://hostim.dev/docs/legal/terms/"
+   ],
+   "Scaleway": [
+    "https://www.scaleway.com/en/legal-notice/",
+    "https://www.scaleway.com/en/about-us/",
+    "https://www.scaleway.com/en/pricing/serverless/",
+    "https://www.scaleway.com/en/pricing/managed-databases/",
+    "https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/manage-backups.md",
+    "https://www.scaleway.com/en/docs/serverless-containers/faq.md",
+    "https://www.scaleway.com/en/docs/serverless-containers/concepts/containers-limitations.md",
+    "https://www.scaleway.com/en/pricing/managed-services/",
+    "https://www.scaleway.com/en/contracts/",
+    "https://www.scaleway.com/en/product-availability-by-region/"
+   ],
+   "Upsun": [
+    "https://upsun.com/trust-center/legal/impressum/",
+    "https://upsun.com/pricing/",
+    "https://upsun.com/trust-center/privacy/subprocessor-list/",
+    "https://developer.upsun.com/docs/environments/backup.md",
+    "https://developer.upsun.com/docs/configure-apps/image-properties/crons.md",
+    "https://developer.upsun.com/docs/development/email.md",
+    "https://upsun.com/trust-center/privacy/dpa/",
+    "https://developer.upsun.com/docs/configure-apps/image-properties/workers.md",
+    "https://upsun.com/regions/"
+   ],
+   "Zerops": [
+    "https://zerops.io/terms.md",
+    "https://zerops.io/llms.txt",
+    "https://docs.zerops.io/features/backup.md",
+    "https://docs.zerops.io/references/smtp.md",
+    "https://docs.zerops.io/billing/pricing",
+    "https://zerops.io/dpa.md",
+    "https://zerops.io/security.md"
+   ],
+   "Ploi Cloud": [
+    "https://ploi.cloud/",
+    "https://ploi.cloud/pricing"
+   ],
+   "Deploio (Nine)": [
+    "https://deplo.io/en/",
+    "https://docs.nine.ch/docs/deplo-io",
+    "https://docs.nine.ch/docs/on-demand-services/postgresql/economy.md",
+    "https://docs.nine.ch/docs/deplo-io/configuration/deploio-worker-jobs.md",
+    "https://docs.nine.ch/docs/deplo-io/configuration/scheduled-jobs.md",
+    "https://www.deplo.io/pricing",
+    "https://docs.nine.ch/docs/on-demand-services/postgresql/business.md"
+   ],
+   "European Commission": [
+    "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en"
+   ]
+  },
+  "fixed-price-app-hosting": {
+   "Pethost": [
+    "https://pethost.dev/",
+    "https://pethost.dev/postgres/",
+    "https://pethost.dev/terms/"
+   ],
+   "Sliplane": [
+    "https://sliplane.io/pricing",
+    "https://docs.sliplane.io/databases/pricing.md",
+    "https://sliplane.io/fair-use"
+   ],
+   "Hostim.dev": [
+    "https://hostim.dev/pricing/",
+    "https://hostim.dev/docs/billing/pricing-model/",
+    "https://hostim.dev/llms.txt",
+    "https://hostim.dev/docs/legal/terms/"
+   ],
+   "Coolify Cloud": [
+    "https://coolify.io/pricing/"
+   ],
+   "Render": [
+    "https://render.com/docs/outbound-bandwidth",
+    "https://render.com/pricing"
+   ],
+   "DigitalOcean App Platform": [
+    "https://docs.digitalocean.com/products/app-platform/details/pricing/"
+   ],
+   "Dokploy Cloud": [
+    "https://dokploy.com/pricing",
+    "https://docs.dokploy.com/docs/core/cloud"
+   ],
+   "Heroku": [
+    "https://www.heroku.com/pricing/",
+    "https://devcenter.heroku.com/articles/limits"
+   ],
+   "Hostinger": [
+    "https://www.hostinger.com/web-apps-hosting",
+    "https://www.hostinger.com/support/6976044-parameters-and-limits-of-hosting-plans-in-hostinger/"
+   ]
+  },
+  "small-saas-hosting-cost": {
+   "Railway": [
+    "https://railway.com/pricing",
+    "https://docs.railway.com/volumes/point-in-time-recovery",
+    "https://docs.railway.com/pricing/plans.md"
+   ],
+   "Fly.io": [
+    "https://docs.fly.io/about/pricing",
+    "https://docs.fly.io/postgres/developer-plan.md",
+    "https://fly.io/docs/mpg/",
+    "https://fly.io/changelog/managed-postgres-point-in-time-restore/"
+   ],
+   "Render": [
+    "https://render.com/pricing",
+    "https://render.com/docs/postgresql-backups",
+    "https://render.com/docs/outbound-bandwidth"
+   ],
+   "Heroku": [
+    "https://www.heroku.com/pricing/",
+    "https://devcenter.heroku.com/articles/heroku-postgres-plans"
+   ],
+   "Vercel": [
+    "https://vercel.com/pricing",
+    "https://vercel.com/docs/pricing/regional-pricing/fra1",
+    "https://vercel.com/docs/daemons/limits"
+   ],
+   "Neon": [
+    "https://neon.com/pricing",
+    "https://neon.com/docs/introduction/plans.md"
+   ],
+   "Coolify Cloud": [
+    "https://coolify.io/pricing/"
+   ],
+   "Hetzner": [
+    "https://www.hetzner.com/cloud/regular-performance"
+   ],
+   "Resend": [
+    "https://resend.com/pricing"
+   ],
+   "Nodion": [
+    "https://www.nodion.com/en/pricing/",
+    "https://www.nodion.com/en/docs/databases/",
+    "https://www.nodion.com/en/blog/2611-managed-postgresql-pgvector-europe/"
+   ],
+   "PlanetScale Postgres": [
+    "https://planetscale.com/docs/postgres/pricing",
+    "https://planetscale.com/docs/postgres/backups/point-in-time-recovery"
+   ],
+   "Scalingo": [
+    "https://scalingo.com/pricing",
+    "https://doc.scalingo.com/databases/about/backup-policies"
+   ],
+   "Crunchy Bridge": [
+    "https://docs.crunchybridge.com/concepts/backups",
+    "https://www.crunchydata.com/pricing"
+   ],
+   "UpCloud Managed PostgreSQL": [
+    "https://upcloud.com/pricing/"
+   ],
+   "DigitalOcean Managed PostgreSQL": [
+    "https://docs.digitalocean.com/products/databases/postgresql/details/pricing/"
+   ],
+   "Sliplane": [
+    "https://docs.sliplane.io/databases/pricing.md",
+    "https://docs.sliplane.io/databases/backups.md"
+   ],
+   "Ubicloud": [
+    "https://www.ubicloud.com/docs/about/pricing"
+   ],
+   "Aiven": [
+    "https://aiven.io/docs/products/postgresql/concepts/pg-backups",
+    "https://aiven.io/pricing/postgresql"
+   ],
+   "Supabase": [
+    "https://supabase.com/docs/guides/platform/backups",
+    "https://supabase.com/pricing"
+   ],
+   "Hostim.dev": [
+    "https://hostim.dev/llms.txt"
+   ],
+   "European Central Bank": [
+    "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+   ]
+  },
+  "app-hosting-with-email": {
+   "Upsun": [
+    "https://developer.upsun.com/docs/development/email.md"
+   ],
+   "Nodion": [
+    "https://www.nodion.com/en/docs/billing/",
+    "https://www.nodion.com/en/docs/email/"
+   ],
+   "Scaleway": [
+    "https://www.scaleway.com/en/pricing/managed-services/",
+    "https://www.scaleway.com/en/docs/serverless-containers/concepts/containers-limitations.md"
+   ],
+   "Cloudflare Email Service": [
+    "https://developers.cloudflare.com/email-service/platform/pricing/",
+    "https://developers.cloudflare.com/email-service/"
+   ],
+   "Clever Cloud": [
+    "https://www.clever.cloud/developers/doc/deploy/services/mailpace/index.html.md"
+   ],
+   "Heroku": [
+    "https://devcenter.heroku.com/articles/smtp",
+    "https://devcenter.heroku.com/changelog-items/2198"
+   ],
+   "Scalingo": [
+    "https://doc.scalingo.com/platform/app/sending-emails"
+   ],
+   "Hostim.dev": [
+    "https://hostim.dev/llms.txt"
+   ],
+   "Pethost": [
+    "https://pethost.dev/docs/send-email/"
+   ],
+   "DigitalOcean App Platform": [
+    "https://docs.digitalocean.com/products/app-platform/details/limits/"
+   ],
+   "Railway": [
+    "https://docs.railway.com/networking/outbound-networking.md"
+   ],
+   "Render": [
+    "https://render.com/docs/free"
+   ],
+   "Zerops": [
+    "https://docs.zerops.io/references/smtp.md"
+   ],
+   "Vercel": [
+    "https://vercel.com/kb/guide/sending-emails-from-an-application-on-vercel"
+   ],
+   "Koyeb": [
+    "https://www.koyeb.com/docs/faqs/general"
+   ],
+   "Resend": [
+    "https://resend.com/pricing"
+   ]
+  },
+  "host-n8n-with-postgres": {
+   "n8n": [
+    "https://docs.n8n.io/deploy/host-n8n/configure-n8n/choose-n8ns-database",
+    "https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key",
+    "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode",
+    "https://docs.n8n.io/n8n-community-license",
+    "https://n8n.io/pricing/"
+   ],
+   "Hostim.dev": [
+    "https://hostim.dev/pricing/",
+    "https://hostim.dev/docs/billing/pricing-model/",
+    "https://hostim.dev/llms.txt"
+   ],
+   "Sliplane": [
+    "https://sliplane.io/pricing",
+    "https://docs.sliplane.io/databases/pricing.md"
+   ],
+   "Pethost": [
+    "https://pethost.dev/",
+    "https://pethost.dev/postgres/"
+   ]
+  },
+  "lovable-app-hosting": {
+   "Lovable": [
+    "https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership",
+    "https://docs.lovable.dev/tips-tricks/external-deployment-hosting",
+    "https://docs.lovable.dev/integrations/github"
+   ]
+  }
+ },
+ "archive": {
+  "https://aiven.io/docs/products/postgresql/concepts/pg-backups": "20261119080905",
+  "https://api.clever-cloud.com/v4/billing/price-system?zone_id=par": "20251004192358",
+  "https://aiven.io/pricing/postgresql": "20261211151627",
+  "https://api.clever-cloud.com/v2/products/addonproviders": "20260714142337",
+  "https://cli.netlify.com/commands/claim/": "20260812053621",
+  "https://cli.netlify.com/commands/deploy/": "20261219042343",
+  "https://blog.railway.com/p/deploy-without-account": "20261023024631",
+  "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en": "20261221233854",
+  "https://coolify.io/pricing/": "20261219215744",
+  "https://deplo.io/en/": "20260928120843",
+  "https://appwrite.io/docs/zero": "20261223021520",
+  "https://devcenter.heroku.com/articles/getting-started-with-nodejs": "20261217183724",
+  "https://devcenter.heroku.com/articles/heroku-mcp-server": "20260521020611",
+  "https://devcenter.heroku.com/articles/limits": "20260922105441",
+  "https://devcenter.heroku.com/articles/heroku-postgres-plans": "20260722202140",
+  "https://devcenter.heroku.com/articles/smtp": "20260813003656",
+  "https://devcenter.heroku.com/changelog-items/3302": "20260511215908",
+  "https://ctrl.sliplane.io/spec.json": "20261223021554",
+  "https://devcenter.heroku.com/changelog-items/2198": "20260616180915",
+  "https://devcenter.heroku.com/articles/heroku-remote-mcp-server": "20260608025625",
+  "https://developer.upsun.com/docs/configure-apps/image-properties/crons.md": "20260510205751",
+  "https://developer.upsun.com/docs/configure-apps/image-properties/workers.md": "20260521165157",
+  "https://developer.upsun.com/docs/environments/backup.md": "20260813174302",
+  "https://developer.upsun.com/docs/development/email.md": "20260510175447",
+  "https://developers.cloudflare.com/email-service/": "20261220211826",
+  "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/": "20261217015249",
+  "https://developers.cloudflare.com/email-service/platform/pricing/": "20261218034431",
+  "https://developers.cloudflare.com/workers/platform/claim-deployments/": "20261210063239",
+  "https://doc.scalingo.com/platform/app/procfile": "20260722015913",
+  "https://doc.scalingo.com/platform/app/sending-emails": "20260722010917",
+  "https://doc.scalingo.com/platform/app/task-scheduling/scalingo-scheduler": "20260816044739",
+  "https://doc.scalingo.com/databases/about/backup-policies": "20261010062345",
+  "https://doc.scalingo.com/platform/internals/regions": "20260905021505",
+  "https://doc.scalingo.com/platform/getting-started/free-trial": "20260816044323",
+  "https://docs.convex.dev/cli/agent-mode": "20261209221440",
+  "https://docs.crunchybridge.com/concepts/backups": "20261119080901",
+  "https://docs.digitalocean.com/products/app-platform/details/limits/": "20261118082815",
+  "https://docs.digitalocean.com/products/app-platform/details/pricing/": "20261205123108",
+  "https://docs.digitalocean.com/products/databases/postgresql/details/pricing/": "20261202050306",
+  "https://docs.digitalocean.com/reference/mcp/": "20261221193952",
+  "https://docs.dokploy.com/docs/core/cloud": "20261121075551",
+  "https://docs.fly.io/about/pricing": "20261222211448",
+  "https://docs.lovable.dev/integrations/github": "20261213042249",
+  "https://docs.lovable.dev/tips-tricks/external-deployment-hosting": "20261126231255",
+  "https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership": "20261203064118",
+  "https://docs.fly.io/postgres/developer-plan.md": "20261223021641",
+  "https://docs.n8n.io/deploy/host-n8n/configure-n8n/choose-n8ns-database": "20261208151704",
+  "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode": "20261209093211",
+  "https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key": "20261101231326",
+  "https://docs.n8n.io/n8n-community-license": "20261221213936",
+  "https://docs.netlify.com/deploy/create-deploys": "20261209075442",
+  "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli#anonymous-deploys": "20261219042335",
+  "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/#mcp-server-support": "20261201110226",
+  "https://docs.nine.ch/docs/deplo-io": "20260716140324",
+  "https://docs.nine.ch/docs/deplo-io/configuration/deploio-worker-jobs.md": "20261223021659",
+  "https://docs.nine.ch/docs/deplo-io/configuration/scheduled-jobs.md": "20261223021700",
+  "https://docs.nine.ch/docs/on-demand-services/postgresql/business.md": "20261223021701",
+  "https://docs.nine.ch/docs/on-demand-services/postgresql/economy.md": "20261223021703",
+  "https://docs.railway.com/ai/mcp-server": "20261221051525",
+  "https://docs.railway.com/networking/outbound-networking.md": "20260428025153",
+  "https://docs.railway.com/observability/railql": "20261202085910",
+  "https://docs.railway.com/ai/railway-agent": "20261223021722",
+  "https://docs.railway.com/pricing/free-plan": "20261221171033",
+  "https://docs.railway.com/pricing/plans.md": "20261013101231",
+  "https://docs.railway.com/volumes/point-in-time-recovery": "20261220234053",
+  "https://docs.sliplane.io/llms-full.txt": "20260811090322",
+  "https://docs.sliplane.io/mcp/getting-started": "20260906211252",
+  "https://dokploy.com/pricing": "20261212212723",
+  "https://docs.zerops.io/billing/pricing": "20261223021831",
+  "https://docs.zerops.io/references/smtp.md": "20261223021841",
+  "https://en.outscale.com/": "20261118230316",
+  "https://docs.zerops.io/features/backup.md": "20261223021846",
+  "https://fly.io/agents.md": "20261217093223",
+  "https://fly.io/docs/mpg/": "20260910134442",
+  "https://github.com/cloudflare/api-schemas/blob/main/openapi.json": "20260801191450",
+  "https://github.com/cloudflare/mcp": "20261201083906",
+  "https://github.com/CleverCloud/mcp-simple-server": "20261223021906",
+  "https://github.com/digitalocean-labs/mcp-digitalocean/blob/main/pkg/registry/apps/README.md": "20261223021915",
+  "https://github.com/digitalocean-labs/mcp-digitalocean/blob/main/pkg/registry/apps/apps.go": "20261223021929",
+  "https://github.com/heroku/heroku-mcp-server": "20260717062507",
+  "https://github.com/netlify/netlify-mcp": "20260420081032",
+  "https://github.com/netlify/netlify-mcp/blob/main/src/tools/deploy-tools/deploy-site.ts": "20261223022011",
+  "https://github.com/netlify/netlify-mcp/blob/main/src/tools/extension-tools/initialize-database.ts": "20261223022015",
+  "https://github.com/netlify/netlify-mcp/blob/main/src/tools/observability-tools/index.ts": "20261223022036",
+  "https://github.com/pethost-dev/plugin/blob/main/skills/pethost/SKILL.md": "20261223022112",
+  "https://github.com/render-oss/render-mcp-server": "20260815151850",
+  "https://here.now/llms.txt": "20261220193828",
+  "https://hostim.dev/docs/billing/pricing-model/": "20260831150003",
+  "https://github.com/railwayapp/cli/blob/master/src/commands/mcp/handler.rs": "20261223022136",
+  "https://hostim.dev/docs/legal/dpa/": "20261114105537",
+  "https://github.com/render-oss/render-mcp-server/blob/main/pkg/logs/tools.go": "20261223022142",
+  "https://hostim.dev/docs/legal/terms/": "20261114105537",
+  "https://hostim.dev/docs/legal/impressum/": "20261114105537",
+  "https://hostim.dev/llms.txt": "20260814091617",
+  "https://hostim.dev/pricing/": "20261114105537",
+  "https://mcp.fly.io/guide.md": "20261216042615",
+  "https://n8n.io/pricing/": "20261222182437",
+  "https://neon.com/docs/reference/claimable-neon": "20261120035731",
+  "https://neon.com/pricing": "20261221061022",
+  "https://northflank.com/about": "20261008013917",
+  "https://northflank.com/docs/v1/application/ai-agents/mcp-server": "20261101011939",
+  "https://neon.com/docs/introduction/plans.md": "20261223022239",
+  "https://northflank.com/docs/v1/application/billing/resource-plans-and-quotas.md": "20261120213230",
+  "https://northflank.com/docs/v1/application/databases-and-persistence/backup-restore-and-import-data.md": "20261223022254",
+  "https://northflank.com/pricing": "20261215103540",
+  "https://northflank.com/docs/v1/application/run/deploy-to-a-region.md": "20261223022301",
+  "https://northflank.com/changelog/november-and-december-2026": "20261223022250",
+  "https://northflank.com/docs/v1/application/run/run-an-image-once-or-on-a-schedule.md": "20261223022307",
+  "https://pethost.dev/": "20261016012210",
+  "https://northflank.com/security": "20261120203000",
+  "https://pethost.dev/privacy/": "20261015180154",
+  "https://pethost.dev/terms/": "20261015180709",
+  "https://planetscale.com/docs/postgres/backups/point-in-time-recovery": "20261117011821",
+  "https://pethost.dev/docs/send-email/": "20261223022326",
+  "https://planetscale.com/docs/postgres/pricing": "20261028113405",
+  "https://ploi.cloud/": "20261207100441",
+  "https://ploi.cloud/pricing": "20260608114100",
+  "https://railway.com/changelog/2026-08-20-railway-anon": "20261022235100",
+  "https://railway.com/changelog/2026-04-17-remote-mcp": "20260930195915",
+  "https://railway.com/free-vm": "20261028021839",
+  "https://render.com/changelog/render-mcp-server-is-now-generally-available": "20260715105924",
+  "https://railway.com/pricing": "20261223022410",
+  "https://render.com/docs/llms-full.txt": "20261223022427",
+  "https://render.com/docs/outbound-bandwidth": "20261026000151",
+  "https://render.com/docs/mcp-server": "20261223022437",
+  "https://render.com/docs/postgresql-backups": "20261222211802",
+  "https://resend.com/pricing": "20261221232148",
+  "https://render.com/pricing": "20261223022505",
+  "https://scalingo.com/data-processing-agreement": "20261103201800",
+  "https://scalingo.com/pricing": "20261121144121",
+  "https://scalingo.com/legal-notice": "20261121144246",
+  "https://scalingo.com/datacenters": "20260905053657",
+  "https://sliplane.io/fair-use": "20261009144724",
+  "https://sliplane.io/legal": "20261015094939",
+  "https://sliplane.io/legal/dpa": "20261015094930",
+  "https://sliplane.io/pricing": "20261017040436",
+  "https://supabase.com/docs/guides/platform/backups": "20261207125207",
+  "https://supabase.com/pricing": "20261221134712",
+  "https://upsun.com/trust-center/legal/impressum/": "20261118200002",
+  "https://upcloud.com/pricing/": "20261215081425",
+  "https://upsun.com/regions/": "20261221151446",
+  "https://upsun.com/pricing/": "20261126135418",
+  "https://upsun.com/trust-center/privacy/dpa/": "20260826190507",
+  "https://vercel.com/changelog/deploy-without-an-account-using-vercel-cli": "20261031133441",
+  "https://vercel.com/docs/agent-resources/vercel-mcp": "20261219113540",
+  "https://vercel.com/changelog/vercels-mcp": "20261029002259",
+  "https://upsun.com/trust-center/privacy/subprocessor-list/": "20260818090223",
+  "https://vercel.com/changelog/vercel-mcp-can-now-deploy-code": "20261028221529",
+  "https://vercel.com/docs/agent-resources/vercel-mcp/tools/environment-variables": "20261120222424",
+  "https://vercel.com/docs/agent-resources/vercel-mcp/tools/deployments": "20261120222424",
+  "https://vercel.com/docs/daemons/limits": "20261222211919",
+  "https://vercel.com/docs/agent-resources/vercel-mcp/tools/projects": "20261029024756",
+  "https://vercel.com/docs/deployments/claim-deployments": "20261028215950",
+  "https://vercel.com/docs/drop": "20261203092253",
+  "https://vercel.com/docs/pricing/regional-pricing/fra1": "20261222212037",
+  "https://vercel.com/docs/agent-resources/vercel-mcp/tools/rolling-releases": "20261223022650",
+  "https://vercel.com/docs/agent-resources/vercel-mcp/tools/observability": "20261223022656",
+  "https://vercel.com/pricing": "20261222143745",
+  "https://vercel.com/kb/guide/sending-emails-from-an-application-on-vercel": "20261028222447",
+  "https://vercel.com/docs/deployments/deploy-without-logging-in": "20261223022709",
+  "https://www.clever.cloud/developers/doc/deploy/databases/postgresql/index.html.md": "20261223022730",
+  "https://www.clever.cloud/developers/doc/manage/cron/index.html.md": "20261223022733",
+  "https://www.clever.cloud/developers/doc/manage/workers/index.html.md": "20261223022803",
+  "https://www.clever.cloud/general-terms-and-conditions-of-use/clever-cloud-data-processing-agreement/": "20261106032007",
+  "https://www.clever.cloud/legal-notice/": "20261106032010",
+  "https://www.clever.cloud/pricing/": "20261215152841",
+  "https://www.cloudflare.com/drop/": "20261206060654",
+  "https://www.deplo.io/pricing": "20260905074131",
+  "https://www.hetzner.com/cloud/regular-performance": "20261222141837",
+  "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html": "20261221150824",
+  "https://www.heroku.com/pricing/": "20261220070857",
+  "https://www.crunchydata.com/pricing": "20261223022846",
+  "https://www.hostinger.com/support/6976044-parameters-and-limits-of-hosting-plans-in-hostinger/": "20261223022853",
+  "https://www.koyeb.com/docs/integrations/coding-agents": "20260715142511",
+  "https://www.netlify.com/blog/thirteen-years-of-netlify-drop": "20261210045412",
+  "https://www.nodion.com/auth.md": "20261223022926",
+  "https://www.koyeb.com/docs/faqs/general": "20261223022931",
+  "https://www.nodion.com/en/blog/2611-european-s3-object-storage/": "20261223022955",
+  "https://www.nodion.com/en/blog/2611-managed-postgresql-pgvector-europe/": "20261223023006",
+  "https://www.nodion.com/en/docs/databases/": "20241111230006",
+  "https://www.nodion.com/en/docs/billing/": "20261223023027",
+  "https://www.nodion.com/en/docs/regions/": "20260719062803",
+  "https://www.nodion.com/en/legal/": "20260430151944",
+  "https://www.nodion.com/en/docs/mcp/": "20260905111855",
+  "https://www.nodion.com/en/pricing/": "20261220202104",
+  "https://www.prisma.io/docs/postgres/npx-create-db": "20261116113744",
+  "https://www.scaleway.com/en/about-us/": "20261217140003",
+  "https://www.scaleway.com/en/contracts/": "20261127224509",
+  "https://www.nodion.com/en/docs/email/": "20261223023130",
+  "https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/manage-backups.md": "20261223023143",
+  "https://www.scaleway.com/en/docs/serverless-containers/concepts/containers-limitations.md": "20261223023143",
+  "https://www.scaleway.com/en/legal-notice/": "20261130104855",
+  "https://www.scaleway.com/en/pricing/managed-databases/": "20261024090755",
+  "https://www.scaleway.com/en/pricing/managed-services/": "20261114113329",
+  "https://www.scaleway.com/en/pricing/serverless/": "20261023071956",
+  "https://www.scaleway.com/en/product-availability-by-region/": "20261114113421",
+  "https://zerodeploy.dev/agents": "20260513102949",
+  "https://www.ubicloud.com/docs/about/pricing": "20261203174406",
+  "https://zeabur.com/docs/en-US/mcp": "20261202220203",
+  "https://zerops.io/llms.txt": "20260714071757",
+  "https://zerops.io/security.md": "20261223023214",
+  "https://zerops.io/dpa.md": "20261223023214",
+  "https://zerops.io/terms.md": "20261223023216"
+ }
+}

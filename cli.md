@@ -127,15 +127,16 @@ figala buckets [list | delete <name> --yes]
 
 ## figala init
 
-Write figala.toml from what the folder looks like (no API call).
+Write figala.toml from the folder's Docker Compose file, or from what the folder looks like (no API call).
 
 ```text
-figala init [--name <name>] [--force]
+figala init [--name <name>] [--from <compose file>] [--force]
 ```
 
 | Option | Description |
 |---|---|
 | `--name <value>` | project name (default: from package.json or the folder) |
+| `--from <value>` | the Compose file to convert (default: compose.yaml or docker-compose.yml in the folder) |
 | `--force` | overwrite figala.toml |
 
 ## figala link

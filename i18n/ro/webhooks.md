@@ -1,75 +1,84 @@
 ---
-description: Notificări de la Figala prin e-mail, webhook, Slack, Discord și Telegram: evenimentele, cererea webhook semnată și cum o verificați, reîncercările timp de 24 de ore și cum conectați fiecare canal.
+description: Notificări de la Figala prin e-mail, webhook, Slack, Discord și Telegram: evenimentele, cererea webhook semnată și modul de verificare a acesteia, reîncercările timp de 24 de ore și modul de conectare a fiecărui canal.
 nav: Notificări și webhook-uri
-updated: 2026-12-05
+updated: 2026-12-23
 source: webhooks.md
-source_hash: 4f33184b944616d3
+source_hash: b4895c9efa39b04a
 translation: machine
 ---
 # Notificări și webhook-uri
 
-Figala vă anunță când ceva necesită atenția dumneavoastră: o implementare (deployment) a eșuat, un domeniu a devenit online, o limită
-este aproape atinsă, un backup eșuează. Fiecare eveniment poate fi trimis prin e-mail, către propriul dumneavoastră endpoint ca webhook semnat și în Slack, Discord sau
-Telegram. Alegeți pentru fiecare eveniment pe pagina **Notificări** din setările organizației dumneavoastră sau prin
+Figala vă anunță când ceva necesită atenția dumneavoastră: o implementare (deployment) a eșuat, un domeniu a devenit online, o limită este aproape atinsă, un
+backup eșuează. Fiecare eveniment poate fi trimis prin e-mail, către propriul dumneavoastră endpoint ca webhook semnat și către Slack, Discord sau
+Telegram. Alegeți pentru fiecare eveniment în parte pe pagina **Notifications** din setările organizației dumneavoastră sau prin
 [API](/docs/api).
 
 ## Canale
 
-| Canal | Cum se conectează | Ce primiți |
+| Canal | Cum se conectează | Ce se primește |
 |---|---|---|
-| E-mail | mereu activ | un mesaj către fiecare proprietar și administrator cu o adresă verificată |
+| E-mail | întotdeauna activ | un mesaj către fiecare proprietar și administrator cu o adresă verificată |
 | Webhook | un URL https al dumneavoastră | un `POST` JSON semnat pentru fiecare eveniment |
-| Slack | un URL de tip incoming webhook (`https://hooks.slack.com/services/…`) | un mesaj scurt cu un link |
+| Slack | un URL de incoming webhook (`https://hooks.slack.com/services/…`) | un mesaj scurt cu un link |
 | Discord | un URL de webhook al canalului (`https://discord.com/api/webhooks/…`) | un mesaj scurt cu un link; mențiunile sunt dezactivate |
-| Telegram | un link de unică folosință către botul Figala, într-un chat privat sau într-un grup | un mesaj scurt cu un link |
+| Telegram | un link de unică folosință către botul Figala, într-o conversație privată sau într-un grup | un mesaj scurt cu un link |
 
-O organizație poate avea cel mult 10 canale. Un canal nou Slack, Discord sau Telegram primește imediat un mesaj de test.
-Destinațiile sunt stocate criptat; panoul de control și API-ul afișează doar host-ul și ultimele patru caractere.
+O organizație poate avea până la 10 canale. Un canal nou de Slack, Discord sau Telegram primește imediat un mesaj de test.
+Destinațiile sunt stocate criptat; panoul de control și API-ul afișează doar gazda și ultimele patru caractere.
 
 ## Evenimente
 
-| Eveniment | Când | E-mail implicit |
+| Eveniment | Când | E-mail în mod implicit |
 |---|---|---|
 | `deployment.failed` | un build sau o pornire a eșuat, în orice mediu | da |
-| `deployment.succeeded` | o nouă implementare este online în producție | nu |
+| `deployment.succeeded` | o implementare nouă este online în producție | nu |
 | `deployment.rolled_back` | un rollback este online în producție | nu |
 | `deployment.created` | o implementare a fost pusă în coadă | nu |
 | `preview.approval_required` | un pull request dintr-un fork așteaptă aprobarea dumneavoastră | da |
 | `job.finished` | un job unic s-a încheiat sau a eșuat | nu |
-| `service.crashed` | un serviciu online în producție se repornește în continuu: 3 reporniri în 10 minute sau 4 în 30; `data.restarts` conține numărul și intervalul, `data.exit` ultimul cod de ieșire | da |
-| `service.oom` | un serviciu online în producție a rămas fără memorie și a fost repornit; `data.memory.limit_mb` este limita sa, `data.memory.plan_limit_mb` memoria pentru aplicații a proiectului conform planului său, `data.memory.instances` numărul de instanțe în care rulează (acestea împart memoria respectivă) | da |
+| `service.crashed` | un serviciu online din producție repornește în mod repetat: 3 reporniri în 10 minute sau 4 în 30; `data.restarts` conține numărul și intervalul, `data.exit` ultimul cod de ieșire | da |
+| `service.oom` | un serviciu online din producție a rămas fără memorie și a fost repornit; `data.memory.limit_mb` este limita sa, `data.memory.plan_limit_mb` memoria pentru aplicații a proiectului conform planului său, `data.memory.instances` numărul de instanțe în care rulează (acestea împart memoria respectivă) | da |
+| `service.down` | o aplicație online a unui proiect plătit nu mai răspunde la adresa sa `figala.app` (trei verificări consecutive din exterior: nicio conexiune sau un 5xx); o singură dată per întrerupere | da |
+| `service.recovered` | aplicația răspunde din nou după o întrerupere; `data.outage.down_minutes` este durata | da |
+| `service.errors` | multe cereri către o aplicație online a unui proiect plătit se încheie cu o eroare de server: cel puțin 10 răspunsuri cu un 5xx în 5 minute și cel puțin 20% din total; `data.errors` conține numărul de erori, numărul de cereri și procentul | da |
 | `domain.verified` | un domeniu propriu este verificat și certificatul său este în curs de emitere | da |
 | `certificate.issued` | un domeniu propriu este online prin HTTPS | da |
-| `domain.failed` | configurarea unui domeniu propriu s-a blocat sau înregistrările sale au dispărut | da |
-| `domain.down` | un domeniu propriu online a încetat să răspundă (trei verificări consecutive din exterior: nicio conexiune sau un 5xx); o singură dată per întrerupere | da |
-| `domain.recovered` | domeniul răspunde din nou după o întrerupere; `data.domain.down_minutes` este durata acesteia | da |
-| `certificate.expiring` | certificatul unui domeniu propriu online expiră în cel mult 7 zile (reînnoirea s-a blocat) | da |
+| `domain.failed` | configurarea unui domeniu propriu este blocată sau înregistrările sale au dispărut | da |
+| `domain.down` | un domeniu propriu online nu mai răspunde (trei verificări consecutive din exterior: nicio conexiune sau un 5xx); o singură dată per întrerupere | da |
+| `domain.recovered` | domeniul răspunde din nou după o întrerupere; `data.domain.down_minutes` este durata | da |
+| `certificate.expiring` | certificatul unui domeniu propriu online expiră în următoarele 7 zile (reînnoirea este blocată) | da |
 | `mail.domain_verified` | un domeniu de trimitere pentru e-mailul aplicației este pregătit | da |
-| `mail.domain_failed` | un domeniu de trimitere nu poate trimite (înregistrări dispărute, configurare expirată, pus pe pauză) | da |
-| `mail.suspended` | trimiterea e-mailurilor aplicației a fost suspendată (bounce-uri sau reclamații peste prag) | da |
+| `mail.domain_failed` | un domeniu de trimitere nu poate trimite (înregistrările au dispărut, configurarea a expirat, este suspendat temporar) | da |
+| `mail.suspended` | trimiterea e-mailului aplicației a fost suspendată (mesaje respinse sau reclamații peste prag) | da |
 | `quota.warning` | o limită este la 80% | da |
 | `quota.reached` | o limită este atinsă | da |
-| `project.plan_changed` | un proiect a trecut la alt plan, de exemplu înapoi la planul gratuit când s-a încheiat un contract plătit | da |
-| `project.paused` | un proiect gratuit este pus pe pauză după 7 zile fără trafic real | întotdeauna |
-| `project.deletion_warning` | un proiect gratuit pus pe pauză va fi șters peste 30 sau peste 7 zile; se pregătește un export nou al datelor sale, care, odată finalizat, poate fi descărcat de pe pagina proiectului timp de 7 zile | întotdeauna |
-| `project.deleted` | un proiect gratuit pus pe pauză a fost șters după șase luni | întotdeauna |
+| `project.plan_changed` | un proiect a trecut la alt plan, de exemplu înapoi la planul gratuit la încheierea unui contract plătit | da |
+| `project.paused` | un proiect gratuit este pus în pauză după 7 zile fără trafic real | întotdeauna |
+| `project.deletion_warning` | un proiect gratuit aflat în pauză va fi șters peste 30 de zile sau peste 7 zile; un export nou al datelor sale este în curs de pregătire și poate fi descărcat de pe pagina proiectului timp de 7 zile după finalizare | întotdeauna |
+| `project.deleted` | un proiect gratuit aflat în pauză a fost șters după șase luni | întotdeauna |
 | `billing.payment_failed` | o plată a eșuat | întotdeauna |
-| `database.backup_failed` | backup-ul continuu al unei baze de date eșuează | da |
+| `database.backup_failed` | backupul continuu al unei baze de date eșuează | da |
 | `database.restore_test_failed` | testul lunar de restaurare al unei baze de date a eșuat | da |
 | `database.restored` | o restaurare s-a încheiat | nu |
-| `security.scan_findings` | verificarea dinaintea implementării a găsit un secret în cod, o vulnerabilitate critică sau un fișier `.env` inclus într-un commit | întotdeauna |
-| `maintenance.scheduled` | Figala a anunțat o mentenanță a platformei: planificată cu cel puțin 5 zile înainte, o remediere urgentă de securitate cu un preaviz mai scurt; `data.maintenance` conține titlul, tipul, începutul, sfârșitul și componentele afectate | întotdeauna |
+| `security.scan_findings` | verificarea dinaintea implementării a găsit un secret în cod, o vulnerabilitate critică sau un `.env` inclus într-un commit | întotdeauna |
+| `maintenance.scheduled` | Figala a anunțat lucrări de mentenanță a platformei: cele planificate cu cel puțin 5 zile înainte, o remediere urgentă de securitate cu un preaviz mai scurt; `data.maintenance` conține titlul, tipul, începutul, sfârșitul și componentele afectate | întotdeauna |
 | `maintenance.reminder` | mentenanța anunțată începe peste 24 de ore | întotdeauna |
-| `maintenance.canceled` | mentenanța anunțată nu va mai avea loc; `data.maintenance.cancel_reason` spune de ce | întotdeauna |
+| `maintenance.canceled` | mentenanța anunțată nu va mai avea loc; `data.maintenance.cancel_reason` indică motivul | întotdeauna |
 
-`service.crashed` și `service.oom` sosesc cel mult o dată pe oră pentru fiecare serviciu și fiecare dintre ele cel mult o dată pe zi pentru aceeași
-implementare; nu sunt trimise cât timp serviciul este în curs de implementare, este în repaus sau este oprit. Un crash în timpul unei implementări sosește ca `deployment.failed`.
+`service.crashed`, `service.oom` și `service.errors` sunt trimise cel mult o dată pe oră per serviciu, iar fiecare dintre ele cel mult o dată pe
+zi pentru aceeași implementare; nu sunt trimise cât timp serviciul este în curs de implementare, este în repaus sau este oprit. O cădere în timpul unei implementări este trimisă ca
+`deployment.failed`.
+
+Verificarea disponibilității constă într-un `GET /` pe minut de la o mașină din Helsinki, din afara platformei. O aplicație cu un domeniu propriu online este
+verificată pe acel domeniu (`domain.down`, `domain.recovered`), orice altă aplicație a unui proiect plătit la adresa sa `figala.app`. Orice
+răspuns sub 500 este considerat funcțional, inclusiv o pagină de autentificare sau un 404. Aplicațiile proiectelor gratuite nu sunt verificate: cererile le-ar ține
+active.
 
 E-mailul nu poate fi dezactivat pentru `billing.payment_failed`, `security.scan_findings`, evenimentele proiectelor gratuite
-(`project.paused`, `project.deletion_warning`, `project.deleted`) și mentenanța platformei (`maintenance.*`; starea
-curentă și fiecare incident se găsesc pe https://status.getfigala.com). Un canal nou de tip webhook, Slack, Discord sau Telegram primește
-implementările eșuate și cele online, crash-urile și repornirile din cauza lipsei de memorie în producție, previzualizările care așteaptă aprobare,
-domeniile, evenimentele proiectelor gratuite, backup-urile și testele de restaurare eșuate, constatările de securitate și mentenanța platformei; puteți modifica acest lucru pentru fiecare
+(`project.paused`, `project.deletion_warning`, `project.deleted`) și mentenanța platformei (`maintenance.*`; starea în timp real
+și toate incidentele se găsesc la https://status.getfigala.com). Un canal nou de webhook, Slack, Discord sau Telegram primește
+implementările eșuate și cele online, întreruperile, erorile de server, căderile și repornirile din lipsă de memorie în producție, previzualizările care așteaptă aprobarea,
+domeniile, evenimentele proiectelor gratuite, backupurile și testele de restaurare eșuate, constatările de securitate și mentenanța platformei; puteți modifica acest lucru pentru fiecare
 eveniment.
 
 ## Cererea webhook
@@ -90,13 +99,13 @@ Figala-Signature: t=1763812345,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56
 ```
 
 - `id` este același la fiecare reîncercare a aceluiași eveniment: procesați fiecare `id` o singură dată.
-- `ping` este evenimentul de test (de la **Trimite test** de pe pagină sau prin `POST /v1/webhooks/{id}/test`).
+- `ping` este evenimentul de test (din **Send test** de pe pagină sau prin `POST /v1/webhooks/{id}/test`).
 - Răspundeți cu orice `2xx` în cel mult 10 secunde. Redirecționările nu sunt urmate.
 
-## Verificați semnătura
+## Verificarea semnăturii
 
-Secretul de semnare (`fgl_whsec_…`) este afișat o singură dată, când creați webhook-ul sau îi rotiți secretul. Semnătura este
-`v1 = hex(HMAC-SHA256(secret, "<t>.<raw body>"))`. Calculați-o pe corpul brut al cererii, înainte de a parsa JSON-ul, și respingeți un
+Secretul de semnare (`fgl_whsec_…`) este afișat o singură dată, când creați webhook-ul sau când îi rotiți secretul. Semnătura este
+`v1 = hex(HMAC-SHA256(secret, "<t>.<raw body>"))`. Calculați-o pe corpul brut al cererii, înainte de parsarea JSON-ului, și respingeți un
 `t` aflat la mai mult de 5 minute față de ceasul dumneavoastră.
 
 ```js
@@ -114,29 +123,29 @@ export function verifyFigala(header, rawBody, secret, toleranceSeconds = 300) {
 }
 ```
 
-După o rotire a secretului, fiecare cerere conține două valori `v1` timp de 24 de ore, una cu secretul nou și una cu
-secretul anterior, astfel încât puteți face trecerea fără să pierdeți vreun eveniment.
+După rotirea unui secret, fiecare cerere conține două valori `v1` timp de 24 de ore, una cu secretul nou și una cu
+secretul anterior, astfel încât să puteți face trecerea fără a pierde vreun eveniment.
 
 ## Reîncercări
 
 O livrare care nu primește un `2xx` este reîncercată la aproximativ 1 minut, 5 minute, 30 de minute, 2 ore, 6 ore, 12 ore
-și 24 de ore după eveniment (8 încercări). Un `429` cu `Retry-After` este respectat. După 10 livrări eșuate consecutiv,
-canalul este dezactivat, iar proprietarii primesc un e-mail; reactivați-l de pe pagină. Canalele Slack și Discord sunt
+și 24 de ore după eveniment (8 încercări). Un `429` cu `Retry-After` este respectat. După 10 livrări eșuate consecutive,
+canalul este dezactivat și proprietarii primesc un e-mail; activați-l din nou pe pagină. Canalele Slack și Discord sunt
 dezactivate imediat când destinația nu mai există (canalul a fost arhivat sau webhook-ul a fost șters), iar cele Telegram când botul
 a fost blocat sau eliminat din grup. Ultimele 50 de livrări ale unui canal, cu codul de răspuns, se găsesc pe pagină
-și la `GET /v1/notification-channels/{id}/deliveries`; o livrare eșuată poate fi trimisă din nou.
+și la `GET /v1/notification-channels/{id}/deliveries`; una eșuată poate fi trimisă din nou.
 
-## Adrese webhook
+## Adresele webhook
 
-URL-ul trebuie să înceapă cu `https://`, să nu conțină nume de utilizator sau parolă, să folosească portul 443 sau 1024-65535 și să se rezolve doar la adrese
-publice. Acest lucru este verificat când adăugați webhook-ul și din nou înaintea fiecărei cereri, iar cererea este trimisă către
+URL-ul trebuie să înceapă cu `https://`, să nu conțină nume de utilizator sau parolă, să folosească portul 443 sau 1024-65535 și să se rezolve numai la adrese
+publice. Acest lucru este verificat când adăugați webhook-ul și din nou înaintea fiecărei cereri, iar cererea este trimisă la
 adresa care a fost verificată.
 
-## Conectați Slack, Discord sau Telegram
+## Conectarea Slack, Discord sau Telegram
 
 - **Slack:** în Slack, creați un incoming webhook pentru canal (o aplicație cu Incoming Webhooks activat), copiați
   URL-ul acestuia și lipiți-l pe pagină la **Slack**.
-- **Discord:** în setările canalului, **Integrări**, **Webhook-uri**, creați un webhook, copiați URL-ul acestuia și lipiți-l la
+- **Discord:** în setările canalului, **Integrations**, **Webhooks**, creați un webhook, copiați URL-ul acestuia și lipiți-l la
   **Discord**.
-- **Telegram:** alegeți **Conectare** la **Telegram**. Linkul deschide botul Figala; apăsați **Start** (sau alegeți un grup în care
-  să adăugați botul). Linkul este valabil 30 de minute și funcționează o singură dată.
+- **Telegram:** alegeți **Connect** la **Telegram**. Linkul deschide botul Figala; apăsați **Start** (sau alegeți un grup în
+  care să adăugați botul). Linkul este valabil 30 de minute și funcționează o singură dată.

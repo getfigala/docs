@@ -1,6 +1,6 @@
 ---
 description: Transactional email from your app on Figala: turning it on, the SMTP variables, your sending domain with three CNAMEs and DMARC, the monthly limits, bounces and the log.
-updated: 2026-12-05
+updated: 2026-12-23
 nav: App email
 ---
 
@@ -63,7 +63,7 @@ Until a domain is active:
 
 ## Limits
 
-- **Per month**, with the plan: free 200 (at most 50 a day), Pro 2,500, Business 5,000, Studio 5,000, Agency 10,000
+- **Per month**, with the plan: free 200 (at most 50 a day), Pro 2,500, Business 5,000, Studio 5,000, Agency 15,000
   messages; more in packs of 10,000 (not on the free plan). At 80% you get a notice; at 100% the server refuses new messages (`550 [mail.quota]`) until the next
   month or a pack.
 - **In a new project's first 14 days**: at most 100 messages a day on a paid plan (the free plan stays at 50 a day).

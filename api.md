@@ -250,6 +250,12 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 |---|---|---|
 | `POST` | `/v1/config/validate` | Validate figala.toml without a project and without sign-in (the body is the raw TOML); every error at once, with its key path, and line and column for TOML errors. The schema: https://figala.dev/schema/figala.json |
 
+## Compose
+
+| Method | Path | What it does |
+|---|---|---|
+| `POST` | `/v1/compose` | Convert a Docker Compose file to figala.toml, without a project and without sign-in (the body is the raw YAML, at most 64 KiB). Nothing is created or stored. Containers become services; Postgres, MariaDB or Redis becomes the managed database; addresses, users and passwords of the database become references; secret values are never copied: they are generated, or listed in set_after. notes says what has no equivalent; errors lists what to fix by hand before applying it (valid is false then) |
+
 ## Databases
 
 | Method | Path | What it does |

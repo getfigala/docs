@@ -1,15 +1,15 @@
 ---
-description: Despliega una carpeta antes de tener una cuenta de Figala y luego hazte cargo de la aplicación con un enlace para reclamar; los límites de un despliegue antes de iniciar sesión.
+description: Despliega una carpeta antes de tener una cuenta de Figala y toma después el control de la aplicación con un enlace para reclamar; los límites de un despliegue antes de iniciar sesión.
 nav: Desplegar antes de iniciar sesión
-updated: 2026-11-20
+updated: 2026-12-23
 source: claim.md
-source_hash: 54eeb118d927e7ed
+source_hash: 9bff843631f19a1a
 translation: machine
 ---
 # Desplegar antes de iniciar sesión
 
-Puedes desplegar una carpeta antes de tener una cuenta. La aplicación se compila y se ejecuta al momento, pero solo la persona que la reclame
-puede abrirla. Así es como un agente te muestra primero una aplicación en producción y te pide que te registres después.
+Puedes desplegar una carpeta antes de tener una cuenta. El build de la aplicación se hace y esta se ejecuta de inmediato, pero solo la persona que la reclama
+puede abrirla. Así, un agente te enseña primero una aplicación en producción y te pide que te registres después.
 
 ```bash
 npx figala deploy        # nobody signed in: deploys anyway
@@ -27,20 +27,25 @@ La herramienta `deploy` del servidor MCP local devuelve directamente el enlace p
 | una base de datos | un volumen |
 | leer los logs | hacer pública la aplicación |
 
-La dirección de la aplicación funciona desde el principio, pero todos, salvo quien la reclama, ven una página neutra hasta que se reclama.
+Un `figala.toml` en la carpeta también se aplica aquí, dentro de estos límites: la configuración de un servicio, un Postgres y las
+variables. Lo que tiene que esperar a que inicies sesión (más servicios, volúmenes, almacenamiento de archivos, correo, dominios propios) se omite, y
+`config.warnings` en el resultado indica cada parte. La CLI lo hace desde la versión 0.3.0; las versiones anteriores ignoran el archivo antes de
+iniciar sesión.
+
+La dirección de la aplicación funciona desde el principio, pero todos, excepto quien la reclama, ven una página neutra hasta que se reclama.
 
 ## Las reglas
 
-- **Una hora.** Una aplicación que nadie reclama se elimina pasada una hora.
-- **Un enlace para reclamar es válido durante 15 minutos.** Pedir uno nuevo (`figala claim`) anula el anterior, así que un agente
-  lo crea cuando estés listo para abrirlo.
-- **Quien acepta el enlace se queda con la aplicación.** No lo reenvíes; un agente te lo entrega sin modificarlo y nunca lo abre
-  por su cuenta.
+- **Una hora.** Una aplicación que nadie reclama se elimina al cabo de una hora.
+- **Un enlace para reclamar funciona durante 15 minutos.** Pedir uno nuevo (`figala claim`) anula el anterior, así que un agente
+  lo crea cuando estás listo para abrirlo.
+- **Quien acepta el enlace se queda con la aplicación.** No lo reenvíes; un agente te lo da sin modificar y nunca lo abre
+  él mismo.
 - **Después de reclamarla**, la aplicación es un proyecto gratuito en tu organización personal, en la dirección que elijas
-  (`<name>.figala.app`); tras una breve revisión del contenido, cualquiera puede abrirla. No hace falta tarjeta. El acceso
-  temporal del agente termina: para continuar, el agente inicia sesión (`figala login`).
-- **Se aplica un límite diario** por dirección de red, y la plataforma puede rechazar despliegues antes de iniciar sesión cuando
-  está saturada (`sandbox.daily_limit`, `sandbox.no_capacity`). Los despliegues con sesión iniciada no tienen ese límite.
+  (`<name>.figala.app`); tras una breve comprobación del contenido, cualquiera puede abrirla. No se necesita tarjeta. El acceso temporal del agente
+  termina: para continuar, inicia sesión (`figala login`).
+- **Un límite diario** se aplica por dirección de red, y la plataforma puede rechazar despliegues antes de iniciar sesión cuando está
+  ocupada (`sandbox.daily_limit`, `sandbox.no_capacity`). Los despliegues con sesión iniciada no tienen ese límite.
 
 ## Para un agente
 
@@ -51,6 +56,7 @@ figala claim --status --json   # active, claimed or expired
 ```
 
 La API que hay detrás: `POST https://api.figala.dev/v1/sandbox/deployments` sin autenticación devuelve el despliegue
-y un `agent_token` temporal; `POST /v1/sandbox/deployments/{id}/claim` devuelve `claim_url`, `user_code`, `expires_in`
-e `interval`. Consulta `GET /v1/sandbox/deployments/{id}` cada `interval` segundos hasta que `status` sea `claimed`. La
-guía completa de inicio de sesión para agentes: `https://figala.dev/auth.md`.
+y un `agent_token` temporal; `PUT /v1/projects/{project_id}/config` con ese token aplica el texto de un
+`figala.toml`; `POST /v1/sandbox/deployments/{id}/claim` devuelve `claim_url`, `user_code`, `expires_in`
+e `interval`. Consulta `GET /v1/sandbox/deployments/{id}` cada `interval` segundos hasta que `status` sea `claimed`. La guía
+completa de inicio de sesión para agentes: `https://figala.dev/auth.md`.

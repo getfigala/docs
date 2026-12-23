@@ -1,6 +1,6 @@
 ---
 description: Deploy a folder before you have a Figala account, then take the app over with a claim link; the limits of a deployment before sign-in.
-updated: 2026-11-20
+updated: 2026-12-23
 nav: Deploy before sign-in
 ---
 
@@ -24,6 +24,11 @@ The local MCP server's `deploy` tool returns the claim link (`claim_url`) direct
 | set variables | app email |
 | a database | a volume |
 | read the logs | making the app public |
+
+A `figala.toml` in the folder applies here too, within these limits: the settings of one service, one Postgres and the
+variables. What waits until you sign in (further services, volumes, file storage, email, custom domains) is left out, and
+`config.warnings` in the result names each part. The CLI does this from 0.3.0; earlier versions ignore the file before
+sign-in.
 
 The app's address works from the start, but everyone except the claimer sees a neutral page until it is claimed.
 
@@ -49,6 +54,7 @@ figala claim --status --json   # active, claimed or expired
 ```
 
 The API behind it: `POST https://api.figala.dev/v1/sandbox/deployments` without authentication returns the deployment
-and a temporary `agent_token`; `POST /v1/sandbox/deployments/{id}/claim` returns `claim_url`, `user_code`, `expires_in`
+and a temporary `agent_token`; `PUT /v1/projects/{project_id}/config` with that token applies the text of a
+`figala.toml`; `POST /v1/sandbox/deployments/{id}/claim` returns `claim_url`, `user_code`, `expires_in`
 and `interval`. Poll `GET /v1/sandbox/deployments/{id}` every `interval` seconds until `status` is `claimed`. The full
 sign-in guide for agents: `https://figala.dev/auth.md`.

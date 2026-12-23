@@ -47,6 +47,7 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `auth.token_not_allowed` | This needs the user's own signed-in session: ask the user to do it in the Figala dashboard. |
 | `billing.payment_required` | Read reason and hint: usually the user opens the checkout_url (it moves the named project to a paid plan), then retry. The free plan keeps running meanwhile. |
 | `claim.invalid_code` | Ask the agent for a new claim link (POST /v1/sandbox/deployments/{id}/claim); a link lives 15 minutes. |
+| `config.compose_invalid` | Send the text of a Docker Compose file (docker-compose.yml) with at least one service that runs your app; the message says what could not be read. |
 | `config.invalid` | Fix figala.toml at each details[].path (with line and column for TOML syntax errors), check it with POST /v1/config/validate (the validate_config tool), then apply it again. |
 | `deployment.not_failed` | Only a failed deployment can be explained; check its status with GET /v1/deployments/{id}. |
 | `github.not_configured` | GitHub is not available on Figala's side right now: deploy the folder instead, or retry later. |

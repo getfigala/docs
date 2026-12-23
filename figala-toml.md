@@ -57,7 +57,7 @@ One table per service; the name is 1-20 characters `[a-z0-9-]`, starts with a le
 | `build` | string | build command; optional: Railpack detects it |
 | `start` | string | start command; optional: the detected one or the image's own |
 | `command` | string | cron: the command to run (instead of start) |
-| `dockerfile` | string | path of the Dockerfile in the repository; if present, the build uses it |
+| `dockerfile` | string | path of the Dockerfile in the repository; without it, a file named Dockerfile in the root directory of the service is used, unless build is set |
 | `port` | integer | (1-65535) |
 | `health` | string | health check path (starts with /); without it, a TCP check on the port |
 | `predeploy` | string | pre-deploy command (migration): runs once before the switch; on failure the old version stays |

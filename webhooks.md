@@ -1,6 +1,6 @@
 ---
 description: Notifications from Figala by e-mail, webhook, Slack, Discord and Telegram: the events, the signed webhook request and how to verify it, retries for 24 hours, and how to connect each channel.
-updated: 2026-12-05
+updated: 2026-12-23
 nav: Notifications and webhooks
 ---
 
@@ -36,6 +36,9 @@ Destinations are stored encrypted; the dashboard and the API show only the host 
 | `job.finished` | a one-off job finished or failed | no |
 | `service.crashed` | a live service in production keeps restarting: 3 restarts within 10 minutes, or 4 within 30; `data.restarts` has the count and the window, `data.exit` the last exit code | yes |
 | `service.oom` | a live service in production ran out of memory and was restarted; `data.memory.limit_mb` is its limit, `data.memory.plan_limit_mb` the app memory of the project under its plan, `data.memory.instances` the number of instances it runs in (they share that memory) | yes |
+| `service.down` | a live app of a paid project stopped answering on its `figala.app` address (three checks in a row from outside: no connection or a 5xx); once per outage | yes |
+| `service.recovered` | the app answers again after an outage; `data.outage.down_minutes` is the length | yes |
+| `service.errors` | many requests to a live app of a paid project end with a server error: at least 10 responses with a 5xx within 5 minutes, and at least 20% of all; `data.errors` has the count, the number of requests and the percentage | yes |
 | `domain.verified` | a custom domain is verified and its certificate is being issued | yes |
 | `certificate.issued` | a custom domain is live over HTTPS | yes |
 | `domain.failed` | a custom domain setup is stuck or its records are gone | yes |
@@ -60,13 +63,19 @@ Destinations are stored encrypted; the dashboard and the API show only the host 
 | `maintenance.reminder` | the announced maintenance starts in 24 hours | always |
 | `maintenance.canceled` | the announced maintenance will not happen; `data.maintenance.cancel_reason` says why | always |
 
-`service.crashed` and `service.oom` come at most once an hour per service, and each of them at most once a day for the same
-deployment; they stay silent while the service deploys, sleeps or is stopped. A crash during a deploy comes as `deployment.failed`.
+`service.crashed`, `service.oom` and `service.errors` come at most once an hour per service, and each of them at most once a
+day for the same deployment; they stay silent while the service deploys, sleeps or is stopped. A crash during a deploy comes as
+`deployment.failed`.
+
+The uptime check is one `GET /` a minute from a machine in Helsinki, outside the platform. An app with a live custom domain is
+checked on that domain (`domain.down`, `domain.recovered`), every other app of a paid project on its `figala.app` address. Any
+answer below 500 counts as up, a login page or a 404 too. Apps of free projects are not checked: the requests would keep them
+awake.
 
 E-mail cannot be turned off for `billing.payment_failed`, `security.scan_findings`, the free project events
 (`project.paused`, `project.deletion_warning`, `project.deleted`) and platform maintenance (`maintenance.*`; the live
 status and every incident are on https://status.getfigala.com). A new webhook, Slack, Discord or Telegram channel gets
-the failed and live deployments, crashes and out-of-memory restarts in production, previews waiting for approval,
+the failed and live deployments, outages, server errors, crashes and out-of-memory restarts in production, previews waiting for approval,
 domains, the free project events, failing backups and restore tests, security findings, and platform maintenance; you can change this per
 event.
 

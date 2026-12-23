@@ -1,6 +1,6 @@
 ---
 description: Move an app to Figala from Vercel, Netlify, Railway, Render, Heroku, Koyeb, Lovable, Bolt or Val Town: the compatibility report with the replacement for each finding, the variables, the Postgres database with a row-count check, the figala.app address and the domain switch.
-updated: 2026-12-21
+updated: 2026-12-23
 nav: Migrate from another platform
 ---
 
@@ -33,6 +33,7 @@ pattern, the files and the replacement:
 | `api/` functions (Vercel, without Next.js), `netlify/functions/` | Routes of the app, or a separate service |
 | `netlify.toml`, Netlify Forms, `@netlify/*` | `figala.toml`; the form handled by the app, the mail sent with [app email](/docs/email) |
 | `Procfile`, `app.json`, `railway.json`, `render.yaml` | Services and databases in [`figala.toml`](/docs/figala-toml) |
+| `docker-compose.yml` | Converted to `figala.toml` for you: [Deploy from a Docker Compose file](/docs/docker-compose) |
 | `process.env.VERCEL_URL` and other platform variables | Your own variable, or the service address |
 
 Start a report from a repository in your organization's GitHub installation (Figala only reads it):

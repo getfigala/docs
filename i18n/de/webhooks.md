@@ -1,75 +1,84 @@
 ---
-description: Benachrichtigungen von Figala per E-Mail, Webhook, Slack, Discord und Telegram: die Ereignisse, die signierte Webhook-Anfrage und wie Sie sie prüfen, Wiederholungen über 24 Stunden und wie Sie jeden Kanal verbinden.
+description: Benachrichtigungen von Figala per E-Mail, Webhook, Slack, Discord und Telegram: die Ereignisse, die signierte Webhook-Anfrage und ihre Prüfung, Wiederholungen über 24 Stunden und das Verbinden der einzelnen Kanäle.
 nav: Benachrichtigungen und Webhooks
-updated: 2026-12-05
+updated: 2026-12-23
 source: webhooks.md
-source_hash: 4f33184b944616d3
+source_hash: b4895c9efa39b04a
 translation: machine
 ---
 # Benachrichtigungen und Webhooks
 
-Figala informiert Sie, wenn etwas Ihre Aufmerksamkeit braucht: Ein Deployment ist fehlgeschlagen, eine Domain ist live, ein Limit ist
-fast erreicht, ein Backup schlägt fehl. Jedes Ereignis kann per E-Mail, als signierter Webhook an Ihren eigenen Endpunkt und an Slack, Discord oder
-Telegram gehen. Sie legen das pro Ereignis auf der Seite **Benachrichtigungen** in den Einstellungen Ihrer Organisation fest oder über die
+Figala informiert Sie, wenn etwas Ihre Aufmerksamkeit erfordert: Ein Deployment ist fehlgeschlagen, eine Domain ist live, ein Limit ist fast erreicht, ein
+Backup schlägt fehl. Jedes Ereignis kann per E-Mail, als signierter Webhook an Ihren eigenen Endpunkt und an Slack, Discord oder
+Telegram gesendet werden. Sie wählen dies pro Ereignis auf der Seite **Notifications** in den Einstellungen Ihrer Organisation oder über die
 [API](/docs/api).
 
 ## Kanäle
 
-| Kanal | Verbindung | Was ankommt |
+| Kanal | So verbinden Sie ihn | Was ankommt |
 |---|---|---|
-| E-Mail | immer aktiv | eine Nachricht an alle Inhaber und Admins mit bestätigter Adresse |
-| Webhook | eine eigene https-URL | ein signierter JSON-`POST` pro Ereignis |
-| Slack | eine Incoming-Webhook-URL (`https://hooks.slack.com/services/…`) | eine kurze Nachricht mit Link |
-| Discord | eine Kanal-Webhook-URL (`https://discord.com/api/webhooks/…`) | eine kurze Nachricht mit Link; Erwähnungen sind deaktiviert |
-| Telegram | ein einmaliger Link zum Figala-Bot, in einem privaten Chat oder einer Gruppe | eine kurze Nachricht mit Link |
+| E-Mail | immer aktiv | eine Nachricht an alle Inhaber und Admins mit verifizierter Adresse |
+| Webhook | eine https-URL von Ihnen | ein signierter JSON-`POST` für jedes Ereignis |
+| Slack | die URL eines eingehenden Webhooks (`https://hooks.slack.com/services/…`) | eine kurze Nachricht mit einem Link |
+| Discord | die Webhook-URL eines Kanals (`https://discord.com/api/webhooks/…`) | eine kurze Nachricht mit einem Link; Erwähnungen sind deaktiviert |
+| Telegram | ein einmaliger Link zum Figala-Bot, in einem privaten Chat oder einer Gruppe | eine kurze Nachricht mit einem Link |
 
 Eine Organisation kann bis zu 10 Kanäle haben. Ein neuer Slack-, Discord- oder Telegram-Kanal erhält sofort eine Testnachricht.
-Ziele werden verschlüsselt gespeichert; Dashboard und API zeigen nur den Host und die letzten vier Zeichen.
+Ziele werden verschlüsselt gespeichert; das Dashboard und die API zeigen nur den Host und die letzten vier Zeichen.
 
 ## Ereignisse
 
-| Ereignis | Wann | E-Mail standardmäßig |
+| Ereignis | Wann | Standardmäßig per E-Mail |
 |---|---|---|
-| `deployment.failed` | ein Build oder ein Start ist fehlgeschlagen, in jeder Umgebung | ja |
-| `deployment.succeeded` | ein neues Deployment ist in der Produktionsumgebung live | nein |
-| `deployment.rolled_back` | ein Rollback ist in der Produktionsumgebung live | nein |
+| `deployment.failed` | ein Build oder ein Start ist fehlgeschlagen, in einer beliebigen Umgebung | ja |
+| `deployment.succeeded` | ein neues Deployment ist in der Produktion live | nein |
+| `deployment.rolled_back` | ein Rollback ist in der Produktion live | nein |
 | `deployment.created` | ein Deployment wurde in die Warteschlange gestellt | nein |
 | `preview.approval_required` | ein Pull Request aus einem Fork wartet auf Ihre Freigabe | ja |
 | `job.finished` | ein einmaliger Job wurde abgeschlossen oder ist fehlgeschlagen | nein |
-| `service.crashed` | ein live laufender Service in der Produktionsumgebung startet immer wieder neu: 3 Neustarts innerhalb von 10 Minuten oder 4 innerhalb von 30; `data.restarts` enthält die Anzahl und das Zeitfenster, `data.exit` den letzten Exit-Code | ja |
-| `service.oom` | einem live laufenden Service in der Produktionsumgebung ist der Arbeitsspeicher ausgegangen, und er wurde neu gestartet; `data.memory.limit_mb` ist sein Limit, `data.memory.plan_limit_mb` der App-Arbeitsspeicher des Projekts in seinem Tarif, `data.memory.instances` die Anzahl der Instanzen, in denen er läuft (sie teilen sich diesen Speicher) | ja |
-| `domain.verified` | eine eigene Domain ist verifiziert, und ihr Zertifikat wird ausgestellt | ja |
+| `service.crashed` | ein Service, der in der Produktion live ist, startet immer wieder neu: 3 Neustarts innerhalb von 10 Minuten oder 4 innerhalb von 30; `data.restarts` enthält die Anzahl und das Zeitfenster, `data.exit` den letzten Exit-Code | ja |
+| `service.oom` | einem Service, der in der Produktion live ist, ging der Arbeitsspeicher aus und er wurde neu gestartet; `data.memory.limit_mb` ist sein Limit, `data.memory.plan_limit_mb` der App-Arbeitsspeicher des Projekts in seinem Tarif, `data.memory.instances` die Anzahl der Instanzen, in denen er läuft (sie teilen sich diesen Arbeitsspeicher) | ja |
+| `service.down` | eine Live-App eines kostenpflichtigen Projekts antwortet nicht mehr unter ihrer `figala.app`-Adresse (drei Prüfungen von außen in Folge: keine Verbindung oder ein 5xx); einmal pro Ausfall | ja |
+| `service.recovered` | die App antwortet nach einem Ausfall wieder; `data.outage.down_minutes` ist die Dauer | ja |
+| `service.errors` | viele Anfragen an eine Live-App eines kostenpflichtigen Projekts enden mit einem Serverfehler: mindestens 10 Antworten mit einem 5xx innerhalb von 5 Minuten und mindestens 20% aller Antworten; `data.errors` enthält die Anzahl, die Zahl der Anfragen und den Prozentsatz | ja |
+| `domain.verified` | eine eigene Domain ist verifiziert und ihr Zertifikat wird ausgestellt | ja |
 | `certificate.issued` | eine eigene Domain ist über HTTPS live | ja |
-| `domain.failed` | die Einrichtung einer eigenen Domain hängt fest, oder ihre Einträge sind nicht mehr vorhanden | ja |
-| `domain.down` | eine live geschaltete eigene Domain antwortet nicht mehr (drei Prüfungen in Folge von außen: keine Verbindung oder ein 5xx); einmal pro Ausfall | ja |
+| `domain.failed` | die Einrichtung einer eigenen Domain kommt nicht voran oder ihre Einträge fehlen | ja |
+| `domain.down` | eine eigene Domain, die live ist, antwortet nicht mehr (drei Prüfungen von außen in Folge: keine Verbindung oder ein 5xx); einmal pro Ausfall | ja |
 | `domain.recovered` | die Domain antwortet nach einem Ausfall wieder; `data.domain.down_minutes` ist die Dauer | ja |
-| `certificate.expiring` | das Zertifikat einer live geschalteten eigenen Domain läuft innerhalb von 7 Tagen ab (die Erneuerung hängt fest) | ja |
-| `mail.domain_verified` | eine Absenderdomain für App-E-Mail ist bereit | ja |
-| `mail.domain_failed` | eine Absenderdomain kann nicht senden (Einträge nicht mehr vorhanden, Einrichtung abgelaufen, pausiert) | ja |
-| `mail.suspended` | der Versand von App-E-Mail wurde ausgesetzt (Bounces oder Beschwerden über dem Schwellenwert) | ja |
-| `quota.warning` | ein Limit ist zu 80% erreicht | ja |
+| `certificate.expiring` | das Zertifikat einer eigenen Domain, die live ist, läuft innerhalb von 7 Tagen ab (die Erneuerung kommt nicht voran) | ja |
+| `mail.domain_verified` | eine Absenderdomain für App-E-Mails ist bereit | ja |
+| `mail.domain_failed` | eine Absenderdomain kann nicht senden (Einträge fehlen, Einrichtung abgelaufen, pausiert) | ja |
+| `mail.suspended` | der Versand von App-E-Mails wurde gesperrt (Bounces oder Beschwerden über dem Schwellenwert) | ja |
+| `quota.warning` | ein Limit ist zu 80% ausgeschöpft | ja |
 | `quota.reached` | ein Limit ist erreicht | ja |
-| `project.plan_changed` | ein Projekt wurde in einen anderen Tarif verschoben, zum Beispiel zurück in den kostenlosen Tarif, als ein kostenpflichtiger Vertrag endete | ja |
+| `project.plan_changed` | ein Projekt ist in einen anderen Tarif gewechselt, zum Beispiel zurück in den kostenlosen Tarif, als ein kostenpflichtiger Vertrag endete | ja |
 | `project.paused` | ein kostenloses Projekt wird nach 7 Tagen ohne echten Traffic pausiert | immer |
-| `project.deletion_warning` | ein pausiertes kostenloses Projekt wird in 30 oder in 7 Tagen gelöscht; ein aktueller Export seiner Daten wird vorbereitet und steht nach Fertigstellung 7 Tage lang auf der Projektseite zum Download bereit | immer |
+| `project.deletion_warning` | ein pausiertes kostenloses Projekt wird in 30 oder in 7 Tagen gelöscht; ein aktueller Export seiner Daten wird vorbereitet und kann nach der Fertigstellung 7 Tage lang auf der Projektseite heruntergeladen werden | immer |
 | `project.deleted` | ein pausiertes kostenloses Projekt wurde nach sechs Monaten gelöscht | immer |
 | `billing.payment_failed` | eine Zahlung ist fehlgeschlagen | immer |
 | `database.backup_failed` | das kontinuierliche Backup einer Datenbank schlägt fehl | ja |
 | `database.restore_test_failed` | der monatliche Wiederherstellungstest einer Datenbank ist fehlgeschlagen | ja |
-| `database.restored` | eine Wiederherstellung ist abgeschlossen | nein |
-| `security.scan_findings` | die Prüfung vor dem Deployment hat ein Secret im Code, eine kritische Sicherheitslücke oder eine eingecheckte `.env` gefunden | immer |
-| `maintenance.scheduled` | Figala hat eine Wartung der Plattform angekündigt: mindestens 5 Tage im Voraus geplant, bei einem dringenden Sicherheitsfix mit kürzerer Vorlaufzeit; `data.maintenance` enthält den Titel, die Art, den Beginn, das Ende und die betroffenen Komponenten | immer |
+| `database.restored` | eine Wiederherstellung wurde abgeschlossen | nein |
+| `security.scan_findings` | die Prüfung vor dem Bereitstellen hat ein Secret im Code, eine kritische Schwachstelle oder eine committete `.env` gefunden | immer |
+| `maintenance.scheduled` | Figala hat eine Wartung der Plattform angekündigt: geplante mindestens 5 Tage im Voraus, eine dringende Sicherheitskorrektur mit kürzerer Frist; `data.maintenance` enthält den Titel, die Art, den Beginn, das Ende und die betroffenen Komponenten | immer |
 | `maintenance.reminder` | die angekündigte Wartung beginnt in 24 Stunden | immer |
 | `maintenance.canceled` | die angekündigte Wartung findet nicht statt; `data.maintenance.cancel_reason` nennt den Grund | immer |
 
-`service.crashed` und `service.oom` kommen höchstens einmal pro Stunde und Service, und jedes der beiden höchstens einmal am Tag für dasselbe
-Deployment; sie bleiben stumm, während der Service bereitgestellt wird, schläft oder gestoppt ist. Ein Absturz während eines Deployments kommt als `deployment.failed`.
+`service.crashed`, `service.oom` und `service.errors` werden höchstens einmal pro Stunde und Service gesendet, und jedes dieser Ereignisse höchstens einmal pro
+Tag für dasselbe Deployment; sie werden nicht gesendet, während der Service bereitgestellt wird, schläft oder gestoppt ist. Ein Absturz während des Bereitstellens wird als
+`deployment.failed` gemeldet.
 
-Die E-Mail lässt sich nicht abschalten für `billing.payment_failed`, `security.scan_findings`, die Ereignisse kostenloser Projekte
-(`project.paused`, `project.deletion_warning`, `project.deleted`) und Wartungen der Plattform (`maintenance.*`; der Live-Status
-und jeder Vorfall stehen auf https://status.getfigala.com). Ein neuer Webhook-, Slack-, Discord- oder Telegram-Kanal erhält
-die fehlgeschlagenen und live geschalteten Deployments, Abstürze und Neustarts wegen Speichermangels in der Produktionsumgebung, Previews, die auf Freigabe warten,
-Domains, die Ereignisse kostenloser Projekte, fehlschlagende Backups und Wiederherstellungstests, Sicherheitsfunde und Wartungen der Plattform; Sie können das pro
+Die Verfügbarkeitsprüfung ist ein `GET /` pro Minute von einer Maschine in Helsinki, außerhalb der Plattform. Eine App mit einer eigenen Domain, die live ist, wird
+unter dieser Domain geprüft (`domain.down`, `domain.recovered`), jede andere App eines kostenpflichtigen Projekts unter ihrer `figala.app`-Adresse. Jede
+Antwort unter 500 gilt als erreichbar, auch eine Anmeldeseite oder ein 404. Apps kostenloser Projekte werden nicht geprüft: Die Anfragen würden sie
+wach halten.
+
+E-Mails lassen sich nicht deaktivieren für `billing.payment_failed`, `security.scan_findings`, die Ereignisse kostenloser Projekte
+(`project.paused`, `project.deletion_warning`, `project.deleted`) und die Wartung der Plattform (`maintenance.*`; den aktuellen
+Status und alle Störungen finden Sie unter https://status.getfigala.com). Ein neuer Webhook-, Slack-, Discord- oder Telegram-Kanal erhält
+die fehlgeschlagenen und die live geschalteten Deployments, Ausfälle, Serverfehler, Abstürze und Neustarts wegen fehlenden Arbeitsspeichers in der Produktion, Previews, die auf Freigabe warten,
+Domains, die Ereignisse kostenloser Projekte, fehlschlagende Backups und Wiederherstellungstests, Sicherheitsbefunde und die Wartung der Plattform; Sie können dies pro
 Ereignis ändern.
 
 ## Die Webhook-Anfrage
@@ -89,15 +98,15 @@ Figala-Signature: t=1763812345,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56
          "service":{"id":"…","name":"web"},"environment":{"id":"…","name":"production","kind":"production"}}}
 ```
 
-- `id` ist bei jeder Wiederholung desselben Ereignisses gleich: Verarbeiten Sie jede `id` nur einmal.
-- `ping` ist das Testereignis (über **Test senden** auf der Seite oder `POST /v1/webhooks/{id}/test`).
-- Antworten Sie innerhalb von 10 Sekunden mit einem beliebigen `2xx`. Weiterleitungen werden nicht verfolgt.
+- `id` ist bei jeder Wiederholung desselben Ereignisses gleich: Verarbeiten Sie jede `id` einmal.
+- `ping` ist das Testereignis (über **Send test** auf der Seite oder `POST /v1/webhooks/{id}/test`).
+- Antworten Sie innerhalb von 10 Sekunden mit einem beliebigen `2xx`. Weiterleitungen wird nicht gefolgt.
 
 ## Signatur prüfen
 
-Das Signing-Secret (`fgl_whsec_…`) wird einmal angezeigt, wenn Sie den Webhook anlegen oder sein Secret rotieren. Die Signatur lautet
-`v1 = hex(HMAC-SHA256(secret, "<t>.<raw body>"))`. Berechnen Sie sie über den unveränderten Body, bevor Sie das JSON parsen, und lehnen Sie
-ein `t` ab, das mehr als 5 Minuten von Ihrer Uhr abweicht.
+Das Signatur-Secret (`fgl_whsec_…`) wird einmal angezeigt, wenn Sie den Webhook erstellen oder sein Secret rotieren. Die Signatur ist
+`v1 = hex(HMAC-SHA256(secret, "<t>.<raw body>"))`. Berechnen Sie sie über den unveränderten Body, bevor Sie das JSON parsen, und lehnen Sie ein
+`t` ab, das mehr als 5 Minuten von Ihrer Uhr abweicht.
 
 ```js
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -114,29 +123,29 @@ export function verifyFigala(header, rawBody, secret, toleranceSeconds = 300) {
 }
 ```
 
-Nach einer Rotation des Secrets enthält jede Anfrage 24 Stunden lang zwei `v1`-Werte, einen mit dem neuen und einen mit dem
-bisherigen Secret, sodass Sie umstellen können, ohne ein Ereignis zu verpassen.
+Nach der Rotation eines Secrets enthält jede Anfrage 24 Stunden lang zwei `v1`-Werte, einen mit dem neuen und einen mit dem
+vorherigen Secret, sodass Sie umstellen können, ohne ein Ereignis zu verpassen.
 
 ## Wiederholungen
 
 Eine Zustellung, die kein `2xx` erhält, wird etwa 1 Minute, 5 Minuten, 30 Minuten, 2 Stunden, 6 Stunden, 12 Stunden
 und 24 Stunden nach dem Ereignis wiederholt (8 Versuche). Ein `429` mit `Retry-After` wird berücksichtigt. Nach 10 fehlgeschlagenen Zustellungen in Folge
-wird der Kanal deaktiviert, und die Inhaber erhalten eine E-Mail; aktivieren Sie ihn auf der Seite wieder. Slack- und Discord-Kanäle werden
+wird der Kanal deaktiviert und die Inhaber erhalten eine E-Mail; aktivieren Sie ihn auf der Seite wieder. Slack- und Discord-Kanäle werden
 sofort deaktiviert, wenn das Ziel nicht mehr existiert (der Kanal wurde archiviert oder der Webhook gelöscht), Telegram-Kanäle, wenn der Bot
-blockiert oder aus der Gruppe entfernt wurde. Die letzten 50 Zustellungen eines Kanals mit dem Antwortcode stehen auf der Seite
-und unter `GET /v1/notification-channels/{id}/deliveries`; eine fehlgeschlagene Zustellung können Sie erneut senden.
+blockiert oder aus der Gruppe entfernt wurde. Die letzten 50 Zustellungen eines Kanals finden Sie mit dem Antwortcode auf der Seite
+und unter `GET /v1/notification-channels/{id}/deliveries`; eine fehlgeschlagene Zustellung kann erneut gesendet werden.
 
 ## Webhook-Adressen
 
-Die URL muss mit `https://` beginnen, darf keinen Benutzernamen und kein Passwort enthalten, muss Port 443 oder 1024-65535 verwenden und darf nur auf öffentliche
-Adressen auflösen. Das wird beim Hinzufügen des Webhooks und erneut vor jeder Anfrage geprüft, und die Anfrage geht an die
-geprüfte Adresse.
+Die URL muss mit `https://` beginnen, darf weder Benutzernamen noch Passwort enthalten, muss Port 443 oder 1024-65535 verwenden und darf nur zu öffentlichen
+Adressen aufgelöst werden. Dies wird beim Hinzufügen des Webhooks und erneut vor jeder Anfrage geprüft, und die Anfrage geht an die
+Adresse, die geprüft wurde.
 
 ## Slack, Discord oder Telegram verbinden
 
-- **Slack:** Legen Sie in Slack einen Incoming Webhook für den Kanal an (eine App mit aktivierten Incoming Webhooks), kopieren Sie seine
+- **Slack:** Erstellen Sie in Slack einen eingehenden Webhook für den Kanal (eine App, in der Incoming Webhooks aktiviert ist), kopieren Sie dessen
   URL und fügen Sie sie auf der Seite unter **Slack** ein.
-- **Discord:** Legen Sie in den Kanaleinstellungen unter **Integrationen**, **Webhooks** einen Webhook an, kopieren Sie seine URL und fügen Sie sie unter
+- **Discord:** Erstellen Sie in den Kanaleinstellungen unter **Integrations**, **Webhooks** einen Webhook, kopieren Sie dessen URL und fügen Sie sie unter
   **Discord** ein.
-- **Telegram:** Wählen Sie unter **Telegram** die Option **Verbinden**. Der Link öffnet den Figala-Bot; tippen Sie auf **Starten** (oder wählen Sie eine Gruppe, der
-  der Bot hinzugefügt werden soll). Der Link ist 30 Minuten gültig und funktioniert einmal.
+- **Telegram:** Wählen Sie **Connect** unter **Telegram**. Der Link öffnet den Figala-Bot; drücken Sie **Start** (oder wählen Sie eine Gruppe, zu
+  der Sie den Bot hinzufügen möchten). Der Link ist 30 Minuten gültig und funktioniert einmal.

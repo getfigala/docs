@@ -1,16 +1,16 @@
 ---
-description: Tranzakciós levelek az appodból a Figalán: bekapcsolás, az SMTP-változók, a küldő domained három CNAME-mel és DMARC-kal, a havi korlátok, a visszapattanások és a napló.
+description: Tranzakciós e-mail az appodból a Figalán: bekapcsolás, az SMTP-változók, a küldő domained három CNAME rekorddal és DMARC-kal, a havi korlátok, a visszapattanások és a napló.
 nav: App-levél
-updated: 2026-12-05
+updated: 2026-12-23
 source: email.md
-source_hash: 523119124e08dc2e
+source_hash: d0e09d7578c55a34
 translation: machine
 ---
 # App-levél
 
-Az appod tranzakciós leveleket (regisztráció-megerősítéseket, jelszó-visszaállító leveleket, nyugtákat, értesítéseket) küldhet
-a saját domainedről SMTP-n keresztül. A Figala fogadja az üzenetet, megőrzi, amíg kézbesíti, és rögzíti a visszapattanásokat és a panaszokat.
-Postafiókok, továbbítás és hírlevelek nincsenek: az app-levél olyan üzenetekre való, amelyeket egy-egy ember azért kap, mert
+Az appod tranzakciós e-maileket (regisztrációs megerősítéseket, jelszó-visszaállításokat, nyugtákat, értesítéseket) küldhet a saját
+domainedről SMTP-n keresztül. A Figala fogadja az üzenetet, megőrzi a kézbesítésig, és rögzíti a visszapattanásokat és a panaszokat.
+Nincsenek postafiókok, nincs továbbítás és nincsenek hírlevelek: az app-levél olyan üzenetekre való, amelyeket egyetlen ember kap, mert
 csinált valamit az appodban.
 
 ## Bekapcsolás
@@ -22,14 +22,14 @@ domains = ["example.com"]
 ```
 
 Vagy `figala mail enable` és `figala mail domains add example.com`; MCP-vel: `mail_setup`. Ezután a projekt minden szolgáltatása
-saját SMTP-hozzáférést kap a következő változókban:
+saját SMTP-hitelesítő adatot kap ezekben a változókban:
 
 | Változó | Érték |
 |---|---|
 | `SMTP_URL` | `smtps://<user>:<password>@smtp.figala.app:465` |
-| `SMTP_HOST`, `SMTP_PORT` | `smtp.figala.app`, `465` (TLS már az első bájttól) |
-| `SMTP_USER`, `SMTP_PASSWORD` | a szolgáltatás hozzáférési adatai |
-| `SMTP_FROM` | `noreply@<your domain>`, amint egy küldő domain aktív; addig az ingyenes csomagon `<name>@apps.figala.app`, fizetős csomagon a tesztfeladó |
+| `SMTP_HOST`, `SMTP_PORT` | `smtp.figala.app`, `465` (TLS az első bájttól) |
+| `SMTP_USER`, `SMTP_PASSWORD` | a szolgáltatás hitelesítő adatai |
+| `SMTP_FROM` | `noreply@<your domain>`, amint egy küldő domain aktív; addig az ingyenes csomagban `<name>@apps.figala.app`, fizetős csomagban a tesztfeladó |
 
 ```js
 import nodemailer from "nodemailer";
@@ -37,41 +37,41 @@ const mail = nodemailer.createTransport(process.env.SMTP_URL);
 await mail.sendMail({ from: process.env.SMTP_FROM, to: user.email, subject: "Your sign-in link", text });
 ```
 
-A `figala.toml` fájlban így hivatkozhatsz rájuk: `${{mail.SMTP_URL}}`. A hozzáférés csak az adott szolgáltatás saját
-környezetéből működik; máshol futó app nem tudja használni.
+A `figala.toml` fájlban így hivatkozz rájuk: `${{mail.SMTP_URL}}`. A hitelesítő adat csak az adott szolgáltatás saját
+környezetéből működik; egy máshol futó app nem tudja használni.
 
 ## A küldő domained
 
-A feladó címének (a `From` fejlécben és a borítékban is) a projekt egyik küldő domainjén vagy annak egy aldomainjén kell lennie. A gyökérdomaint
-add hozzá (`example.com`); a Figala három `CNAME` rekordot ad, és egy `DMARC` rekordot, ha a domainnek még nincs:
+A feladónak (a `From` mezőben és a borítékban is) a projekt egyik küldő domainjén vagy annak egy aldomainjén kell lennie. Add hozzá a gyökérdomaint
+(`example.com`); a Figala három `CNAME` rekordot ad, és egy `DMARC` rekordot is, ha a domainnek még nincs:
 
-| Típus | Név | Mire mutat |
+| Típus | Név | Erre mutat |
 |---|---|---|
-| `CNAME` | `ahasend._domainkey.example.com` | egy `dk.figala.app` alatti név (a kimenetből) |
-| `CNAME` | `ahasend2._domainkey.example.com` | egy `dk.figala.app` alatti név (a kimenetből) |
-| `CNAME` | `fgl.example.com` | `mail.figala.app` (ide érkeznek vissza a visszapattanások) |
-| `TXT` | `_dmarc.example.com` | `v=DMARC1; p=none`, csak ha még nincs DMARC-od (a szigorítása rád van bízva) |
+| `CNAME` | `ahasend._domainkey.example.com` | egy név a `dk.figala.app` alatt (a kimenetből) |
+| `CNAME` | `ahasend2._domainkey.example.com` | egy név a `dk.figala.app` alatt (a kimenetből) |
+| `CNAME` | `fgl.example.com` | `mail.figala.app` (ide érkeznek vissza a visszapattanó levelek) |
+| `TXT` | `_dmarc.example.com` | `v=DMARC1; p=none`, csak ha még nincs DMARC rekordod (a szigorítása rajtad múlik) |
 
-A meglévő leveleződ (a postafiók-szolgáltatód MX- és SPF-rekordja) nem változik. A `figala mail domains status example.com` (vagy
-a `mail_dns_status`) minden rekordot megmutat azzal együtt, amit a DNS most válaszol rá.
+A meglévő levelezésed (a postafiók-szolgáltatód MX és SPF rekordja) nem változik. A `figala mail domains status example.com` (vagy a
+`mail_dns_status`) minden rekordnál megmutatja, mit válaszol most a DNS.
 
-Amíg egy domain nem aktív:
+Amíg nincs aktív domain:
 
-- **Az ingyenes csomagon** nincs saját küldő domained (saját domainhez fizetős csomag kell). Az app a
-  `<name>@apps.figala.app` címről küld, ahol a `<name>` a projekt figala.app alatti címe, bármely címzettnek. A válaszok a
-  projekt tulajdonosához érkeznek, hacsak az app nem állít be saját `Reply-To` címet.
-- **Fizetős csomagon** az app tesztüzeneteket küldhet a `<project>@sandbox.figala.dev` címről, kizárólag a projekt csapatának
-  ellenőrzött címeire (projektenként napi 50-et).
+- **Az ingyenes csomagban** nincs saját küldő domain (a saját domainhez fizetős csomag kell). Az app a
+  `<name>@apps.figala.app` címről küld, ahol a `<name>` a projekt figala.app címe, bármilyen címzettnek. A válaszok a
+  projekt tulajdonosához érkeznek, kivéve, ha az app saját `Reply-To` értéket állít be.
+- **Fizetős csomagban** az app tesztüzeneteket küldhet a `<project>@sandbox.figala.dev` címről, kizárólag a projekt csapatának
+  megerősített címeire (projektenként napi 50).
 
 ## Korlátok
 
-- **Havonta**, csomagtól függően: ingyenes 200 (naponta legfeljebb 50), Pro 2500, Business 5000, Studio 5000, Agency 10 000
-  üzenet; továbbiak 10 000-es pótkeretekben (az ingyenes csomagon nem). 80%-nál értesítést kapsz; 100%-nál a szerver elutasítja az új üzeneteket (`550 [mail.quota]`) a következő
-  hónapig vagy egy pótkeret megvásárlásáig.
-- **Egy új projekt első 14 napjában**: fizetős csomagon naponta legfeljebb 100 üzenet (az ingyenes csomagon marad a napi 50).
+- **Havonta**, a csomag részeként: ingyenes 200 (legfeljebb napi 50), Pro 2,500, Business 5,000, Studio 5,000, Agency 15,000
+  üzenet; több 10,000 darabos csomagokban vehető (az ingyenes csomagban nem). 80%-nál értesítést kapsz; 100%-nál a szerver elutasítja az új üzeneteket (`550 [mail.quota]`) a következő
+  hónapig vagy egy üzenetcsomag vásárlásáig.
+- **Egy új projekt első 14 napjában**: fizetős csomagban legfeljebb napi 100 üzenet (az ingyenes csomagban marad a napi 50).
 - **Üzenetenként egy címzett**, legfeljebb 10 MB.
-- **A tömeges küldést a rendszer elutasítja.** Ha ugyanaz az üzenet egy órán belül sok különböző címre megy (új projektnél már
-  20 címre), a projekt küldése leáll: így néz ki egy eltérített kapcsolatfelvételi űrlap.
+- **A tömeges küldést a rendszer elutasítja.** Ha ugyanaz az üzenet egy órán belül sok különböző címre megy (új projektnél
+  20), a projekt küldése leáll: így néz ki egy eltérített kapcsolatfelvételi űrlap.
 - Az átmeneti elutasítás kódja `451`: próbáld újra később, ahogy az SMTP-kliensek maguktól is teszik.
 
 ## Visszapattanások, panaszok és a napló
@@ -82,11 +82,11 @@ figala mail stats --days 7
 figala mail suppressions                       # addresses that bounced or complained
 ```
 
-Végleges visszapattanás vagy spampanasz esetén a cím a projekt tiltólistájára kerül: a neki szóló üzeneteket a szerver
+Végleges visszapattanás vagy spampanasz esetén a cím a projekt tiltólistájára kerül: a rá küldött üzeneteket a rendszer
 `550` kóddal elutasítja, így a feladói hírneved tiszta marad. Ha a cím újra működik, vedd le a listáról a
 `figala mail suppressions remove <address>` paranccsal. MCP-vel: `mail_log`, `mail_suppressions`.
 
-## Kimenő SMTP más szolgáltatók felé
+## Kimenő SMTP más szolgáltatókhoz
 
-A szerverek nem engedélyeznek kimenő kapcsolatot az internet felé a 25-ös, 465-ös és 587-es porton. Ha egy másik
-szolgáltatón keresztül küldenél (például egy hírlevélküldő szolgáltatáson át), annak HTTP API-ját használd.
+A szerverek nem engedélyeznek kimenő kapcsolatot az internet felé a 25, 465 és 587 porton. Ha másik
+szolgáltatón (például egy hírlevél-szolgáltatáson) keresztül küldenél, használd annak HTTP API-ját.

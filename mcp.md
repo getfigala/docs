@@ -29,7 +29,7 @@ The server's instructions to the model:
 | [`list_projects`](#list_projects) | List projects | `read` | both |
 | [`project_status`](#project_status) | Project status | `read` | both |
 | [`create_project`](#create_project) | Create a project | `admin` | both |
-| [`validate_config`](#validate_config) | Validate figala.toml | `read` | both |
+| [`validate_config`](#validate_config) | Validate figala.toml, or make one from Docker Compose | `read` | both |
 | [`deploy`](#deploy) | Deploy | `deploy` | both |
 | [`list_deployments`](#list_deployments) | List deployments | `read` | both |
 | [`deployment_status`](#deployment_status) | Deployment status | `read` | both |
@@ -111,13 +111,15 @@ Scope `admin` · local and hosted
 
 ## validate_config
 
-Check a figala.toml without deploying: every error at once, with the key path, line and column. Pass the text, or locally the folder that holds figala.toml.
+Check a figala.toml without deploying: every error at once, with the key path, line and column. Pass the text, or locally the folder that holds figala.toml. With compose (the text of a docker-compose.yml) it returns the matching figala.toml: containers as services, Postgres, MariaDB or Redis as the managed database, addresses and passwords as references, plus notes and the variables to set after the first deploy (set_after). Nothing is created.
 
 Scope `read` · local and hosted · read-only, idempotent
 
 | Parameter | Type | Description |
 |---|---|---|
 | `config` | string | The figala.toml text |
+| `compose` | string | Instead of config: the text of a Docker Compose file to convert to figala.toml |
+| `project` | string | With compose: the project name to write into figala.toml |
 | `folder` | string | Local server only: the folder with figala.toml, relative to the working folder (default .) |
 
 ## deploy

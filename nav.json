@@ -3,6 +3,7 @@
     {"page": "", "title": "Deploy your first app"},
     {"page": "agents", "title": "Connect your agent"},
     {"page": "claim", "title": "Deploy before sign-in"},
+    {"page": "docker-compose", "title": "Deploy from Docker Compose"},
     {"page": "migrate", "title": "Migrate from another platform"},
     {"page": "export", "title": "Export and switching"}
   ] },
@@ -24,6 +25,17 @@
     {"page": "previews", "title": "Previews"},
     {"page": "fix-failed-deploys", "title": "Fix failed deploys"},
     {"page": "sites", "title": "Figala Sites"}
+  ] },
+  { "title": "Choosing a platform", "ui": "section_choosing", "items": [
+    {"page": "choose/hosting-with-mcp-server", "title": "Hosting with an MCP server"},
+    {"page": "choose/deploy-without-an-account", "title": "Deploy without an account"},
+    {"page": "choose/european-app-hosting", "title": "European app hosting"},
+    {"page": "choose/fixed-price-app-hosting", "title": "Fixed-price app hosting"},
+    {"page": "choose/small-saas-hosting-cost", "title": "What a small SaaS costs"},
+    {"page": "choose/app-hosting-with-email", "title": "Hosting that sends email"},
+    {"page": "choose/host-n8n-with-postgres", "title": "Host n8n with Postgres"},
+    {"page": "choose/lovable-app-hosting", "title": "Host a Lovable app"},
+    {"page": "choose/sources", "title": "Sources"}
   ] },
   { "title": "Reference", "ui": "section_reference", "items": [
     {"page": "figala-toml", "title": "figala.toml", "code": true, "literal": true},
