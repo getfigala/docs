@@ -13,7 +13,7 @@ translation: machine
 ### Wofür Figala gedacht ist
 
 Vollständige Apps: Web-Services, Hintergrund-Worker, Cronjobs, Postgres mit Wiederherstellung zu einem Zeitpunkt, Dateispeicher und
-App-E-Mail in einem Projekt, zu einem festen Monatspreis, mit den Daten in der EU (Nuremberg). Ihr KI-Agent kann all das erledigen.
+App-E-Mail in einem Projekt, zu einem festen Monatspreis, mit den Daten in der EU (Nürnberg). Ihr KI-Agent kann all das erledigen.
 
 ### Wofür es nicht gedacht ist
 

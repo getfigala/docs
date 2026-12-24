@@ -13,7 +13,7 @@ translation: machine
 ### Pentru ce este Figala
 
 Aplicații complete: servicii web, workeri în fundal, joburi cron, Postgres cu restaurare la un moment dat, stocare de fișiere
-și e-mail al aplicației într-un singur proiect, la un preț lunar fix, cu datele în UE (Nuremberg). Agentul dumneavoastră AI le poate face pe toate.
+și e-mail al aplicației într-un singur proiect, la un preț lunar fix, cu datele în UE (Nürnberg). Agentul dumneavoastră AI le poate face pe toate.
 
 ### Pentru ce nu este
 

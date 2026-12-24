@@ -12,7 +12,7 @@ Czego Figala nie potrafi i w jakich liczbach musi zmieścić się twoja aplikacj
 
 ## Żądania (edge)
 
-Każde żądanie przechodzi przez edge Cloudflare i Cloudflare Tunnel do serwerów w Nuremberg.
+Każde żądanie przechodzi przez edge Cloudflare i Cloudflare Tunnel do serwerów w Norymberdze.
 
 | Co | Limit | Co zrobić |
 |---|---|---|
@@ -55,7 +55,7 @@ Pamięć podręczna zależności przyspiesza kolejny build. Pierwszy build proje
   ma jedną instancję, a nowa wersja zastępuje ją po krótkim zatrzymaniu.
 - **Harmonogramy cron** mają pięć pól i są w UTC.
 - **Zadania jednorazowe**: najwyżej trzy jednocześnie na projekt, każde najwyżej przez godzinę.
-- **Jeden region**: Nuremberg, Niemcy. Nie ma drugiego regionu ani funkcji edge.
+- **Jeden region**: Norymberga, Niemcy. Nie ma drugiego regionu ani funkcji edge.
 
 ## Dane
 

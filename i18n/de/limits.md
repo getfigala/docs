@@ -12,7 +12,7 @@ Was Figala nicht kann, und die Zahlen, in die Ihre App passen muss. Die Limits, 
 
 ## Anfragen (die Edge)
 
-Jede Anfrage läuft über die Edge von Cloudflare und einen Cloudflare Tunnel zu den Servern in Nuremberg.
+Jede Anfrage läuft über die Edge von Cloudflare und einen Cloudflare Tunnel zu den Servern in Nürnberg.
 
 | Was | Limit | Was Sie tun können |
 |---|---|---|
@@ -55,7 +55,7 @@ Der Abhängigkeits-Cache beschleunigt den nächsten Build; der erste Build eines
   hat eine Instanz, und eine neue Version ersetzt sie mit einer kurzen Unterbrechung.
 - **Cron**-Zeitpläne haben fünf Felder, in UTC.
 - **Einmalige Jobs**: höchstens drei gleichzeitig pro Projekt, jeder höchstens eine Stunde lang.
-- **Eine Region**: Nuremberg, Deutschland. Es gibt keine zweite Region und keine Edge-Funktion.
+- **Eine Region**: Nürnberg, Deutschland. Es gibt keine zweite Region und keine Edge-Funktion.
 
 ## Daten
 

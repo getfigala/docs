@@ -143,7 +143,7 @@ Andere clients staan op [Je agent koppelen](../agents.md). Vraag daarna:
 ## Wanneer een ander platform beter past
 
 - **Je app is een Next.js-frontend die een edge-netwerk of veel regio's nodig heeft:** Vercel. Figala draait in één regio,
-  Nuremberg.
+  Neurenberg.
 - **Je draait al op Railway, Render of Fly.io:** hun servers dekken deployments, logs en databases. Een MCP-server alleen is
   geen reden om over te stappen.
 - **Je bouwt op Workers:** Cloudflare.

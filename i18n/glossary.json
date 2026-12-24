@@ -66,8 +66,7 @@
     "IPv4",
     "IPv6",
     "CI",
-    "UTC",
-    "Nuremberg"
+    "UTC"
   ],
   "terms": {
     "deploy (verb)": {
@@ -454,6 +453,17 @@
       "nl": "EU",
       "pt": "UE",
       "ro": "UE"
+    },
+    "Nuremberg (the city; inflect it as the language needs)": {
+      "de": "Nürnberg",
+      "fr": "Nuremberg",
+      "es": "Núremberg",
+      "it": "Norimberga",
+      "pl": "Norymberga",
+      "nl": "Neurenberg",
+      "pt": "Nuremberga",
+      "ro": "Nürnberg",
+      "hu": "Nürnberg"
     }
   }
 }

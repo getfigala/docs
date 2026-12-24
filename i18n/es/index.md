@@ -13,7 +13,7 @@ translation: machine
 ### Para qué sirve Figala
 
 Aplicaciones completas: servicios web, workers en segundo plano, tareas cron, Postgres con restauración a un momento concreto, almacenamiento de archivos y correo
-de la aplicación en un mismo proyecto, por un precio mensual fijo y con los datos en la UE (Nuremberg). Tu agente puede hacerlo todo.
+de la aplicación en un mismo proyecto, por un precio mensual fijo y con los datos en la UE (Núremberg). Tu agente puede hacerlo todo.
 
 ### Para qué no sirve
 

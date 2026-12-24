@@ -13,7 +13,7 @@ translation: machine
 ### A cosa serve Figala
 
 App complete: servizi web, worker in background, cron job, Postgres con ripristino a un momento preciso, archiviazione file
-ed e-mail dell'app in un solo progetto, a un prezzo mensile fisso, con i dati nell'UE (Nuremberg). Il tuo agente può fare tutto questo.
+ed e-mail dell'app in un solo progetto, a un prezzo mensile fisso, con i dati nell'UE (Norimberga). Il tuo agente può fare tutto questo.
 
 ### A cosa non serve
 

@@ -1,6 +1,6 @@
 ---
-description: Connect your own domain to a Figala app: the DNS records, the apex domain, moving a live domain without downtime, and the steps per DNS provider (Cloudflare, INWX, Rackhost and others).
-updated: 2026-11-20
+description: Connect your own domain to a Figala app: the DNS records, setting them at your DNS provider, the apex domain, moving a live domain without downtime, and the steps per DNS provider (Cloudflare, INWX, Rackhost and others).
+updated: 2026-12-24
 nav: Custom domains
 ---
 
@@ -15,7 +15,7 @@ figala domains add www.example.com      # prints the records to set
 figala domains status www.example.com   # what DNS shows now, record by record
 ```
 
-With MCP: `add_domain`, then `domain_status`. In `figala.toml`: `domains = ["www.example.com"]` on the service.
+The output names your DNS provider and links to its DNS page. With MCP: `add_domain`, then `domain_status`. In `figala.toml`: `domains = ["www.example.com"]` on the service.
 
 ## The records
 
@@ -33,6 +33,31 @@ instead.
   `pki.goog`, `ssl.com` or `digicert.com`; otherwise no certificate can be issued, and the status says so.
 - A leftover `_acme-challenge` TXT record from a previous host can block the certificate; delete it.
 - The mail records (MX, SPF, DKIM, DMARC) are not touched.
+
+## Setting the records at your provider
+
+Figala looks up the name servers of the domain and recognises 35 DNS providers from them. The domain's page in the panel,
+`figala domains add` and `add_domain` then give:
+
+- the provider's name and a link to the page where its customers edit DNS records;
+- the record names the way DNS editors ask for them, without the domain (`www` and `_figala.www`; `@` is the domain
+  itself);
+- what is particular at that provider, for example that it needs a dot at the end of a `CNAME` value.
+
+### In one click
+
+[Domain Connect](https://www.domainconnect.org/) is an open standard that Cloudflare, GoDaddy, IONOS, Vercel and other
+providers support. Where the provider has approved Figala's template, a button takes you to the provider's own page. You
+sign in there, see the records, and approve them. Figala never sees your password, gets no access to your DNS zone, and
+cannot change anything in it later. The link is signed, and the provider checks the signature against the public key in
+Figala's own DNS.
+
+> [!NOTE]
+> Figala's templates are ready and not yet live at any provider (24 December 2026): each provider reviews them first.
+> Until a provider has them, the link to its DNS page and the records appear instead. Figala asks the provider each time,
+> so the button shows up by itself once the template is live there.
+
+One click is for subdomains, `www` included. The apex domain and a move with `--migration` need the steps below.
 
 ## The apex domain (example.com)
 
@@ -87,9 +112,9 @@ figala domains add www.example.com --migration
 
 ### Other providers
 
-The `CNAME` and the `TXT` work with every provider. Some editors want the name without the domain (`www` and
-`_figala.www`); `figala domains status` shows what DNS answers, so you can see whether the record landed on the right
-name.
+The `CNAME` and the `TXT` work with every provider. Most editors want the name without the domain (`www` and
+`_figala.www`), and the output gives it that way; `figala domains status` shows what DNS answers, so you can see whether
+the record landed on the right name.
 
 ## Limits
 

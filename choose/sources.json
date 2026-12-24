@@ -1,5 +1,8 @@
 {
  "checked": "2026-12-23",
+ "read": {
+  "host-umami": "2026-12-24"
+ },
  "pages": {
   "hosting-with-mcp-server": {
    "Vercel": [
@@ -478,6 +481,30 @@
     "https://pethost.dev/postgres/"
    ]
   },
+  "host-umami": {
+   "Umami": [
+    "https://docs.umami.is/docs/install",
+    "https://docs.umami.is/docs/environment-variables",
+    "https://docs.umami.is/docs/updates",
+    "https://docs.umami.is/docs/faq",
+    "https://github.com/umami-software/umami/blob/v3.5.1/src/lib/ip.ts"
+   ],
+   "Umami Cloud": [
+    "https://umami.is/pricing",
+    "https://docs.umami.is/docs/cloud/faq",
+    "https://docs.umami.is/docs/cloud/export-data",
+    "https://docs.umami.is/docs/cloud/import-data"
+   ],
+   "PikaPods": [
+    "https://www.pikapods.com/apps",
+    "https://www.pikapods.com/",
+    "https://help.pikapods.com/manage/backup",
+    "https://help.pikapods.com/faq/technical"
+   ],
+   "Sliplane": [
+    "https://sliplane.io/pricing"
+   ]
+  },
   "lovable-app-hosting": {
    "Lovable": [
     "https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership",
@@ -689,6 +716,33 @@
   "https://zerops.io/llms.txt": "20260714071757",
   "https://zerops.io/security.md": "20261223023214",
   "https://zerops.io/dpa.md": "20261223023214",
-  "https://zerops.io/terms.md": "20261223023216"
+  "https://zerops.io/terms.md": "20261223023216",
+  "https://docs.umami.is/docs/cloud/export-data": "20261104214115",
+  "https://docs.umami.is/docs/cloud/faq": "20261105161932",
+  "https://docs.umami.is/docs/cloud/import-data": "20261215044838",
+  "https://docs.umami.is/docs/environment-variables": "20261025015851",
+  "https://docs.umami.is/docs/faq": "20261219081706",
+  "https://docs.umami.is/docs/install": "20261110014608",
+  "https://docs.umami.is/docs/updates": "20261025015851",
+  "https://docs.sliplane.io/databases/pricing.md": "20261224010053",
+  "https://docs.railway.com/ai/agent-database-tools": "20261224010053",
+  "https://github.com/digitalocean-labs/mcp-digitalocean/blob/main/pkg/registry/apps/spec/app-update-schema.json": "20261224010118",
+  "https://docs.sliplane.io/databases/backups.md": "20261224010127",
+  "https://github.com/digitalocean-labs/mcp-digitalocean/blob/main/pkg/registry/dbaas/cluster.go": "20261224010131",
+  "https://github.com/heroku/heroku-mcp-server/blob/main/src/tools/deploy-to-heroku.ts": "20261224010141",
+  "https://github.com/pethost-dev/plugin": "20261224010309",
+  "https://github.com/netlify/netlify-mcp/blob/main/src/tools/project-tools/manage-project-env-vars.ts": "20261224010314",
+  "https://github.com/sliplane/mcp": "20261224010343",
+  "https://github.com/umami-software/umami/blob/v3.5.1/src/lib/ip.ts": "20261224010348",
+  "https://help.pikapods.com/faq/technical": "20261224010351",
+  "https://render.com/docs/free": "20261222211723",
+  "https://umami.is/pricing": "20261222063022",
+  "https://www.clever.cloud/developers/doc/manage/regions/index.html.md": "20261224010546",
+  "https://www.npmjs.com/package/@koyeb/mcp-server": "20261223023121",
+  "https://www.npmjs.com/package/@zeabur/mcp-server": "20261223023121",
+  "https://www.pikapods.com/": "20261219202848",
+  "https://www.pikapods.com/apps": "20261216103925",
+  "https://www.nodion.com/en/docs/api/cron-jobs/": "20261224010547",
+  "https://www.hostinger.com/web-apps-hosting": "20261224010601"
  }
 }

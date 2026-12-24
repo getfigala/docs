@@ -110,7 +110,7 @@ app email: transactional email from your own domain; no mailboxes or forwarding
 | Key | Type | Description |
 |---|---|---|
 | `smtp` | boolean | app email: services get SMTP_URL (${{mail.SMTP_URL}}, smtp.figala.app:465) |
-| `domains` | list of string | sending domains (the root, for example "bolt.hu"); the dashboard gives the three CNAMEs; until one is active, test sending to the team's addresses |
+| `domains` | list of string | sending domains (the root, for example "bolt.hu"); the dashboard gives the three CNAMEs; until one is active, mail goes from <name>@apps.figala.app (50 a day, 200 a month) |
 
 ## [previews]
 

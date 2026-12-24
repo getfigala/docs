@@ -3,17 +3,17 @@ description: Welche App-Hosting-Plattformen die E-Mails Ihrer App senden können
 nav: Hosting mit E-Mail-Versand
 updated: 2026-12-23
 source: choose/app-hosting-with-email.md
-source_hash: 13ae849d9fe97449
+source_hash: dd3c73349aa08f5b
 translation: machine
 ---
 # App-Hosting, das E-Mails senden kann
 
 **Kurze Antwort.** Die meisten App-Plattformen senden keine E-Mails, und mehrere sperren die SMTP-Ports, sodass Ihre App einen zweiten Anbieter mit
-einer HTTP-API benötigt. Bei Figala und Upsun ist E-Mail aus der App Teil des Tarifs. Nodion und Scaleway haben einen eigenen Dienst mit einem Preis pro
-Nachricht, Cloudflare enthält 3,000 Nachrichten in Workers Paid, Heroku und Clever Cloud bieten E-Mail als Add-on an.
+einer HTTP-API braucht. Bei Figala und Upsun ist der E-Mail-Versand aus der App Teil des Tarifs. Nodion und Scaleway haben einen eigenen Dienst mit einem Preis pro
+Nachricht, Cloudflare enthält 3,000 Nachrichten in Workers Paid, Heroku und Clever Cloud bieten ihn als Add-on an.
 
 Diese Seite wurde von Figala verfasst. Die Angaben zu den anderen Anbietern stammen von deren eigenen Seiten, gelesen am 23. Dezember 2026 und aufgeführt
-unter [Quellen](sources.md#hosting-that-sends-email). Es geht um **transaktionale** E-Mails: einen Anmeldelink, einen Beleg, eine Benachrichtigung. Newsletter benötigen
+unter [Quellen](sources.md#hosting-that-sends-email). Es geht um **transaktionale** E-Mails: einen Anmeldelink, einen Beleg, eine Benachrichtigung. Newsletter brauchen
 auf jeder Plattform einen Newsletter-Dienst.
 
 ## Ist E-Mail im Tarif enthalten?
@@ -27,7 +27,7 @@ auf jeder Plattform einen Newsletter-Dienst.
 | **Cloudflare** | eigener Dienst mit Workers Paid, über eine API oder SMTP | 3,000 pro Monat enthalten, danach $0.35 pro 1,000 |
 | **Clever Cloud** | ein Add-on (MailPace) | nach Größe des Add-ons |
 | **Heroku** | Add-ons anderer Unternehmen | vom jeweiligen Unternehmen festgelegt |
-| **Scalingo**, **Hostim.dev** | nein, laut eigener Aussage | |
+| **Scalingo**, **Hostim.dev** | nein, das geben sie selbst an | |
 | **Pethost** | nicht enthalten; nennt die Ports, die mit einem anderen Anbieter funktionieren | |
 
 Für Render, Railway, Vercel, Fly.io, Sliplane, Northflank und Zerops haben wir in deren Dokumentation keinen eigenen E-Mail-Dienst
@@ -40,20 +40,20 @@ Timeout.
 
 | Plattform | Port 25 | Port 465 | Port 587 |
 |---|---|---|---|
-| **Figala** | gesperrt | zu anderen gesperrt, offen zum eigenen `smtp.figala.app` | gesperrt |
-| **DigitalOcean App Platform** | gesperrt | gesperrt | gesperrt |
-| **Pethost** | gesperrt | gesperrt | gesperrt; 2525 und 2587 funktionieren |
-| **Railway** mit Free, Trial und Hobby | gesperrt | gesperrt | gesperrt; offen ab Pro |
-| **Render** bei kostenlosen Web-Services | gesperrt | gesperrt | gesperrt; bei kostenpflichtigen ist nur 25 gesperrt |
-| **Scaleway** Serverless Containers | gesperrt | gesperrt | nicht in der Liste der gesperrten Ports |
-| **Zerops** | gesperrt | gesperrt | offen |
-| **Vercel**, **Upsun** | gesperrt | offen | offen |
-| **Scalingo**, **Koyeb** | gesperrt | nicht dokumentiert | der empfohlene Port |
-| **Heroku** | in der Common Runtime gesperrt | nicht dokumentiert | nicht dokumentiert |
+| **Figala** | geschlossen | zu anderen geschlossen, offen zum eigenen `smtp.figala.app` | geschlossen |
+| **DigitalOcean App Platform** | geschlossen | geschlossen | geschlossen |
+| **Pethost** | geschlossen | geschlossen | geschlossen; 2525 und 2587 funktionieren |
+| **Railway** in Free, Trial und Hobby | geschlossen | geschlossen | geschlossen; offen ab Pro |
+| **Render** bei kostenlosen Webservices | geschlossen | geschlossen | geschlossen; bei kostenpflichtigen ist nur 25 geschlossen |
+| **Scaleway** Serverless Containers | geschlossen | geschlossen | nicht in der Liste der geschlossenen Ports |
+| **Zerops** | geschlossen | geschlossen | offen |
+| **Vercel**, **Upsun** | geschlossen | offen | offen |
+| **Scalingo**, **Koyeb** | geschlossen | nicht dokumentiert | der empfohlene Port |
+| **Heroku** | in der Common Runtime geschlossen | nicht dokumentiert | nicht dokumentiert |
 
-Für Clever Cloud, Sliplane, Northflank, Nodion, Hostim.dev und Fly.io haben wir keine Liste gesperrter Ports gefunden.
+Für Clever Cloud, Sliplane, Northflank, Nodion, Hostim.dev und Fly.io haben wir keine Liste geschlossener Ports gefunden.
 
-Plattformen sperren diese Ports, weil eine einzige gekaperte App, die Spam sendet, den Ruf der Adresse für alle auf demselben Server ruiniert.
+Plattformen schließen diese Ports, weil eine einzige gekaperte App, die Spam sendet, den Ruf der Adresse aller auf demselben Server ruiniert.
 
 ## E-Mails aus Ihrer App auf Figala senden
 
@@ -63,7 +63,7 @@ smtp = true
 domains = ["example.com"]
 ```
 
-Nach dem nächsten Deployment verfügt jeder Service über `SMTP_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` und
+Nach dem nächsten Deployment hat jeder Service `SMTP_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` und
 `SMTP_FROM`. Jede Bibliothek, die SMTP spricht, funktioniert damit:
 
 ```js
@@ -73,8 +73,8 @@ await mail.sendMail({ from: process.env.SMTP_FROM, to: user.email, subject: "You
 ```
 
 Für Ihre eigene Domain fügen Sie drei `CNAME`-Einträge hinzu; Figala signiert die Nachrichten mit DKIM und verarbeitet die Bounces. Ihr Postfach bei Google
-oder Microsoft ändert sich nicht. Bis die Domain aktiv ist, sendet der kostenlose Tarif von einer Adresse unter `apps.figala.app`, und ein kostenpflichtiger
-Tarif sendet Testnachrichten an Ihr Team. Alles Weitere finden Sie unter [App-E-Mail](../email.md).
+oder Microsoft ändert sich nicht. Bis die Domain aktiv ist, sendet die App von einer Adresse unter `apps.figala.app`, bis zu 50
+Nachrichten pro Tag und 200 pro Monat. Alles Weitere steht unter [App-E-Mail](../email.md).
 
 Ihr Agent kann das ebenfalls erledigen:
 
@@ -94,7 +94,7 @@ Ihr Agent kann das ebenfalls erledigen:
 
 ## Fragen
 
-### Benötige ich SPF, DKIM und DMARC?
+### Brauche ich SPF, DKIM und DMARC?
 
 Ja, auf jeder Plattform. Ohne sie landet die Nachricht im Spam-Ordner. Bei Figala enthalten die drei `CNAME`-Einträge SPF und
 DKIM, und wir zeigen einen DMARC-Eintrag an, wenn Ihre Domain keinen hat.
@@ -102,9 +102,9 @@ DKIM, und wir zeigen einen DMARC-Eintrag an, wenn Ihre Domain keinen hat.
 ### Was passiert oberhalb des monatlichen Limits?
 
 Bei Figala erhalten Sie bei 80% einen Hinweis. Bei 100% lehnt der Server neue Nachrichten mit einer eindeutigen Fehlermeldung ab, bis der nächste Monat beginnt oder bis Sie ein
-Paket mit 10,000 Nachrichten kaufen. Es gibt keine automatische Abbuchung.
+Paket mit 10,000 kaufen. Es gibt keine automatische Abbuchung.
 
 ### Kann ich sehen, ob eine Nachricht angekommen ist?
 
-`figala mail log --recipient anna@example.org` zeigt, was mit jeder Nachricht geschehen ist. Eine Adresse, bei der ein Bounce aufgetreten ist, kommt auf eine
+`figala mail log --recipient anna@example.org` zeigt, was mit jeder Nachricht passiert ist. Eine Adresse, bei der ein Bounce aufgetreten ist, kommt auf eine
 Sperrliste, damit Ihre Domain ihre Reputation behält.

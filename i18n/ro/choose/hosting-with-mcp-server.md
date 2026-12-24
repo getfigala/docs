@@ -143,7 +143,7 @@ Ceilalți clienți se găsesc la [Conectați-vă agentul](../agents.md). Apoi ce
 ## Când se potrivește mai bine o altă platformă
 
 - **Aplicația dumneavoastră este un front end Next.js care are nevoie de o rețea edge sau de multe regiuni:** Vercel. Figala rulează într-o singură regiune,
-  Nuremberg.
+  Nürnberg.
 - **Folosiți deja Railway, Render sau Fly.io:** serverele lor acoperă implementările, jurnalele și bazele de date. Un server MCP în sine
   nu este un motiv pentru a vă muta.
 - **Construiți pe Workers:** Cloudflare.

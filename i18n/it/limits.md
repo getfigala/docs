@@ -12,7 +12,7 @@ Cosa Figala non può fare e i numeri entro cui la tua app deve stare. I limiti c
 
 ## Richieste (l'edge)
 
-Ogni richiesta passa per l'edge di Cloudflare e per un Cloudflare Tunnel verso i server a Nuremberg.
+Ogni richiesta passa per l'edge di Cloudflare e per un Cloudflare Tunnel verso i server a Norimberga.
 
 | Cosa | Limite | Cosa fare |
 |---|---|---|
@@ -55,7 +55,7 @@ La cache delle dipendenze rende più veloce la build successiva; la prima build 
   ha una sola istanza e una nuova versione la sostituisce con una breve interruzione.
 - Le pianificazioni **cron** hanno cinque campi, in UTC.
 - **Job una tantum**: al massimo tre alla volta per progetto, ciascuno della durata massima di un'ora.
-- **Una sola regione**: Nuremberg, Germania. Non esistono una seconda regione né edge function.
+- **Una sola regione**: Norimberga, Germania. Non esistono una seconda regione né edge function.
 
 ## Dati
 

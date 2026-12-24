@@ -1,6 +1,6 @@
 ---
-description: Move an app to Figala from Vercel, Netlify, Railway, Render, Heroku, Koyeb, Lovable, Bolt or Val Town: the compatibility report with the replacement for each finding, the variables, the Postgres database with a row-count check, the figala.app address and the domain switch.
-updated: 2026-12-23
+description: Move an app to Figala from Heroku, Render, Railway, Fly.io, Vercel, Netlify, Coolify, Koyeb, Deno Deploy, Val Town, Lovable or Bolt: a guide per platform, the compatibility report, the variables, the Postgres database with a row-count check, and the domain switch.
+updated: 2026-12-24
 nav: Migrate from another platform
 ---
 
@@ -17,6 +17,29 @@ A migration has six steps. The old platform keeps serving your users until the l
 
 In the dashboard this is the **Migration** page of your organization (Get started → By migrating). Everything
 below works with the [API](/docs/api) too, so an agent can do the same.
+
+## A guide per platform
+
+Each guide maps the old platform's configuration to `figala.toml` line by line, says how to get the variables and the database
+out, and lists what is different or missing on Figala:
+
+| From | What moves |
+|---|---|
+| [Heroku](migrate/heroku.md) | the `Procfile`, config vars, Heroku Postgres, Heroku Scheduler |
+| [Render](migrate/render.md) | `render.yaml`, environment variables, Render Postgres, cron jobs, disks |
+| [Railway](migrate/railway.md) | `railway.json` or `railway.toml`, variables, Postgres, volumes, cron schedules |
+| [Fly.io](migrate/fly-io.md) | `fly.toml`, secrets, Managed Postgres, volumes, scheduled jobs |
+| [Vercel](migrate/vercel.md) | functions, `vercel.json`, crons, environment variables, a Marketplace database |
+| [Netlify](migrate/netlify.md) | `netlify.toml`, functions, forms, scheduled functions, environment variables |
+| [Coolify](migrate/coolify.md) | applications, Docker Compose resources, databases, scheduled tasks |
+| [Koyeb](migrate/koyeb.md) | services, environment variables, a Database Service |
+| [Deno Deploy](migrate/deno-deploy.md) | `Deno.serve` apps, Deno KV, `Deno.cron`, a Prisma Postgres database |
+| [Val Town](migrate/val-town.md) | HTTP and cron vals, `std/sqlite`, `std/blob` |
+| Lovable or Bolt | [Host a Lovable app](choose/lovable-app-hosting.md) |
+| a Docker Compose file on any server | [Deploy from a Docker Compose file](/docs/docker-compose) |
+
+From a platform that is not listed the same three commands work: `npx figala deploy` in the folder, `figala env push .env` for the
+variables, and `figala db shell -- -f dump.sql` for a Postgres dump.
 
 ## The compatibility report
 
@@ -77,6 +100,9 @@ curl -X POST https://figala.dev/v1/imports/<id>/database \
   listed, and the import counts as failed.
 - The connection string is stored encrypted and deleted when the import ends.
 
+If the old database cannot be reached from the internet, make a dump where it can be reached
+(`pg_dump --no-owner --no-acl -f dump.sql …`) and load it through a tunnel: `figala db shell -- -f dump.sql`.
+
 MariaDB, Valkey and other databases are not copied this way: export from the old provider and import with the
 database's own tools.
 
@@ -86,47 +112,12 @@ The app runs on its Figala address (`<service>--<project>.figala.app`) while the
 When everything works there, add the domain to the service and change the records as
 [Custom domains](/docs/domains) describes. Until you do, nothing moves.
 
-## From Val Town
+## Platforms that are shutting down
 
-Val Town stops running vals on 10 January 2027; the code has been read-only since 10 December 2026
-([announcement](https://blog.val.town/winding-down), 10 November 2026). A val moves to Figala as a small Deno or Node
-app. The handler stays as it is; only the line that serves it is new.
-
-**1. Get the code.** Clone each val with Val Town's `vt` CLI (`deno install -grAf jsr:@valtown/vt`, then `vt clone <val>`),
-or use its GitHub sync. Imports from `https://esm.town/v/…` load from Val Town and stop working with it: copy those files
-into the project.
-
-**2. Serve the HTTP handler.** A val's HTTP file exports a function from `Request` to `Response` (a Hono app exports
-`app.fetch`). Add `main.ts` next to it, and a `deno.json` with a start task:
-
-```ts
-// main.ts
-import handler from "./val.ts";
-Deno.serve({ port: Number(Deno.env.get("PORT") ?? 8000), hostname: "0.0.0.0" }, handler);
-```
-
-```json
-{ "tasks": { "start": "deno run --allow-net --allow-env main.ts" } }
-```
-
-`npm:` and `jsr:` imports work as on Val Town. Deploy the folder with `figala deploy` (or the dashboard's upload); the
-build recognises the `deno.json`. Val Town itself recommends Node for the long run, because Deno's own hosting is winding
-down too: the same handler runs on Node with `@hono/node-server` (`serve({ fetch: handler, port: Number(process.env.PORT) })`).
-
-**3. What replaces Val Town's standard library:**
-
-| On Val Town | On Figala |
-|---|---|
-| `std/sqlite` (libSQL) | a [Postgres database](/docs/databases), with the schema rewritten for Postgres (a SQLite dump does not load into Postgres as it is); or the `@libsql/client` package with a SQLite file on a [volume](/docs/figala-toml) (`file:/data/app.db`) |
-| `std/blob` | [file storage](/docs/storage) with any S3 client |
-| `std/email` (sending) | [app email](/docs/email) over SMTP; receiving email at an address (`@valtown.email`) has no equivalent on Figala |
-| Cron vals | a `cron` service in [`figala.toml`](/docs/figala-toml): the schedule is UTC, as on Val Town; call the handler from the command and keep `lastRunAt` yourself if the val used it |
-| Environment variables | [variables](/docs/variables) (`figala env set KEY=value`); `Deno.env.get` reads them |
-
-**4. The address.** A `*.val.run` address cannot be pointed elsewhere any more (Val Town's redirects could be set until
-10 December 2026). Webhooks and links that use it need the new address; a custom domain moves as
-[Custom domains](/docs/domains) describes. On the free plan the app sleeps after 15 minutes without requests and wakes on
-the next one.
+- **Val Town** stops running vals on 10 January 2027. A val moves to Figala as a small Deno or Node app, and its handler stays as it is:
+  [Migrate from Val Town](migrate/val-town.md).
+- **Deno Deploy** shuts down in April 2027. The app keeps `Deno.serve`; Deno KV moves to Postgres with a script:
+  [Migrate from Deno Deploy](migrate/deno-deploy.md).
 
 ## Migration credit
 

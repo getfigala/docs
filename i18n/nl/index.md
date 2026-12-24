@@ -13,7 +13,7 @@ translation: machine
 ### Waar Figala voor is
 
 Complete apps: webservices, workers op de achtergrond, cronjobs, Postgres met herstel naar een tijdstip, bestandsopslag en
-app-e-mail in één project, voor een vaste prijs per maand, met de data in de EU (Nuremberg). Je AI-agent kan dat allemaal doen.
+app-e-mail in één project, voor een vaste prijs per maand, met de data in de EU (Neurenberg). Je AI-agent kan dat allemaal doen.
 
 ### Waar het niet voor is
 

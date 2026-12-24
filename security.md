@@ -1,6 +1,6 @@
 ---
 description: How to report a security vulnerability in Figala, the CLI or the MCP server, what we do with the report, which CLI versions get fixes, and where the SBOM is.
-updated: 2026-12-16
+updated: 2026-12-24
 ---
 
 # Security
@@ -66,5 +66,7 @@ carries a build provenance attestation.
 ## How we protect your data
 
 The technical and organisational measures are listed in Annex 1 of the
-[Data Processing Agreement](https://figala.dev/legal/dpa). The sandbox and the network limits of your apps are on the
-[limits page](limits.md).
+[Data Processing Agreement](https://figala.dev/legal/dpa). What separates customers from each other, and what we test with the
+date of the last run, is on [figala.dev/security](https://figala.dev/security). The company, every provider that touches your
+data, and what is still missing are on [figala.dev/trust](https://figala.dev/trust). Secrets have a page of their own:
+[How secrets are handled](secrets.md). The sandbox and the network limits of your apps are on the [limits page](limits.md).

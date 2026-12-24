@@ -3,14 +3,14 @@ description: Notificações da Figala por e-mail, webhook, Slack, Discord e Tele
 nav: Notificações e webhooks
 updated: 2026-12-23
 source: webhooks.md
-source_hash: b4895c9efa39b04a
+source_hash: 1c53cdead4126fec
 translation: machine
 ---
 # Notificações e webhooks
 
 A Figala avisa quando algo precisa da sua atenção: uma implementação (deployment) falhou, um domínio ficou online, um limite está próximo, uma
-cópia de segurança está a falhar. Cada evento pode ser enviado por e-mail, para o seu próprio endpoint como webhook assinado, e para Slack, Discord ou
-Telegram. A escolha é feita por evento na página **Notifications** das definições da sua organização, ou com a
+cópia de segurança está a falhar. Cada evento pode ser enviado por e-mail, para o seu próprio endpoint como webhook assinado e para o Slack, o Discord ou
+o Telegram. A escolha é feita por evento na página **Notifications** das definições da sua organização ou com a
 [API](/docs/api).
 
 ## Canais
@@ -18,13 +18,13 @@ Telegram. A escolha é feita por evento na página **Notifications** das defini�
 | Canal | Como ligar | O que chega |
 |---|---|---|
 | E-mail | sempre ativo | uma mensagem para cada proprietário e administrador com um endereço verificado |
-| Webhook | um URL https seu | um `POST` JSON assinado para cada evento |
+| Webhook | um URL https seu | um `POST` JSON assinado por cada evento |
 | Slack | um URL de webhook de entrada (`https://hooks.slack.com/services/…`) | uma mensagem curta com um link |
 | Discord | um URL de webhook do canal (`https://discord.com/api/webhooks/…`) | uma mensagem curta com um link; as menções estão desativadas |
 | Telegram | um link de utilização única para o bot da Figala, numa conversa privada ou num grupo | uma mensagem curta com um link |
 
 Uma organização pode ter até 10 canais. Um novo canal do Slack, Discord ou Telegram recebe de imediato uma mensagem de teste.
-Os destinos são guardados de forma encriptada; o painel e a API mostram apenas o host e os últimos quatro caracteres.
+Os destinos são armazenados de forma encriptada; o painel e a API mostram apenas o anfitrião e os últimos quatro caracteres.
 
 ## Eventos
 
@@ -36,37 +36,37 @@ Os destinos são guardados de forma encriptada; o painel e a API mostram apenas 
 | `deployment.created` | uma implementação foi colocada em fila | não |
 | `preview.approval_required` | um pull request de um fork aguarda a sua aprovação | sim |
 | `job.finished` | uma tarefa pontual terminou ou falhou | não |
-| `service.crashed` | um serviço online em produção está sempre a reiniciar: 3 reinícios em 10 minutos, ou 4 em 30; `data.restarts` tem a contagem e o intervalo, `data.exit` o último código de saída | sim |
-| `service.oom` | um serviço online em produção ficou sem memória e foi reiniciado; `data.memory.limit_mb` é o seu limite, `data.memory.plan_limit_mb` a memória para aplicações do projeto no respetivo plano, `data.memory.instances` o número de instâncias em que é executado (partilham essa memória) | sim |
-| `service.down` | uma aplicação online de um projeto pago deixou de responder no seu endereço `figala.app` (três verificações seguidas a partir do exterior: sem ligação ou um 5xx); uma vez por interrupção | sim |
-| `service.recovered` | a aplicação volta a responder após uma interrupção; `data.outage.down_minutes` é a duração | sim |
-| `service.errors` | muitos pedidos a uma aplicação online de um projeto pago terminam com um erro do servidor: pelo menos 10 respostas com um 5xx em 5 minutos, e pelo menos 20% do total; `data.errors` tem a contagem, o número de pedidos e a percentagem | sim |
+| `service.crashed` | um serviço online em produção está sempre a reiniciar: 3 reinícios em 10 minutos ou 4 em 30; `data.restarts` tem a contagem e o intervalo, `data.exit` o último código de saída | sim |
+| `service.oom` | um serviço online em produção ficou sem memória e foi reiniciado; `data.memory.limit_mb` é o seu limite, `data.memory.plan_limit_mb` a memória de aplicação do projeto segundo o seu plano, `data.memory.instances` o número de instâncias em que é executado (partilham essa memória) | sim |
+| `service.down` | uma aplicação online de um projeto pago deixou de responder no seu endereço `figala.app` (três verificações seguidas a partir do exterior: sem ligação ou um 5xx); uma vez por indisponibilidade | sim |
+| `service.recovered` | a aplicação volta a responder após uma indisponibilidade; `data.outage.down_minutes` é a duração | sim |
+| `service.errors` | muitos pedidos a uma aplicação online de um projeto pago terminam com um erro do servidor: pelo menos 10 respostas com um 5xx em 5 minutos e pelo menos 20% do total; `data.errors` tem a contagem, o número de pedidos e a percentagem | sim |
 | `domain.verified` | um domínio próprio está verificado e o seu certificado está a ser emitido | sim |
-| `certificate.issued` | um domínio próprio está online por HTTPS | sim |
+| `certificate.issued` | um domínio próprio está online através de HTTPS | sim |
 | `domain.failed` | a configuração de um domínio próprio está bloqueada ou os seus registos desapareceram | sim |
-| `domain.down` | um domínio próprio online deixou de responder (três verificações seguidas a partir do exterior: sem ligação ou um 5xx); uma vez por interrupção | sim |
-| `domain.recovered` | o domínio volta a responder após uma interrupção; `data.domain.down_minutes` é a duração | sim |
+| `domain.down` | um domínio próprio online deixou de responder (três verificações seguidas a partir do exterior: sem ligação ou um 5xx); uma vez por indisponibilidade | sim |
+| `domain.recovered` | o domínio volta a responder após uma indisponibilidade; `data.domain.down_minutes` é a duração | sim |
 | `certificate.expiring` | o certificado de um domínio próprio online expira dentro de 7 dias (a renovação está bloqueada) | sim |
 | `mail.domain_verified` | um domínio de envio para o e-mail da aplicação está pronto | sim |
 | `mail.domain_failed` | um domínio de envio não consegue enviar (registos desaparecidos, configuração expirada, em pausa) | sim |
-| `mail.suspended` | o envio de e-mail da aplicação foi suspenso (devoluções ou queixas acima do limiar) | sim |
+| `mail.suspended` | o envio de e-mail da aplicação foi suspenso ou o endereço partilhado foi encerrado para o projeto (devoluções ou queixas acima do limiar) | sim |
 | `quota.warning` | um limite está a 80% | sim |
 | `quota.reached` | um limite foi atingido | sim |
-| `project.plan_changed` | um projeto mudou para outro plano, por exemplo de volta ao plano gratuito quando um contrato pago terminou | sim |
+| `project.plan_changed` | um projeto mudou para outro plano, por exemplo, de volta ao plano gratuito quando um contrato pago terminou | sim |
 | `project.paused` | um projeto gratuito é colocado em pausa após 7 dias sem tráfego real | sempre |
-| `project.deletion_warning` | um projeto gratuito em pausa será eliminado dentro de 30 ou de 7 dias; está a ser preparada uma nova exportação dos seus dados, que pode ser descarregada na página do projeto durante 7 dias depois de concluída | sempre |
+| `project.deletion_warning` | um projeto gratuito em pausa será eliminado dentro de 30 ou de 7 dias; está a ser preparada uma exportação recente dos seus dados, que pode ser transferida na página do projeto durante 7 dias depois de concluída | sempre |
 | `project.deleted` | um projeto gratuito em pausa foi eliminado após seis meses | sempre |
 | `billing.payment_failed` | um pagamento falhou | sempre |
 | `database.backup_failed` | a cópia de segurança contínua de uma base de dados está a falhar | sim |
 | `database.restore_test_failed` | o teste de restauro mensal de uma base de dados falhou | sim |
 | `database.restored` | um restauro terminou | não |
-| `security.scan_findings` | a verificação antes da implementação encontrou um segredo no código, uma vulnerabilidade crítica ou um `.env` incluído num commit | sempre |
-| `maintenance.scheduled` | a Figala anunciou uma manutenção da plataforma: planeada com pelo menos 5 dias de antecedência, uma correção de segurança urgente com um pré-aviso mais curto; `data.maintenance` tem o título, o tipo, o início, o fim e os componentes afetados | sempre |
+| `security.scan_findings` | a verificação antes da implementação (deploy) encontrou um segredo no código, uma vulnerabilidade crítica ou um `.env` incluído num commit | sempre |
+| `maintenance.scheduled` | a Figala anunciou uma manutenção da plataforma: planeada com pelo menos 5 dias de antecedência, uma correção de segurança urgente com um aviso mais curto; `data.maintenance` tem o título, o tipo, o início, o fim e os componentes afetados | sempre |
 | `maintenance.reminder` | a manutenção anunciada começa dentro de 24 horas | sempre |
 | `maintenance.canceled` | a manutenção anunciada não se vai realizar; `data.maintenance.cancel_reason` indica o motivo | sempre |
 
-`service.crashed`, `service.oom` e `service.errors` chegam no máximo uma vez por hora por serviço, e cada um deles no máximo uma vez
-por dia para a mesma implementação; não são enviados enquanto o serviço está a ser implementado, está suspenso por inatividade ou está parado. Uma falha durante uma implementação chega como
+`service.crashed`, `service.oom` e `service.errors` são enviados no máximo uma vez por hora por serviço, e cada um deles no máximo uma vez
+por dia para a mesma implementação; não são enviados enquanto o serviço está a ser implementado, está suspenso por inatividade ou está parado. Uma falha durante uma implementação (deploy) chega como
 `deployment.failed`.
 
 A verificação de disponibilidade é um `GET /` por minuto a partir de uma máquina em Helsínquia, fora da plataforma. Uma aplicação com um domínio próprio online é
@@ -75,9 +75,9 @@ resposta abaixo de 500 conta como disponível, incluindo uma página de início 
 ativas.
 
 O e-mail não pode ser desativado para `billing.payment_failed`, `security.scan_findings`, os eventos de projetos gratuitos
-(`project.paused`, `project.deletion_warning`, `project.deleted`) e a manutenção da plataforma (`maintenance.*`; o estado em tempo
-real e todos os incidentes estão em https://status.getfigala.com). Um novo canal de webhook, Slack, Discord ou Telegram recebe
-as implementações falhadas e as que ficam online, as interrupções, os erros do servidor, as falhas e os reinícios por falta de memória em produção, as pré-visualizações que aguardam aprovação,
+(`project.paused`, `project.deletion_warning`, `project.deleted`) e a manutenção da plataforma (`maintenance.*`; o estado
+em tempo real e todos os incidentes estão em https://status.getfigala.com). Um novo canal de webhook, Slack, Discord ou Telegram recebe
+as implementações falhadas e online, as indisponibilidades, os erros do servidor, as falhas e os reinícios por falta de memória em produção, as pré-visualizações que aguardam aprovação,
 os domínios, os eventos de projetos gratuitos, as cópias de segurança e os testes de restauro que falham, as deteções de segurança e a manutenção da plataforma; pode alterar isto por
 evento.
 
@@ -99,12 +99,12 @@ Figala-Signature: t=1763812345,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56
 ```
 
 - `id` é igual em todas as novas tentativas do mesmo evento: processe cada `id` uma única vez.
-- `ping` é o evento de teste (a partir de **Send test** na página, ou de `POST /v1/webhooks/{id}/test`).
+- `ping` é o evento de teste (a partir de **Send test** na página ou de `POST /v1/webhooks/{id}/test`).
 - Responda com qualquer `2xx` no prazo de 10 segundos. Os redirecionamentos não são seguidos.
 
 ## Verificar a assinatura
 
-O segredo de assinatura (`fgl_whsec_…`) é mostrado uma única vez, quando cria o webhook ou roda o respetivo segredo. A assinatura é
+O segredo de assinatura (`fgl_whsec_…`) é mostrado uma única vez, quando cria o webhook ou roda o seu segredo. A assinatura é
 `v1 = hex(HMAC-SHA256(secret, "<t>.<raw body>"))`. Calcule-a sobre o corpo em bruto, antes de analisar o JSON, e rejeite um
 `t` com mais de 5 minutos de diferença em relação ao seu relógio.
 
@@ -131,21 +131,21 @@ anterior, para que possa fazer a mudança sem perder nenhum evento.
 Uma entrega que não recebe um `2xx` é repetida cerca de 1 minuto, 5 minutos, 30 minutos, 2 horas, 6 horas, 12 horas
 e 24 horas após o evento (8 tentativas). Um `429` com `Retry-After` é respeitado. Após 10 entregas falhadas seguidas,
 o canal é desativado e os proprietários recebem um e-mail; volte a ativá-lo na página. Os canais do Slack e do Discord são
-desativados de imediato quando o destino deixa de existir (o canal foi arquivado ou o webhook eliminado), e os do Telegram quando o bot
+desativados de imediato quando o destino deixa de existir (o canal foi arquivado ou o webhook eliminado), os do Telegram quando o bot
 foi bloqueado ou removido do grupo. As últimas 50 entregas de um canal, com o código de resposta, estão na página
 e em `GET /v1/notification-channels/{id}/deliveries`; uma entrega falhada pode ser enviada novamente.
 
 ## Endereços de webhook
 
-O URL tem de começar por `https://`, não conter nome de utilizador nem palavra-passe, usar a porta 443 ou 1024-65535, e resolver apenas para endereços
+O URL tem de começar por `https://`, não conter nome de utilizador nem palavra-passe, usar a porta 443 ou 1024-65535 e resolver apenas para endereços
 públicos. Isto é verificado quando adiciona o webhook e novamente antes de cada pedido, e o pedido é enviado para o
 endereço que foi verificado.
 
 ## Ligar o Slack, o Discord ou o Telegram
 
-- **Slack:** no Slack, crie um webhook de entrada para o canal (uma aplicação com Incoming Webhooks ativado), copie o respetivo
-  URL e cole-o na página em **Slack**.
-- **Discord:** nas definições do canal, **Integrations**, **Webhooks**, crie um webhook, copie o respetivo URL e cole-o em
+- **Slack:** no Slack, crie um webhook de entrada para o canal (uma aplicação com Incoming Webhooks ativado), copie o seu
+  URL e cole-o na página, em **Slack**.
+- **Discord:** nas definições do canal, **Integrations**, **Webhooks**, crie um webhook, copie o seu URL e cole-o em
   **Discord**.
 - **Telegram:** escolha **Connect** em **Telegram**. O link abre o bot da Figala; prima **Start** (ou escolha um grupo ao qual
   adicionar o bot). O link é válido durante 30 minutos e funciona uma única vez.

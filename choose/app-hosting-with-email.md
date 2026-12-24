@@ -71,8 +71,8 @@ await mail.sendMail({ from: process.env.SMTP_FROM, to: user.email, subject: "You
 ```
 
 For your own domain add three `CNAME` records; Figala signs the messages with DKIM and handles the bounces. Your mailbox at Google
-or Microsoft does not change. Until the domain is active, the free plan sends from an address under `apps.figala.app`, and a paid
-plan sends test messages to your team. Everything else is on [App email](../email.md).
+or Microsoft does not change. Until the domain is active, the app sends from an address under `apps.figala.app`, up to 50
+messages a day and 200 a month. Everything else is on [App email](../email.md).
 
 Your agent can do it too:
 

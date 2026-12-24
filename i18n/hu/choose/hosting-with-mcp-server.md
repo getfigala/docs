@@ -143,7 +143,7 @@ A többi klienst a [Kösd be az ügynöködet](../agents.md) oldalon találod. E
 ## Mikor illik hozzád jobban egy másik platform
 
 - **Az alkalmazásod egy Next.js frontend, amelynek peremhálózatra vagy sok régióra van szüksége:** Vercel. A Figala egyetlen régióban fut,
-  ez Nuremberg.
+  ez Nürnberg.
 - **Már a Railway, a Render vagy a Fly.io platformját használod:** a szervereik lefedik a telepítést, a naplókat és az adatbázisokat. Egy MCP-szerver önmagában
   nem ok a költözésre.
 - **Workers alapokra építesz:** Cloudflare.

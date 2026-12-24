@@ -1,72 +1,74 @@
 ---
-description: Hogyan jelents be biztonsági sérülékenységet a Figala platformon, a CLI-ban vagy az MCP-szerverben, mit kezdünk a bejelentéssel, mely CLI-verziók kapnak javítást, és hol van az SBOM.
-updated: 2026-12-16
+description: Hogyan jelents be biztonsági sérülékenységet a Figalában, a CLI-ben vagy az MCP-szerverben, mit teszünk a bejelentéssel, mely CLI-verziók kapnak javítást, és hol található az SBOM.
+updated: 2026-12-24
 source: security.md
-source_hash: e219721715e27a66
+source_hash: fd108bbde9489132
 translation: machine
 ---
 # Biztonság
 
-Ha sérülékenységet találtál a Figala platformon, először nekünk szólj, és adj időt a javításra. Ez az oldal leírja, hogyan, és mire
+Ha sérülékenységet találtál a Figalában, először nekünk szólj, és adj időt a javításra. Ez az oldal leírja, hogyan teheted meg, és mire
 számíthatsz tőlünk.
 
 ## Sérülékenység bejelentése
 
-Írj a **support@figala.dev** címre, a tárgyban szerepeljen a „Security” szó. Írd meg benne:
+Írj a **support@figala.dev** címre, a tárgyban a "Security" szóval. Írd meg:
 
-- mit érint (figala.dev, a vezérlőpult, az API, egy `figala.app` alatti cím, a CLI, az MCP-szerver, az ügynök-plugin),
-  és ha a CLI-ról van szó, a verziót;
-- a reprodukálás lépéseit, és hogy mit nyer vele egy támadó;
-- hogy szóltál-e már másnak, és mikor tervezed a közzétételt.
+- mit érint a hiba (figala.dev, az irányítópult, az API, egy `figala.app` alatti cím, a CLI, az MCP-szerver, az
+  ügynökplugin), és a CLI esetében a verziót is;
+- a reprodukálás lépéseit, és azt, hogy mit nyer vele egy támadó;
+- szóltál-e már másnak, és mikor tervezed nyilvánosságra hozni.
 
-Kérjük, a részleteket ne írd bele nyilvános GitHub-issue-ba.
+Kérjük, a részleteket ne írd le nyilvános GitHub issue-ban.
 
-| Mi | Határidő |
+| Amit teszünk | Határidő |
 |---|---|
-| visszaigazoljuk, hogy megérkezett a bejelentés | 2 munkanap |
-| megírjuk, hogy reprodukálni tudjuk-e, és szerintünk mennyire súlyos | 10 munkanap |
-| kijavítjuk a kritikus vagy magas súlyosságú hibát | amilyen gyorsan csak tudjuk, és megírjuk az időpontot |
-| biztonsági közleményt adunk ki, és ha szeretnéd, feltüntetünk téged | amikor megjelent a javítás; alapértelmezés szerint legkésőbb 90 nappal a bejelentésed után, korábban, ha már kihasználják |
+| visszaigazoljuk, hogy a bejelentés megérkezett | 2 munkanap |
+| megírjuk, hogy reprodukálni tudjuk-e a hibát, és mennyire tartjuk súlyosnak | 10 munkanap |
+| kijavítjuk a kritikus vagy magas súlyosságú hibát | amilyen gyorsan csak tudjuk, és megírjuk a dátumot |
+| biztonsági közleményt adunk ki, és ha szeretnéd, feltüntetjük benne a neved | amikor a javítás megjelent; alapesetben legkésőbb 90 nappal a bejelentésed után, korábban, ha a hibát kihasználják |
 
 Ugyanez a cím szerepel a [/.well-known/security.txt](https://figala.dev/.well-known/security.txt) fájlban is.
 
-## Hatókörbe tartozik
+## Mire terjed ki
 
-- figala.dev, a vezérlőpult, az API (`/v1`), a távoli MCP-szerver (`/mcp`), a belépés;
-- az ügyfelek közötti elkülönítés: ha a saját projektedből elérsz egy másik ügyfél appját, adatbázisát, fájljait, naplóit
-  vagy build-gyorsítótárát, az számunkra a legfontosabb hibakategória;
-- a `figala` CLI és az MCP-szervere, az ügynök-plugin és a skillek;
-- egy `figala.app` alatti app platformhoz tartozó részei: az útválasztás, a TLS, az ébresztő proxy, a hibaoldalak.
+- a figala.dev, az irányítópult, az API (`/v1`), a távoli MCP-szerver (`/mcp`), a belépés;
+- az ügyfelek közötti elkülönítés: számunkra az a legfontosabb hibatípus, ha a saját projektedből eléred egy másik ügyfél
+  appját, adatbázisát, fájljait, naplóit vagy build-gyorsítótárát;
+- a `figala` CLI és az MCP-szervere, az ügynökplugin és a skillek;
+- a `figala.app` alatti appok platformhoz tartozó részei: az útválasztás, a TLS, az ébresztő proxy, a hibaoldalak.
 
-**Hatókörön kívül esik:** az ügyfeleink által a Figala platformon futtatott appok kódja. Ha egy `figala.app` vagy saját domain
-alatt futó app sérülékeny, szólj a tulajdonosának; ha adathalászatra vagy kártevők terjesztésére használják, jelentsd a [bejelentő űrlapon](https://figala.dev/report).
+**Nem terjed ki:** az ügyfeleink által a Figalán futtatott appok kódjára. Ha egy `figala.app` alatti vagy saját domainen futó app
+sérülékeny, szólj a tulajdonosának; ha adathalászatra vagy kártevő terjesztésére használják, használd a [bejelentő űrlapot](https://figala.dev/report).
 
-## Tesztelési szabályok
+## A tesztelés szabályai
 
-Nem lépünk fel jogi úton a jóhiszemű kutatással szemben, ha az betartja ezeket a szabályokat:
+Nem teszünk jogi lépéseket az olyan jóhiszemű kutatás ellen, amely betartja ezeket a szabályokat:
 
-- csak a saját Fiókodat és projektjeidet használd; szinte mindenhez elég az ingyenes csomag;
-- állj le, amint olyan adatot látsz, ami nem a tiéd, ne őrizd meg, és mondd el nekünk, mit láttál;
-- tilos a szolgáltatásmegtagadás, a terheléses tesztelés, a spam, a social engineering és a fizikai támadás;
+- csak a saját fiókodat és projektjeidet használd; az ingyenes csomag szinte mindenre elég;
+- azonnal állj le, ha olyan adatot látsz, amely nem a tiéd, ne őrizd meg, és írd meg nekünk, mit láttál;
+- tilos a szolgáltatásmegtagadási támadás, a terheléses tesztelés, a spam, a pszichológiai manipuláció és a fizikai támadás;
 - tilos a `figala.app` alatti címek és a saját domainek automatizált szkennelése: ezek az ügyfeleinkhez tartoznak.
 
 ## A CLI: támogatott verziók és frissítések
 
-- A biztonsági javítások a CLI új kiadásában jelennek meg. A legújabb verzió mindenkinek ingyenes, és ugyanazokon a rendszereken
-  fut, mint a korábbiak, ezért a legújabb verziót javítjuk, a korábbi verziókra nem portoljuk vissza a javításokat.
-- A CLI-hoz legalább öt évig adunk biztonsági frissítéseket: legalább 2031 decemberéig.
-- A `--version` kapcsoló megmutatja a verziódat. Frissíteni az `npm install -g figala@latest` vagy a `brew upgrade figala`
-  paranccsal, illetve a [telepítőszkripttel](https://figala.dev/install.sh) tudsz.
-- A biztonsági közleményeket a GitHubon tesszük közzé, a [getfigala/cli](https://github.com/getfigala/cli/security/advisories) alatt.
+- A biztonsági javítások a CLI új kiadásában jelennek meg. A legújabb verzió mindenkinek ingyenes, és ugyanazokon a rendszereken fut,
+  mint a korábbiak, ezért a legújabb verziót javítjuk, és a javításokat nem visszük át régebbi verziókba.
+- A CLI-t legalább öt évig támogatjuk biztonsági frissítésekkel: legalább 2031 decemberéig.
+- A `--version` kapcsoló megmutatja, melyik verziót használod. Frissíteni az `npm install -g figala@latest` vagy a `brew upgrade figala` paranccsal, illetve a
+  [telepítőszkripttel](https://figala.dev/install.sh) tudsz.
+- A biztonsági közlemények a GitHubon, a [getfigala/cli](https://github.com/getfigala/cli/security/advisories) alatt jelennek meg.
 
-## Szoftver-anyagjegyzék
+## Szoftver-anyagjegyzék (SBOM)
 
-Minden CLI-kiadáshoz tartozik egy CycloneDX formátumú SBOM: az npm-csomagban a `dist/figala.cdx.json`, a GitHubon pedig
-a kiadás mellett a `figala.cdx.json` és a `figala-binaries.cdx.json`. Az ellenőrzőösszegeik a `SHA256SUMS` fájlban vannak, amelyhez
-a build eredetét igazoló tanúsítvány tartozik.
+Minden CLI-kiadáshoz tartozik CycloneDX formátumú SBOM: a `dist/figala.cdx.json` az npm-csomagban, valamint a
+`figala.cdx.json` és a `figala-binaries.cdx.json` a GitHubon, a kiadás mellett. Az ellenőrzőösszegeik a `SHA256SUMS` fájlban vannak, amelyhez
+a build eredetét igazoló tanúsítvány (build provenance attestation) tartozik.
 
 ## Hogyan védjük az adataidat
 
-A technikai és szervezési intézkedéseket az
-[Adatfeldolgozási szerződés](https://figala.dev/legal/dpa) 1. melléklete sorolja fel. Az appjaid sandboxa és hálózati korlátai a
-[korlátok oldalán](limits.md) találhatók.
+A technikai és szervezési intézkedéseket az [adatfeldolgozási szerződés](https://figala.dev/legal/dpa) 1. melléklete
+sorolja fel. Azt, hogy mi választja el egymástól az ügyfeleket, és mit tesztelünk, az utolsó futás dátumával együtt
+a [figala.dev/security](https://figala.dev/security) oldalon találod. A cég, az összes szolgáltató, amely hozzáfér az
+adataidhoz, és az, ami még hiányzik, a [figala.dev/trust](https://figala.dev/trust) oldalon szerepel. A titkoknak külön oldaluk van:
+[Hogyan kezeljük a titkokat](secrets.md). Az appjaid sandboxát és hálózati korlátait a [korlátok oldala](limits.md) írja le.

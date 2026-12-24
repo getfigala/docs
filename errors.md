@@ -298,7 +298,7 @@ The uploaded source expired before the build started (uploads live 24 hours).
 
 ### build.variables_unresolved
 
-A build-time variable references something that does not exist.
+A variable references something that does not exist, so the build did not start.
 
 - Fix the ${{...}} reference the message names: GET /v1/services/{id}/variables shows the variables.
 - Create the missing database or bucket first, or remove the reference.

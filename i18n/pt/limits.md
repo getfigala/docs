@@ -12,7 +12,7 @@ O que a Figala não consegue fazer e os números dentro dos quais a sua aplicaç
 
 ## Pedidos (o edge)
 
-Cada pedido passa pelo edge da Cloudflare e por um Cloudflare Tunnel até aos servidores em Nuremberg.
+Cada pedido passa pelo edge da Cloudflare e por um Cloudflare Tunnel até aos servidores em Nuremberga.
 
 | O quê | Limite | O que fazer |
 |---|---|---|
@@ -55,7 +55,7 @@ A cache de dependências torna o build seguinte mais rápido; o primeiro build d
   tem uma instância, e uma nova versão substitui-a com uma breve paragem.
 - **Os agendamentos cron** têm cinco campos, em UTC.
 - **Tarefas pontuais**: no máximo três em simultâneo por projeto, cada uma com a duração máxima de uma hora.
-- **Uma região**: Nuremberg, Alemanha. Não existe uma segunda região nem funções no edge.
+- **Uma região**: Nuremberga, Alemanha. Não existe uma segunda região nem funções no edge.
 
 ## Dados
 

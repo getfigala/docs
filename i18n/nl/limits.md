@@ -12,7 +12,7 @@ Wat Figala niet kan, en de getallen waarbinnen je app moet passen. De limieten d
 
 ## Requests (de edge)
 
-Elke request gaat via de edge van Cloudflare en een Cloudflare Tunnel naar de servers in Nuremberg.
+Elke request gaat via de edge van Cloudflare en een Cloudflare Tunnel naar de servers in Neurenberg.
 
 | Wat | Limiet | Wat je kunt doen |
 |---|---|---|
@@ -55,7 +55,7 @@ De dependency-cache maakt de volgende build sneller; de eerste build van een pro
   heeft één instantie, en een nieuwe versie vervangt die met een korte onderbreking.
 - **Cron**-schema's bestaan uit vijf velden, in UTC.
 - **Eenmalige jobs**: maximaal drie tegelijk per project, elk maximaal een uur.
-- **Eén regio**: Nuremberg, Duitsland. Er is geen tweede regio en geen edge-functie.
+- **Eén regio**: Neurenberg, Duitsland. Er is geen tweede regio en geen edge-functie.
 
 ## Data
 

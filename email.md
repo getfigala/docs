@@ -1,6 +1,6 @@
 ---
 description: Transactional email from your app on Figala: turning it on, the SMTP variables, your sending domain with three CNAMEs and DMARC, the monthly limits, bounces and the log.
-updated: 2026-12-23
+updated: 2026-12-24
 nav: App email
 ---
 
@@ -27,7 +27,7 @@ then gets its own SMTP credential through these variables:
 | `SMTP_URL` | `smtps://<user>:<password>@smtp.figala.app:465` |
 | `SMTP_HOST`, `SMTP_PORT` | `smtp.figala.app`, `465` (TLS from the first byte) |
 | `SMTP_USER`, `SMTP_PASSWORD` | the service's credential |
-| `SMTP_FROM` | `noreply@<your domain>` once a sending domain is active; before that, on the free plan `<name>@apps.figala.app`, on a paid plan the test sender |
+| `SMTP_FROM` | `noreply@<your domain>` once a sending domain is active; before that the shared address, `<name>@apps.figala.app` |
 
 ```js
 import nodemailer from "nodemailer";
@@ -50,23 +50,33 @@ The sender (`From`, and the envelope) must be on a sending domain of the project
 | `CNAME` | `fgl.example.com` | `mail.figala.app` (bounces come back here) |
 | `TXT` | `_dmarc.example.com` | `v=DMARC1; p=none`, only if you have no DMARC yet (tightening it is up to you) |
 
+The output names your DNS provider, links to its DNS page and gives the record names the way that page asks for them
+([Custom domains](domains.md) says more). At Cloudflare, leave these `CNAME` records on DNS only (grey cloud).
+
 Your existing mail (MX, SPF of your mailbox provider) does not change. `figala mail domains status example.com` (or
 `mail_dns_status`) shows each record with what DNS answers now.
 
-Until a domain is active:
+## Before your domain is active
 
-- **On the free plan** there is no sending domain of your own (a custom domain needs a paid plan). The app sends from
-  `<name>@apps.figala.app`, where `<name>` is the project's figala.app address, to any recipient. Replies go to the
-  project's owner, unless the app sets its own `Reply-To`.
-- **On a paid plan** the app can send test messages from `<project>@sandbox.figala.dev`, only to the verified addresses
-  of the project's team (50 a day per project).
+The app sends from the shared address `<name>@apps.figala.app`, where `<name>` is the project's figala.app address, to any
+recipient. Replies go to the project's owner, unless the app sets its own `Reply-To`. The rules of this address are the same
+on every plan:
+
+- at most **50 messages a day and 200 a month** per project;
+- one spam complaint or three bounces in 30 days close it for the project, because every app on the address shares its
+  reputation. On a paid plan your own domain keeps sending; on the free plan sending stops until we have reviewed it.
+
+On the free plan this is the only sender: a sending domain of your own needs a paid plan. On a paid plan, once your domain is
+active, **deploy again**: the deployment puts the new address into `SMTP_FROM`. Until then the running app can keep sending
+from the shared address.
 
 ## Limits
 
 - **Per month**, with the plan: free 200 (at most 50 a day), Pro 2,500, Business 5,000, Studio 5,000, Agency 15,000
   messages; more in packs of 10,000 (not on the free plan). At 80% you get a notice; at 100% the server refuses new messages (`550 [mail.quota]`) until the next
-  month or a pack.
-- **In a new project's first 14 days**: at most 100 messages a day on a paid plan (the free plan stays at 50 a day).
+  month or a pack. From the shared address at most 200 of these.
+- **In a new project's first 14 days**: at most 100 messages a day on a paid plan (the free plan stays at 50 a day). After that
+  there is no daily limit: the monthly one counts, and at most a quarter of it goes out in one hour (`451` above that).
 - **One recipient per message**, at most 10 MB.
 - **Bulk sending is refused.** If the same message goes to many different addresses within an hour (20 for a new
   project), sending stops for the project: this is what a hijacked contact form looks like.

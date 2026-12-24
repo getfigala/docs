@@ -21,7 +21,7 @@ in [Fonti](sources.md#european-app-hosting). "Non documentato" significa che non
 
 | Piattaforma | Azienda | Dove si trovano la tua app e il database | Di chi sono i server | Accordo sul trattamento dei dati |
 |---|---|---|---|---|
-| **Figala** | Figala Tech Ltd, Regno Unito | Nuremberg, Germania | netcup (Germania); Cloudflare (USA) all'edge della rete e per l'archiviazione di file e backup nella sua giurisdizione UE | [pubblico](https://figala.dev/legal/dpa) |
+| **Figala** | Figala Tech Ltd, Regno Unito | Norimberga, Germania | netcup (Germania); Cloudflare (USA) all'edge della rete e per l'archiviazione di file e backup nella sua giurisdizione UE | [pubblico](https://figala.dev/legal/dpa) |
 | **Scalingo** | Scalingo SAS, Francia | Francia | 3DS Outscale (Francia) | pubblico |
 | **Clever Cloud** | Clever Cloud SAS, Francia | Parigi e altre regioni, anche fuori dall'Europa | propri a Parigi; altrove OVHcloud, Scaleway, Ionos e altri | pubblico |
 | **Sliplane** | Sliplane GmbH, Germania | Germania, Finlandia, anche USA e Singapore | Hetzner in Europa | pubblico |
@@ -87,7 +87,7 @@ Per la tua documentazione GDPR ti servono l'accordo sul trattamento dei dati e l
 
 ### Figala è un'azienda dell'UE?
 
-No. Figala Tech Ltd è registrata nel Regno Unito. Le app, i database e le build si trovano a Nuremberg, in Germania, e i
+No. Figala Tech Ltd è registrata nel Regno Unito. Le app, i database e le build si trovano a Norimberga, in Germania, e i
 backup sono archiviati nell'UE.
 
 ### Quale ha un piano gratuito?

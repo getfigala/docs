@@ -1,39 +1,62 @@
 ---
-description: Eine App von Vercel, Netlify, Railway, Render, Heroku, Koyeb, Lovable, Bolt oder Val Town zu Figala umziehen: der Kompatibilitätsbericht mit dem Ersatz für jeden Befund, die Variablen, die Postgres-Datenbank mit Prüfung der Zeilenzahlen, die figala.app-Adresse und die Umstellung der Domain.
+description: Ziehen Sie mit einer App von Heroku, Render, Railway, Fly.io, Vercel, Netlify, Coolify, Koyeb, Deno Deploy, Val Town, Lovable oder Bolt zu Figala um: eine Anleitung pro Plattform, der Kompatibilitätsbericht, die Variablen, die Postgres-Datenbank mit Prüfung der Zeilenanzahl und die Umstellung der Domain.
 nav: Von einer anderen Plattform migrieren
-updated: 2026-12-23
+updated: 2026-12-24
 source: migrate.md
-source_hash: 1c3519169a3d260d
+source_hash: 49522703b8ce2ee0
 translation: machine
 ---
 # Von einer anderen Plattform migrieren
 
-Eine Migration besteht aus sechs Schritten. Die alte Plattform bedient Ihre Nutzer bis zum letzten Schritt weiter:
+Eine Migration besteht aus sechs Schritten. Bis zum letzten Schritt bedient die alte Plattform weiterhin Ihre Benutzer:
 
-1. Wählen Sie die Quellplattform und das Repository.
-2. Lesen Sie den **Kompatibilitätsbericht**: was im Code an die alte Plattform gebunden ist, mit dem Ersatz auf Figala.
+1. Wählen Sie die Quellplattform und das Repository aus.
+2. Lesen Sie den **Kompatibilitätsbericht**: Er zeigt, was im Code an die alte Plattform gebunden ist, mit dem Ersatz auf Figala.
 3. Fügen Sie die Variablen ein.
-4. Kopieren Sie die Postgres-Datenbank. Figala vergleicht die Zeilenzahl jeder Tabelle.
+4. Kopieren Sie die Postgres-Datenbank. Figala vergleicht die Zeilenanzahl jeder Tabelle.
 5. Prüfen Sie die App unter ihrer Figala-Adresse.
-6. Stellen Sie die Domain um, erst nach Ihrer Freigabe.
+6. Stellen Sie die Domain um, erst nachdem Sie dies freigegeben haben.
 
-Im Dashboard ist das die Seite **Migration** Ihrer Organisation (Erste Schritte → Per Migration). Alles
+Im Dashboard ist dies die Seite **Migration** Ihrer Organisation (Erste Schritte → Per Migration). Alles
 Folgende funktioniert auch mit der [API](/docs/api), sodass ein Agent dasselbe tun kann.
+
+## Eine Anleitung pro Plattform
+
+Jede Anleitung ordnet die Konfiguration der alten Plattform Zeile für Zeile `figala.toml` zu, erklärt, wie Sie die Variablen und die Datenbank
+exportieren, und führt auf, was auf Figala anders ist oder fehlt:
+
+| Von | Was umzieht |
+|---|---|
+| [Heroku](migrate/heroku.md) | das `Procfile`, Config Vars, Heroku Postgres, Heroku Scheduler |
+| [Render](migrate/render.md) | `render.yaml`, Umgebungsvariablen, Render Postgres, Cronjobs, Disks |
+| [Railway](migrate/railway.md) | `railway.json` oder `railway.toml`, Variablen, Postgres, Volumes, Cron-Zeitpläne |
+| [Fly.io](migrate/fly-io.md) | `fly.toml`, Secrets, Managed Postgres, Volumes, geplante Jobs |
+| [Vercel](migrate/vercel.md) | Funktionen, `vercel.json`, Crons, Umgebungsvariablen, eine Marketplace-Datenbank |
+| [Netlify](migrate/netlify.md) | `netlify.toml`, Funktionen, Formulare, geplante Funktionen, Umgebungsvariablen |
+| [Coolify](migrate/coolify.md) | Anwendungen, Docker-Compose-Ressourcen, Datenbanken, geplante Aufgaben |
+| [Koyeb](migrate/koyeb.md) | Services, Umgebungsvariablen, ein Database Service |
+| [Deno Deploy](migrate/deno-deploy.md) | `Deno.serve`-Apps, Deno KV, `Deno.cron`, eine Prisma-Postgres-Datenbank |
+| [Val Town](migrate/val-town.md) | HTTP- und Cron-Vals, `std/sqlite`, `std/blob` |
+| Lovable oder Bolt | [Eine Lovable-App hosten](choose/lovable-app-hosting.md) |
+| eine Docker-Compose-Datei auf einem beliebigen Server | [Aus einer Docker-Compose-Datei bereitstellen](/docs/docker-compose) |
+
+Bei einer Plattform, die nicht aufgeführt ist, funktionieren dieselben drei Befehle: `npx figala deploy` im Ordner, `figala env push .env` für die
+Variablen und `figala db shell -- -f dump.sql` für einen Postgres-Dump.
 
 ## Der Kompatibilitätsbericht
 
-Figala liest das Repository und listet auf, was außerhalb der alten Plattform nicht auf dieselbe Weise funktioniert. Jeder Befund enthält
-das Muster, die Dateien und den Ersatz:
+Figala liest das Repository und listet auf, was außerhalb der alten Plattform nicht auf dieselbe Weise funktioniert. Jeder Befund enthält das
+Muster, die Dateien und den Ersatz:
 
 | Befund | Ersatz auf Figala |
 |---|---|
 | `@vercel/postgres`, `@vercel/kv`, `@vercel/blob` | Das Paket `pg` mit `DATABASE_URL`, eine Valkey-Datenbank mit `REDIS_URL`, Dateispeicher mit einem beliebigen S3-Client |
 | `@vercel/analytics`, `@vercel/speed-insights` | Sie messen nur auf Vercel: Entfernen Sie sie oder stellen Sie die Umami-Vorlage bereit |
 | `export const runtime = 'edge'` | Löschen Sie die Zeile: Figala führt Node aus, die Route funktioniert genauso |
-| Redirects, Rewrites und Header in `vercel.json` | Die eigenen Mittel des Frameworks (Next.js: `redirects()`, `rewrites()`, `headers()`) |
+| Redirects, Rewrites und Header in `vercel.json` | Die des Frameworks selbst (Next.js: `redirects()`, `rewrites()`, `headers()`) |
 | Crons in `vercel.json` | Ein Cron-Service in `figala.toml` |
 | Funktionen in `api/` (Vercel, ohne Next.js), `netlify/functions/` | Routen der App oder ein separater Service |
-| `netlify.toml`, Netlify Forms, `@netlify/*` | `figala.toml`; das Formular verarbeitet die App, die E-Mail wird mit [App-E-Mail](/docs/email) gesendet |
+| `netlify.toml`, Netlify Forms, `@netlify/*` | `figala.toml`; das Formular wird von der App verarbeitet, die E-Mail mit [App-E-Mail](/docs/email) gesendet |
 | `Procfile`, `app.json`, `railway.json`, `render.yaml` | Services und Datenbanken in [`figala.toml`](/docs/figala-toml) |
 | `docker-compose.yml` | Wird für Sie in `figala.toml` umgewandelt: [Aus einer Docker-Compose-Datei bereitstellen](/docs/docker-compose) |
 | `process.env.VERCEL_URL` und andere Plattformvariablen | Ihre eigene Variable oder die Adresse des Service |
@@ -53,7 +76,7 @@ das Dashboard zeigt es in Ihrer Sprache an).
 
 ## Variablen
 
-Fügen Sie die `.env` der alten Plattform mit `POST /v1/imports/{id}/variables` in einen Service ein
+Übertragen Sie die `.env` der alten Plattform mit `POST /v1/imports/{id}/variables` auf einen Service
 (`{"service_id": "…", "env": "KEY=value\n…"}`). Jeder Wert wird als Secret gespeichert. Die eigenen Variablen der alten Plattform
 werden übersprungen: `VERCEL_*`, `NETLIFY_*`, `RAILWAY_*`, `RENDER_*`, `HEROKU_*`, `KOYEB_*`, `PORT`, `NODE_ENV` und
 `FIGALA_*`. Die Antwort listet die Schlüssel auf, niemals die Werte. Das nächste Deployment startet mit ihnen.
@@ -68,77 +91,45 @@ curl -X POST https://figala.dev/v1/imports/<id>/database \
   -d '{"database_id": "<target database id>", "source_url": "postgres://user:password@host:5432/db?sslmode=require"}'
 ```
 
-- Das Ziel muss bereit sein. Tabellen mit denselben Namen werden dort ersetzt, kopieren Sie also in eine frische Datenbank.
+- Die Zieldatenbank muss bereit sein. Ihre Tabellen mit denselben Namen werden ersetzt, kopieren Sie daher in eine neue Datenbank.
 - Das Schema, die Daten, die Sequenzen, die Indizes, die Views und die Constraints werden übernommen. Eigentümer und Berechtigungen (Grants) nicht:
   Alles gehört dem eigenen Benutzer der Datenbank.
-- Wenn die Quelle Erweiterungen verwendet, aktivieren Sie diese zuerst im Ziel ([Datenbanken](/docs/databases)).
-- Die alte Datenbank muss Verbindungen aus dem Internet mit einem Passwort annehmen (die meisten Anbieter haben dafür einen
-  Verbindungsstring).
-- Der Import läuft im Hintergrund. `GET /v1/imports/{id}` zeigt `database.status`: `queued`, `running`, danach `done`
-  mit der Anzahl der Tabellen und Zeilen auf beiden Seiten oder `failed` mit dem Fehler. Eine Tabelle mit abweichender Zeilenzahl wird
-  aufgelistet, und der Import gilt als fehlgeschlagen.
-- Der Verbindungsstring wird verschlüsselt gespeichert und gelöscht, wenn der Import endet.
+- Wenn die Quelle Erweiterungen verwendet, aktivieren Sie diese zuerst in der Zieldatenbank ([Datenbanken](/docs/databases)).
+- Die alte Datenbank muss Verbindungen aus dem Internet mit einem Passwort akzeptieren (die meisten Anbieter haben dafür eine
+  Verbindungszeichenfolge).
+- Der Import läuft im Hintergrund. `GET /v1/imports/{id}` zeigt `database.status`: `queued`, `running`, dann `done`
+  mit der Anzahl der Tabellen und Zeilen auf beiden Seiten oder `failed` mit dem Fehler. Eine Tabelle mit abweichender Zeilenanzahl wird
+  aufgeführt, und der Import gilt als fehlgeschlagen.
+- Die Verbindungszeichenfolge wird verschlüsselt gespeichert und gelöscht, wenn der Import endet.
+
+Wenn die alte Datenbank nicht aus dem Internet erreichbar ist, erstellen Sie einen Dump an einem Ort, von dem aus sie erreichbar ist
+(`pg_dump --no-owner --no-acl -f dump.sql …`), und laden Sie ihn über einen Tunnel: `figala db shell -- -f dump.sql`.
 
 MariaDB, Valkey und andere Datenbanken werden nicht auf diese Weise kopiert: Exportieren Sie beim alten Anbieter und importieren Sie mit den
 eigenen Werkzeugen der Datenbank.
 
 ## Zuerst die figala.app-Adresse, dann die Domain
 
-Die App läuft unter ihrer Figala-Adresse (`<service>--<project>.figala.app`), während die alte Plattform die Domain weiter bedient.
-Wenn dort alles funktioniert, fügen Sie die Domain zum Service hinzu und ändern Sie die Einträge, wie unter
+Die App läuft unter ihrer Figala-Adresse (`<service>--<project>.figala.app`), während die alte Plattform weiterhin die Domain bedient.
+Wenn dort alles funktioniert, fügen Sie die Domain dem Service hinzu und ändern Sie die Einträge wie unter
 [Eigene Domains](/docs/domains) beschrieben. Bis Sie das tun, wird nichts umgestellt.
 
-## Von Val Town
+## Plattformen, die eingestellt werden
 
-Val Town führt Vals ab dem 10. Januar 2027 nicht mehr aus; der Code ist seit dem 10. Dezember 2026 schreibgeschützt
-([Ankündigung](https://blog.val.town/winding-down), 10. November 2026). Ein Val zieht als kleine Deno- oder Node-App zu Figala
-um. Der Handler bleibt, wie er ist; neu ist nur die Zeile, die ihn ausliefert.
-
-**1. Den Code holen.** Klonen Sie jedes Val mit der `vt`-CLI von Val Town (`deno install -grAf jsr:@valtown/vt`, dann `vt clone <val>`)
-oder verwenden Sie die GitHub-Synchronisierung von Val Town. Importe von `https://esm.town/v/…` werden von Val Town geladen und funktionieren nach dessen Abschaltung nicht mehr: Kopieren Sie diese Dateien
-in das Projekt.
-
-**2. Den HTTP-Handler ausliefern.** Die HTTP-Datei eines Vals exportiert eine Funktion von `Request` nach `Response` (eine Hono-App exportiert
-`app.fetch`). Legen Sie daneben `main.ts` an sowie eine `deno.json` mit einem Start-Task:
-
-```ts
-// main.ts
-import handler from "./val.ts";
-Deno.serve({ port: Number(Deno.env.get("PORT") ?? 8000), hostname: "0.0.0.0" }, handler);
-```
-
-```json
-{ "tasks": { "start": "deno run --allow-net --allow-env main.ts" } }
-```
-
-Importe mit `npm:` und `jsr:` funktionieren wie auf Val Town. Stellen Sie den Ordner mit `figala deploy` (oder dem Upload im Dashboard) bereit; der
-Build erkennt die `deno.json`. Val Town selbst empfiehlt auf lange Sicht Node, weil auch das eigene Hosting von Deno
-eingestellt wird: Derselbe Handler läuft auf Node mit `@hono/node-server` (`serve({ fetch: handler, port: Number(process.env.PORT) })`).
-
-**3. Was die Standardbibliothek von Val Town ersetzt:**
-
-| Auf Val Town | Auf Figala |
-|---|---|
-| `std/sqlite` (libSQL) | eine [Postgres-Datenbank](/docs/databases), mit einem für Postgres umgeschriebenen Schema (ein SQLite-Dump lässt sich nicht unverändert in Postgres laden); oder das Paket `@libsql/client` mit einer SQLite-Datei auf einem [Volume](/docs/figala-toml) (`file:/data/app.db`) |
-| `std/blob` | [Dateispeicher](/docs/storage) mit einem beliebigen S3-Client |
-| `std/email` (Senden) | [App-E-Mail](/docs/email) über SMTP; für den Empfang von E-Mails unter einer Adresse (`@valtown.email`) gibt es auf Figala keine Entsprechung |
-| Cron-Vals | ein `cron`-Service in [`figala.toml`](/docs/figala-toml): Der Zeitplan ist in UTC, wie auf Val Town; rufen Sie den Handler aus dem Befehl auf und speichern Sie `lastRunAt` selbst, falls das Val es verwendet hat |
-| Umgebungsvariablen | [Variablen](/docs/variables) (`figala env set KEY=value`); `Deno.env.get` liest sie |
-
-**4. Die Adresse.** Eine `*.val.run`-Adresse kann nicht mehr auf ein anderes Ziel gerichtet werden (die Weiterleitungen von Val Town konnten bis zum
-10. Dezember 2026 eingerichtet werden). Webhooks und Links, die sie verwenden, brauchen die neue Adresse; eine eigene Domain zieht um, wie unter
-[Eigene Domains](/docs/domains) beschrieben. Im kostenlosen Tarif geht die App nach 15 Minuten ohne Anfragen in den Ruhezustand und wacht bei
-der nächsten Anfrage auf.
+- **Val Town** führt ab dem 10. Januar 2027 keine Vals mehr aus. Ein Val zieht als kleine Deno- oder Node-App zu Figala um, und sein Handler bleibt unverändert:
+  [Von Val Town migrieren](migrate/val-town.md).
+- **Deno Deploy** wird im April 2027 eingestellt. Die App behält `Deno.serve`; Deno KV zieht mit einem Skript zu Postgres um:
+  [Von Deno Deploy migrieren](migrate/deno-deploy.md).
 
 ## Migrationsguthaben
 
 Laden Sie die letzte Rechnung des alten Anbieters (PDF, höchstens 5 MB) mit `PUT /v1/imports/{id}/invoice` hoch
-(`content-type: application/pdf`, Rolle für Inhaber oder Abrechnung). Nachdem ein Figala-Admin sie genehmigt hat, erhalten Sie zwei Monatsgebühren als
-Guthaben: bei einem Monatstarif 100 % Rabatt für zwei Monate, bei einem Jahrestarif die Gebühren von zwei Monaten als Guthaben auf dem Konto. Das gilt einmal pro
+(`content-type: application/pdf`, Rolle Inhaber oder Abrechnung). Nachdem ein Figala-Administrator sie genehmigt hat, erhalten Sie zwei Monatsgebühren als
+Guthaben: bei einem Monatstarif 100 % Rabatt für zwei Monate, bei einem Jahrestarif die Gebühren für zwei Monate als Guthaben auf dem Konto. Dies gilt einmal pro
 Organisation.
 
-## Mit einem Agenten
+## Mit einem Agent
 
-Geben Sie Ihrem Agenten den Bericht und diese Seite, zum Beispiel: „Lies figala.dev/docs/migrate und nimm die Änderungen aus dem Figala-Kompatibilitätsbericht
-in diesem Repository vor; der Bericht ist `GET /v1/imports/<id>/report`.“ Im Dashboard steht dieser Satz
-zum Kopieren bereit. Die Umstellung der Domain bleibt bei Ihnen.
+Geben Sie Ihrem Agent den Bericht und diese Seite, zum Beispiel: „Lies figala.dev/docs/migrate und nimm die Änderungen aus dem
+Kompatibilitätsbericht von Figala in diesem Repository vor; der Bericht ist `GET /v1/imports/<id>/report`.“ Im Dashboard steht dieser Satz
+zum Kopieren bereit. Die Umstellung der Domain bleibt Ihnen überlassen.

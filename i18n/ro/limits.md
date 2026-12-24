@@ -12,7 +12,7 @@ Ce nu poate face Figala și valorile în care trebuie să se încadreze aplicaț
 
 ## Cereri (edge-ul)
 
-Fiecare cerere trece prin edge-ul Cloudflare și printr-un Cloudflare Tunnel până la serverele din Nuremberg.
+Fiecare cerere trece prin edge-ul Cloudflare și printr-un Cloudflare Tunnel până la serverele din Nürnberg.
 
 | Ce | Limită | Ce puteți face |
 |---|---|---|
@@ -55,7 +55,7 @@ Cache-ul de dependențe accelerează următorul build; primul build al unui proi
   are o singură instanță, iar o versiune nouă o înlocuiește cu o scurtă oprire.
 - Programările **Cron** au cinci câmpuri, în UTC.
 - **Joburi unice**: cel mult trei simultan per proiect, fiecare de cel mult o oră.
-- **O singură regiune**: Nuremberg, Germania. Nu există o a doua regiune și nici funcții edge.
+- **O singură regiune**: Nürnberg, Germania. Nu există o a doua regiune și nici funcții edge.
 
 ## Date
 

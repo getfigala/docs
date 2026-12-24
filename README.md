@@ -14,6 +14,7 @@ Facts only: every command and number here was run or measured on Figala, and the
 | `agents.md`, `claim.md` | Connecting an agent; deploying before sign-in |
 | `frameworks/` | One guide per framework, with the tested configuration |
 | `databases.md`, `variables.md`, `domains.md`, `email.md`, `storage.md`, `previews.md`, `fix-failed-deploys.md`, `sites.md` | Guides |
+| `secrets.md`, `security.md` | How secrets are handled; reporting a vulnerability |
 | `limits.md` | Every limit in one place |
 | `cli.md`, `mcp.md`, `api.md`, `figala-toml.md`, `errors.md` | References, **generated from the code** (do not edit them here) |
 | `nav.json` | The order of the pages in the navigation |

@@ -1,14 +1,16 @@
 ---
-description: Déployez sur Figala des applications construites avec Next.js, Nuxt, React Router, Nitro ou Astro ; chaque guide a été vérifié avec la version actuelle du framework.
-updated: 2026-11-19
+description: Déployez sur Figala des applications créées avec Next.js, Nuxt, React Router, SvelteKit, Astro, Nitro, Express, FastAPI, Django, Flask, Laravel ou Go ; chaque guide a été vérifié avec la version actuelle du framework.
+updated: 2026-12-24
 source: frameworks/README.md
-source_hash: b37d278f5113eb08
+source_hash: 1a06b4e0672b9282
 translation: machine
 ---
 # Frameworks
 
-Comment déployer sur Figala une application construite avec un framework JavaScript. Chaque guide a été vérifié sur Figala avec la version
-actuelle du framework, et sa configuration est celle qu'utilise le modèle.
+Comment déployer une application sur Figala, par framework. Chaque guide a été vérifié sur Figala avec la version actuelle du framework, et son
+`figala.toml` est celui que nous avons exécuté.
+
+## JavaScript et TypeScript
 
 | Framework | Guide | Modèle |
 |---|---|---|
@@ -17,10 +19,29 @@ actuelle du framework, et sa configuration est celle qu'utilise le modèle.
 | React Router (mode framework) | [Guide](react-router.md) | `react-router` |
 | Nitro | [Guide](nitro.md) | `nitro` |
 | Astro (rendu côté serveur) | [Guide](astro.md) | `astro` |
+| SvelteKit | [Guide](sveltekit.md) | `sveltekit` |
+| Express, Fastify, Hono | [Guide](express.md) | `express` (avec PostgreSQL) |
 
-Déployez n'importe laquelle d'entre elles depuis un dossier avec `npx figala deploy`, ou partez du modèle avec
-`figala templates deploy <template> --repo <name>` : la commande crée un dépôt dans votre compte GitHub et le déploie.
+## Python, PHP et Go
 
-Un agent IA ne disposant que de `https://figala.dev/agents.md` a déployé chacune de ces applications en 4 à 9 minutes le 2026-11-19
-(286 à 508 secondes) ; la personne n'a fait qu'ouvrir le lien de connexion, et a répondu à une ou deux questions pour deux
+| Framework | Guide | Modèle |
+|---|---|---|
+| FastAPI | [Guide](fastapi.md) | `fastapi` (avec PostgreSQL) |
+| Django | [Guide](django.md) | `django` (avec PostgreSQL) |
+| Flask | [Guide](flask.md) | `flask` (avec PostgreSQL) |
+| Laravel | [Guide](laravel.md) | `laravel` (avec PostgreSQL) |
+| Go (`net/http`) | [Guide](go.md) | `go` (avec PostgreSQL) |
+
+## Autre langage ou framework
+
+Figala effectue les builds avec Railpack, qui détecte aussi d'autres applications PHP ainsi que les projets Ruby, Java, Rust, Elixir et Deno, et construit n'importe quel `Dockerfile`.
+L'application doit écouter sur le port indiqué dans `PORT`, sur `0.0.0.0`.
+
+## Déployer
+
+Déployez une application depuis son dossier avec `npx figala deploy`, ou partez du modèle avec
+`figala templates deploy <template> --repo <name>` : cette commande crée un dépôt dans votre compte GitHub et le déploie.
+
+Un agent IA disposant uniquement de `https://figala.dev/agents.md` a déployé une application Next.js, une Nuxt, une React Router, une Nitro et une Astro en 4 à 9
+minutes chacune le 2026-11-19 (286 à 508 secondes) ; la personne a seulement ouvert le lien de connexion et répondu à une ou deux questions pour deux
 des applications.

@@ -21,7 +21,7 @@ onder [Bronnen](sources.md#european-app-hosting). "Niet gedocumenteerd" betekent
 
 | Platform | Bedrijf | Waar je app en database draaien | Wiens servers | Verwerkersovereenkomst |
 |---|---|---|---|---|
-| **Figala** | Figala Tech Ltd, Verenigd Koninkrijk | Nuremberg, Duitsland | netcup (Duitsland); Cloudflare (VS) aan de edge van het netwerk en voor de opslag van bestanden en back-ups in zijn EU-jurisdictie | [openbaar](https://figala.dev/legal/dpa) |
+| **Figala** | Figala Tech Ltd, Verenigd Koninkrijk | Neurenberg, Duitsland | netcup (Duitsland); Cloudflare (VS) aan de edge van het netwerk en voor de opslag van bestanden en back-ups in zijn EU-jurisdictie | [openbaar](https://figala.dev/legal/dpa) |
 | **Scalingo** | Scalingo SAS, Frankrijk | Frankrijk | 3DS Outscale (Frankrijk) | openbaar |
 | **Clever Cloud** | Clever Cloud SAS, Frankrijk | Parijs en andere regio's, ook buiten Europa | eigen servers in Parijs; elders OVHcloud, Scaleway, Ionos en andere | openbaar |
 | **Sliplane** | Sliplane GmbH, Duitsland | Duitsland, Finland, ook de VS en Singapore | Hetzner in Europa | openbaar |
@@ -87,7 +87,7 @@ Voor je AVG-administratie heb je de verwerkersovereenkomst en de lijst van subve
 
 ### Is Figala een EU-bedrijf?
 
-Nee. Figala Tech Ltd is geregistreerd in het Verenigd Koninkrijk. De apps, databases en builds draaien in Nuremberg, Duitsland, en de
+Nee. Figala Tech Ltd is geregistreerd in het Verenigd Koninkrijk. De apps, databases en builds draaien in Neurenberg, Duitsland, en de
 back-ups worden in de EU opgeslagen.
 
 ### Welk platform heeft een gratis abonnement?

@@ -384,7 +384,7 @@ Scope `deploy` · local and hosted
 
 ## add_domain
 
-Attach a custom domain to a service: returns the DNS records the user sets at their DNS provider (the _figala TXT and a CNAME; for an apex domain the way that fits the provider). Then domain_status with check true. A <name>.figala.app hostname instead renames the free project's address (the old one redirects for 30 days; once every 30 days).
+Attach a custom domain to a service: returns the DNS records the user sets at their DNS provider (the _figala TXT and a CNAME; for an apex domain the way that fits the provider), dns_url (the provider's DNS page) and, where the provider supports it, one_click_url: the user signs in there and approves the records. Then domain_status with check true. A <name>.figala.app hostname instead renames the free project's address (the old one redirects for 30 days; once every 30 days).
 
 Scope `deploy` · local and hosted
 
@@ -485,7 +485,7 @@ Scope `admin` · local and hosted
 
 ## mail_setup
 
-Turn app email on or off for the project (each service gets SMTP_URL), and optionally add a sending domain: the result has the domain's three CNAMEs for the user's DNS. Returns the status and the monthly limit.
+Turn app email on or off for the project (each service gets SMTP_URL), and optionally add a sending domain: the result has the domain's three CNAMEs for the user's DNS. Until a domain is active, mail goes from <name>@apps.figala.app to anyone (50 a day, 200 a month). Returns the status and the monthly limit.
 
 Scope `deploy` · local and hosted · idempotent
 
@@ -532,7 +532,7 @@ Scope `read` · local and hosted · read-only, idempotent
 
 ## mail_dns_status
 
-A sending domain's state and its records (three CNAMEs and DMARC), each with what DNS shows now.
+A sending domain's state and its records (three CNAMEs and DMARC), each with what DNS shows now; while it is not active, dns_url and one_click_url for the user where available.
 
 Scope `read` · local and hosted · read-only, idempotent
 

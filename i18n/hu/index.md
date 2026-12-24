@@ -13,7 +13,7 @@ translation: machine
 ### Mire való a Figala
 
 Teljes appokra: webes szolgáltatások, háttérfolyamatok (workerek), időzített feladatok, Postgres időpontra visszaállítással, fájltár és
-app-levél egy projektben, fix havi áron, az adatokkal az EU-ban (Nuremberg). Mindezt az AI-ügynököd is el tudja végezni.
+app-levél egy projektben, fix havi áron, az adatokkal az EU-ban (Nürnberg). Mindezt az AI-ügynököd is el tudja végezni.
 
 ### Mire nem való
 

@@ -1,14 +1,15 @@
 ---
 description: Environment variables on Figala: secrets by default, public prefixes, build-time values, scopes, references to databases and other services, generated secrets, and the automatic variables.
-updated: 2026-11-20
+updated: 2026-12-24
 nav: Variables and secrets
 ---
 
 # Variables and secrets
 
 Configuration that is not code goes into variables: keys, passwords, addresses, feature flags. A new variable is a
-**secret** unless its name has a public prefix: a secret's value is encrypted, masked in the build log, and never comes
-back from the API, the CLI or an MCP tool.
+**secret** unless its name has a public prefix: a secret's value is encrypted, masked in the build log, and does not come
+back when you list the variables. [How secrets are handled](secrets.md) says who can still read one, and what to do when one
+leaks.
 
 ```bash
 figala env set STRIPE_KEY --stdin < key.txt       # a secret, kept out of the process list
@@ -49,7 +50,8 @@ so it always has the current value; a reference to a secret is a secret itself.
 | `${{files.S3_BUCKET}}` | the bucket `files` and its `S3_*` keys ([File storage](storage.md)) |
 | `${{mail.SMTP_URL}}` | app email with the service's own SMTP credential ([App email](email.md)) |
 
-An unknown reference fails the deployment with `deploy.variables_unresolved`; the previous version keeps running.
+An unknown reference stops the deployment before the build starts (`build.variables_unresolved`, with the name of the
+reference); the previous version keeps running.
 
 ## In figala.toml
 

@@ -13,7 +13,7 @@ translation: machine
 ### Do czego służy Figala
 
 Kompletne aplikacje: usługi webowe, workery w tle, zadania cron, Postgres z przywracaniem do punktu w czasie, magazyn plików i e-mail
-aplikacji w jednym projekcie, za stałą miesięczną cenę, z danymi w UE (Nuremberg). Twój agent AI może zrobić to wszystko.
+aplikacji w jednym projekcie, za stałą miesięczną cenę, z danymi w UE (Norymberga). Twój agent AI może zrobić to wszystko.
 
 ### Do czego nie służy
 

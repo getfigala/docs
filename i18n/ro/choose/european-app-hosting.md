@@ -21,7 +21,7 @@ la [Surse](sources.md#european-app-hosting). „Nedocumentat” înseamnă că n
 
 | Platformă | Companie | Unde rulează aplicația și baza dumneavoastră de date | Ale cui sunt serverele | Acord de prelucrare a datelor |
 |---|---|---|---|---|
-| **Figala** | Figala Tech Ltd, Regatul Unit | Nuremberg, Germania | netcup (Germania); Cloudflare (SUA) la edge-ul rețelei și pentru stocarea fișierelor și a backupurilor în jurisdicția sa din UE | [public](https://figala.dev/legal/dpa) |
+| **Figala** | Figala Tech Ltd, Regatul Unit | Nürnberg, Germania | netcup (Germania); Cloudflare (SUA) la edge-ul rețelei și pentru stocarea fișierelor și a backupurilor în jurisdicția sa din UE | [public](https://figala.dev/legal/dpa) |
 | **Scalingo** | Scalingo SAS, Franța | Franța | 3DS Outscale (Franța) | public |
 | **Clever Cloud** | Clever Cloud SAS, Franța | Paris și alte regiuni, inclusiv în afara Europei | proprii la Paris; în alte locuri OVHcloud, Scaleway, Ionos și alții | public |
 | **Sliplane** | Sliplane GmbH, Germania | Germania, Finlanda, de asemenea SUA și Singapore | Hetzner în Europa | public |
@@ -87,7 +87,7 @@ Pentru evidențele dumneavoastră GDPR aveți nevoie de acordul de prelucrare a 
 
 ### Este Figala o companie din UE?
 
-Nu. Figala Tech Ltd este înregistrată în Regatul Unit. Aplicațiile, bazele de date și buildurile rulează la Nuremberg, Germania, iar
+Nu. Figala Tech Ltd este înregistrată în Regatul Unit. Aplicațiile, bazele de date și buildurile rulează la Nürnberg, Germania, iar
 backupurile sunt stocate în UE.
 
 ### Care dintre ele are un plan gratuit?

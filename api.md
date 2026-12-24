@@ -52,6 +52,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `PATCH` | `/v1/projects/{id}/mail` | Enable or disable app email. When on, the project's SMTP_URL variable is ${{mail.SMTP_URL}} (if it has none of its own), and every service gets its own credential with the next deployment; when off, the reference is deleted and the credentials are revoked. The same as the [mail] smtp key of figala.toml |
 | `GET` | `/v1/projects/{id}/mail/domains` | The sending domains with their records and status |
 | `POST` | `/v1/projects/{id}/mail/domains` | New sending domain (at most 5 per project; a paid plan: on the free plan 402 billing.payment_required, reason domain, the free plan sends from <address>@apps.figala.app): the root, the sending subdomain is fgl.<name>. The response gives the three CNAMEs; the customer's root SPF and MX stay untouched. 409 mail.domain_taken: the name is already a sending domain (here or in another project); mail.too_many; 422 mail.invalid_domain |
+| `GET` | `/v1/projects/{id}/mail/domains/{d}/connect` | The fastest way to set the records of a sending domain: the DNS provider and its DNS page, and a one-click link where the provider supports Domain Connect |
 | `GET` | `/v1/projects/{id}/mail/domains/{d}` | One sending domain by id or name |
 | `DELETE` | `/v1/projects/{id}/mail/domains/{d}` | Delete the sending domain: the gate stops sending from it immediately; the controller deletes it at the provider, the DKIM record in our zone after 7 days |
 | `GET` | `/v1/projects/{id}/mail/smtp-credentials` | The SMTP credentials (the automatic ones too), without passwords |
@@ -235,6 +236,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `GET` | `/v1/domains/{id}` | The domain status, the records to set and the warnings |
 | `DELETE` | `/v1/domains/{id}` | Delete: removed from routing immediately, the certificate in the next round; 30 days of quarantine. delete_records lists the records to remove from the customer's DNS |
 | `PATCH` | `/v1/domains/{id}` | Switch the mode of an apex domain (between redirect and serve, or from the old registrar redirect to either); the records do not change. The Cloudflare path needs deleting and re-adding |
+| `GET` | `/v1/domains/{id}/connect` | The fastest way to set the records: the DNS provider and its DNS page, and a one-click link where the provider supports Domain Connect |
 | `POST` | `/v1/domains/{id}/check` | Check now (after setting the records) |
 
 ## Jobs
@@ -330,6 +332,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | Method | Path | What it does |
 |---|---|---|
 | `GET` | `/v1/admin/overview` | Platform admin: the open abuse cases by deadline, the actual memory use of the machines, the build queue, the mail gateway queue and what waits for approval |
+| `GET` | `/v1/admin/acquisition` | Platform admin: how far signups got by the source they named (project, live deployment, returning, paying) and how the first project was made; totals only |
 | `POST` | `/v1/admin/cli-kliens` | Platform admin: registration of the CLI OAuth client (idempotent) |
 | `POST` | `/v1/admin/cursor-kliens` | Platform admin: registration of Cursor's MCP OAuth client (idempotent, without a secret) |
 | `GET` | `/v1/admin/node-recoveries` | Platform admin: node-loss recoveries: status, affected databases, the fencing record |

@@ -1,6 +1,6 @@
 ---
 description: Postgres, MariaDB and Valkey on Figala: creating a database, the variables the app gets, backups, point-in-time restore, tunnels, read-only queries and public access.
-updated: 2026-11-20
+updated: 2026-12-24
 ---
 
 # Databases
@@ -40,8 +40,8 @@ always the current one. The other keys can be referenced the same way:
 | MariaDB | `DATABASE_URL`, `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE` |
 | Valkey | `REDIS_URL`, `VALKEY_URL`, `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD` |
 
-All of them are secrets: their values never come back from the API, the CLI or an MCP tool. The address is inside the
-project's network; the connection is TLS.
+All of them are [secrets](secrets.md): listing the variables does not show their values, and no MCP tool returns them. The
+address is inside the project's network; the connection is TLS.
 
 ```toml
 [services.web.env]

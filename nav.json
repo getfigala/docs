@@ -4,7 +4,6 @@
     {"page": "agents", "title": "Connect your agent"},
     {"page": "claim", "title": "Deploy before sign-in"},
     {"page": "docker-compose", "title": "Deploy from Docker Compose"},
-    {"page": "migrate", "title": "Migrate from another platform"},
     {"page": "export", "title": "Export and switching"}
   ] },
   { "title": "Frameworks", "ui": "section_frameworks", "items": [
@@ -13,11 +12,32 @@
     {"page": "frameworks/nuxt", "title": "Nuxt", "literal": true},
     {"page": "frameworks/react-router", "title": "React Router", "literal": true},
     {"page": "frameworks/nitro", "title": "Nitro", "literal": true},
-    {"page": "frameworks/astro", "title": "Astro", "literal": true}
+    {"page": "frameworks/astro", "title": "Astro", "literal": true},
+    {"page": "frameworks/sveltekit", "title": "SvelteKit", "literal": true},
+    {"page": "frameworks/express", "title": "Express", "literal": true},
+    {"page": "frameworks/fastapi", "title": "FastAPI", "literal": true},
+    {"page": "frameworks/django", "title": "Django", "literal": true},
+    {"page": "frameworks/flask", "title": "Flask", "literal": true},
+    {"page": "frameworks/laravel", "title": "Laravel", "literal": true},
+    {"page": "frameworks/go", "title": "Go", "literal": true}
+  ] },
+  { "title": "Moving to Figala", "ui": "section_moving", "items": [
+    {"page": "migrate", "title": "Overview", "ui": "nav_overview"},
+    {"page": "migrate/heroku", "title": "Heroku", "literal": true},
+    {"page": "migrate/render", "title": "Render", "literal": true},
+    {"page": "migrate/railway", "title": "Railway", "literal": true},
+    {"page": "migrate/fly-io", "title": "Fly.io", "literal": true},
+    {"page": "migrate/vercel", "title": "Vercel", "literal": true},
+    {"page": "migrate/netlify", "title": "Netlify", "literal": true},
+    {"page": "migrate/coolify", "title": "Coolify", "literal": true},
+    {"page": "migrate/koyeb", "title": "Koyeb", "literal": true},
+    {"page": "migrate/deno-deploy", "title": "Deno Deploy", "literal": true},
+    {"page": "migrate/val-town", "title": "Val Town", "literal": true}
   ] },
   { "title": "Guides", "ui": "section_guides", "items": [
     {"page": "databases", "title": "Databases"},
     {"page": "variables", "title": "Variables and secrets"},
+    {"page": "secrets", "title": "How secrets are handled"},
     {"page": "domains", "title": "Custom domains"},
     {"page": "email", "title": "App email"},
     {"page": "webhooks", "title": "Notifications and webhooks"},
@@ -34,6 +54,7 @@
     {"page": "choose/small-saas-hosting-cost", "title": "What a small SaaS costs"},
     {"page": "choose/app-hosting-with-email", "title": "Hosting that sends email"},
     {"page": "choose/host-n8n-with-postgres", "title": "Host n8n with Postgres"},
+    {"page": "choose/host-umami", "title": "Host Umami"},
     {"page": "choose/lovable-app-hosting", "title": "Host a Lovable app"},
     {"page": "choose/sources", "title": "Sources"}
   ] },
@@ -45,6 +66,7 @@
     {"page": "errors", "title": "Error codes", "ui": "nav_error_codes"},
     {"page": "limits", "title": "Limits"},
     {"page": "security", "title": "Security"},
+    {"page": "telemetry", "title": "What the CLI sends"},
     {"page": "support", "title": "Support"}
   ] },
   { "title": "For agents", "ui": "section_for_agents", "items": [

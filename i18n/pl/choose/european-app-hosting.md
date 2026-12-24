@@ -21,7 +21,7 @@ w sekcji [Źródła](sources.md#european-app-hosting). „Nieudokumentowane” o
 
 | Platforma | Firma | Gdzie działają aplikacja i baza danych | Czyje serwery | Umowa powierzenia przetwarzania danych |
 |---|---|---|---|---|
-| **Figala** | Figala Tech Ltd, Wielka Brytania | Nuremberg, Niemcy | netcup (Niemcy); Cloudflare (USA) w warstwie edge oraz do przechowywania plików i kopii zapasowych w swojej jurysdykcji UE | [publiczna](https://figala.dev/legal/dpa) |
+| **Figala** | Figala Tech Ltd, Wielka Brytania | Norymberga, Niemcy | netcup (Niemcy); Cloudflare (USA) w warstwie edge oraz do przechowywania plików i kopii zapasowych w swojej jurysdykcji UE | [publiczna](https://figala.dev/legal/dpa) |
 | **Scalingo** | Scalingo SAS, Francja | Francja | 3DS Outscale (Francja) | publiczna |
 | **Clever Cloud** | Clever Cloud SAS, Francja | Paryż i inne regiony, także poza Europą | własne w Paryżu; gdzie indziej OVHcloud, Scaleway, Ionos i inne | publiczna |
 | **Sliplane** | Sliplane GmbH, Niemcy | Niemcy, Finlandia, także USA i Singapur | Hetzner w Europie | publiczna |
@@ -87,7 +87,7 @@ Do dokumentacji RODO potrzebujesz umowy powierzenia przetwarzania danych i listy
 
 ### Czy Figala jest firmą z UE?
 
-Nie. Figala Tech Ltd jest zarejestrowana w Wielkiej Brytanii. Aplikacje, bazy danych i buildy działają w Nuremberg w Niemczech, a
+Nie. Figala Tech Ltd jest zarejestrowana w Wielkiej Brytanii. Aplikacje, bazy danych i buildy działają w Norymberdze w Niemczech, a
 kopie zapasowe są przechowywane w UE.
 
 ### Która platforma ma darmowy plan?

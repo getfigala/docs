@@ -143,7 +143,7 @@ Gli altri client si trovano in [Collega il tuo agente](../agents.md). Poi chiedi
 ## Quando un'altra piattaforma è più adatta
 
 - **La tua app è un front end Next.js che ha bisogno di una rete edge o di molte regioni:** Vercel. Figala funziona in una sola regione,
-  Nuremberg.
+  Norimberga.
 - **Usi già Railway, Render o Fly.io:** i loro server coprono deployment, log e database. Un server MCP da solo non è
   un motivo per spostarsi.
 - **Sviluppi su Workers:** Cloudflare.

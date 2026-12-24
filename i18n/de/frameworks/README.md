@@ -1,14 +1,16 @@
 ---
-description: Stellen Sie mit Next.js, Nuxt, React Router, Nitro oder Astro erstellte Apps auf Figala bereit; jede Anleitung wurde mit der aktuellen Version des Frameworks geprüft.
-updated: 2026-11-19
+description: Stellen Sie Apps mit Next.js, Nuxt, React Router, SvelteKit, Astro, Nitro, Express, FastAPI, Django, Flask, Laravel oder Go auf Figala bereit; jede Anleitung wurde mit der aktuellen Version des Frameworks geprüft.
+updated: 2026-12-24
 source: frameworks/README.md
-source_hash: b37d278f5113eb08
+source_hash: 1a06b4e0672b9282
 translation: machine
 ---
 # Frameworks
 
-So stellen Sie eine mit einem JavaScript-Framework erstellte App auf Figala bereit. Jede Anleitung wurde auf Figala mit der
-aktuellen Version des Frameworks geprüft, und ihre Konfiguration ist die, die auch die Vorlage verwendet.
+Wie Sie eine App auf Figala bereitstellen, nach Framework geordnet. Jede Anleitung wurde auf Figala mit der aktuellen Version des Frameworks geprüft, und die
+`figala.toml` darin ist die, die wir ausgeführt haben.
+
+## JavaScript und TypeScript
 
 | Framework | Anleitung | Vorlage |
 |---|---|---|
@@ -17,10 +19,29 @@ aktuellen Version des Frameworks geprüft, und ihre Konfiguration ist die, die a
 | React Router (Framework-Modus) | [Anleitung](react-router.md) | `react-router` |
 | Nitro | [Anleitung](nitro.md) | `nitro` |
 | Astro (serverseitiges Rendering) | [Anleitung](astro.md) | `astro` |
+| SvelteKit | [Anleitung](sveltekit.md) | `sveltekit` |
+| Express, Fastify, Hono | [Anleitung](express.md) | `express` (mit PostgreSQL) |
 
-Jede dieser Apps stellen Sie mit `npx figala deploy` aus einem Ordner bereit, oder Sie beginnen mit der Vorlage über
-`figala templates deploy <template> --repo <name>`: Dieser Befehl erstellt ein Repository in Ihrem GitHub-Konto und stellt es bereit.
+## Python, PHP und Go
 
-Ein KI-Agent, der nichts als `https://figala.dev/agents.md` zur Verfügung hatte, hat am 2026-11-19 jede dieser Apps in 4 bis 9 Minuten bereitgestellt
-(286 bis 508 Sekunden); die Person hat nur den Anmeldelink geöffnet und bei zwei der Apps ein oder zwei Fragen
-beantwortet.
+| Framework | Anleitung | Vorlage |
+|---|---|---|
+| FastAPI | [Anleitung](fastapi.md) | `fastapi` (mit PostgreSQL) |
+| Django | [Anleitung](django.md) | `django` (mit PostgreSQL) |
+| Flask | [Anleitung](flask.md) | `flask` (mit PostgreSQL) |
+| Laravel | [Anleitung](laravel.md) | `laravel` (mit PostgreSQL) |
+| Go (`net/http`) | [Anleitung](go.md) | `go` (mit PostgreSQL) |
+
+## Eine andere Sprache oder ein anderes Framework
+
+Figala erstellt Builds mit Railpack, das auch andere PHP-Apps sowie Projekte in Ruby, Java, Rust, Elixir und Deno erkennt, und baut jedes `Dockerfile`. Die
+App muss auf dem in `PORT` angegebenen Port lauschen, und zwar auf `0.0.0.0`.
+
+## Bereitstellen
+
+Stellen Sie eine App aus ihrem Ordner mit `npx figala deploy` bereit, oder beginnen Sie mit der Vorlage über
+`figala templates deploy <template> --repo <name>`: Der Befehl erstellt ein Repository in Ihrem GitHub-Konto und stellt es bereit.
+
+Ein KI-Agent, der nichts als `https://figala.dev/agents.md` hatte, hat am 2026-11-19 je eine App mit Next.js, Nuxt, React Router, Nitro und Astro in jeweils 4 bis 9
+Minuten bereitgestellt (286 bis 508 Sekunden); die Person öffnete nur den Anmeldelink und beantwortete bei zwei der Apps
+eine oder zwei Fragen.

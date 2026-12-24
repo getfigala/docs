@@ -12,7 +12,7 @@ Amire a Figala nem képes, és a számok, amelyekbe az appodnak bele kell férni
 
 ## Kérések (a perem)
 
-Minden kérés a Cloudflare peremén és egy Cloudflare Tunnelen keresztül jut el a Nurembergben lévő szerverekig.
+Minden kérés a Cloudflare peremén és egy Cloudflare Tunnelen keresztül jut el a Nürnbergben lévő szerverekig.
 
 | Mi | Korlát | Mit tehetsz |
 |---|---|---|
@@ -55,7 +55,7 @@ A függőségek gyorsítótára gyorsítja a következő buildet; egy projekt el
   szolgáltatásnak egy példánya van, és egy új verzió rövid leállással váltja le.
 - **Az időzített feladatok** ütemezése öt mezőből áll, UTC szerint.
 - **Egyszeri feladatok**: projektenként egyszerre legfeljebb három, mindegyik legfeljebb egy óráig.
-- **Egy régió**: Nuremberg, Németország. Nincs második régió, és nincsenek peremfüggvények.
+- **Egy régió**: Nürnberg, Németország. Nincs második régió, és nincsenek peremfüggvények.
 
 ## Adatok
 

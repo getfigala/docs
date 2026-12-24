@@ -1,16 +1,17 @@
 ---
-description: Variables de entorno en Figala: secretos por defecto, prefijos públicos, valores en tiempo de build, ámbitos, referencias a bases de datos y a otros servicios, secretos generados y las variables automáticas.
+description: Variables de entorno en Figala: secretos por defecto, prefijos públicos, valores en tiempo de build, ámbitos, referencias a bases de datos y otros servicios, secretos generados y las variables automáticas.
 nav: Variables y secretos
-updated: 2026-11-20
+updated: 2026-12-24
 source: variables.md
-source_hash: aaa2802f7b5c4ef7
+source_hash: 5eac88416ac7b56f
 translation: machine
 ---
 # Variables y secretos
 
 La configuración que no es código va en variables: claves, contraseñas, direcciones, feature flags. Una variable nueva es un
-**secreto** salvo que su nombre tenga un prefijo público: el valor de un secreto se cifra, se enmascara en el registro del build y
-nunca lo devuelven la API, la CLI ni una herramienta MCP.
+**secreto** salvo que su nombre tenga un prefijo público: el valor de un secreto se cifra, se enmascara en el log del build y no
+se devuelve cuando listas las variables. [Cómo se gestionan los secretos](secrets.md) explica quién puede leerlos aun así y qué hacer
+cuando uno se filtra.
 
 ```bash
 figala env set STRIPE_KEY --stdin < key.txt       # a secret, kept out of the process list
@@ -26,13 +27,13 @@ en producción sin hacer un build.
 
 Los nombres que empiezan por `NEXT_PUBLIC_`, `VITE_`, `PUBLIC_`, `NUXT_PUBLIC_`, `REACT_APP_`, `EXPO_PUBLIC_` o `GATSBY_`
 no son secretos y también se pasan al build, porque el framework los incluye en el código que recibe el navegador.
-Cambiar uno requiere un build nuevo (`figala deploy`, o un push). Cualquier otra variable puede ponerse a disposición del build con
+Cambiar uno requiere un nuevo build (`figala deploy` o un push). Cualquier otra variable puede ponerse a disposición del build con
 `--build`.
 
 ## Ámbitos
 
-Una variable pertenece a un servicio (por defecto), a un entorno, a un proyecto o a la organización (`--scope`). Gana la más
-específica: el valor de un servicio sustituye al del entorno, que a su vez sustituye al del proyecto.
+Una variable pertenece a un servicio (el valor por defecto), a un entorno, a un proyecto o a la organización (`--scope`). Prevalece
+el ámbito más específico: el valor de un servicio sustituye al del entorno, que a su vez sustituye al del proyecto.
 
 ```bash
 figala env set SENTRY_DSN=https://… --scope project
@@ -41,7 +42,7 @@ figala env set SENTRY_DSN=https://… --scope project
 ## Referencias
 
 Un valor puede apuntar a otro recurso del mismo entorno con `${{name.KEY}}`. Se resuelve en cada despliegue,
-así que siempre tiene el valor actual; una referencia a un secreto es también un secreto.
+así que siempre tiene el valor actual; una referencia a un secreto es, a su vez, un secreto.
 
 | Referencia | Valor |
 |---|---|
@@ -51,7 +52,8 @@ así que siempre tiene el valor actual; una referencia a un secreto es también 
 | `${{files.S3_BUCKET}}` | el bucket `files` y sus claves `S3_*` ([Almacenamiento de archivos](storage.md)) |
 | `${{mail.SMTP_URL}}` | el correo de la aplicación con la credencial SMTP propia del servicio ([Correo de la aplicación](email.md)) |
 
-Una referencia desconocida hace que el despliegue falle con `deploy.variables_unresolved`; la versión anterior sigue ejecutándose.
+Una referencia desconocida detiene el despliegue antes de que empiece el build (`build.variables_unresolved`, con el nombre de la
+referencia); la versión anterior sigue en ejecución.
 
 ## En figala.toml
 
@@ -70,7 +72,7 @@ plantillas lo usan para las claves de sesión y de cifrado.
 
 ## Variables automáticas
 
-Todos los servicios reciben las siguientes; sus nombres están reservados, al igual que todo nombre que empiece por `FIGALA_`.
+Todos los servicios reciben estas variables; sus nombres están reservados, al igual que cualquier nombre que empiece por `FIGALA_`.
 
 | Variable | Valor |
 |---|---|
@@ -78,7 +80,7 @@ Todos los servicios reciben las siguientes; sus nombres están reservados, al ig
 | `HOSTNAME` | `0.0.0.0` |
 | `FIGALA_ENVIRONMENT` | `production`, o el nombre de la vista previa (`pr-12`) |
 | `FIGALA_DEPLOYMENT_ID` | el id del despliegue en ejecución |
-| `FIGALA_PUBLIC_URL` | la dirección pública del servicio, si tiene una |
+| `FIGALA_PUBLIC_URL` | la dirección pública del servicio, si la tiene |
 
 ## Desarrollo local
 
@@ -87,4 +89,4 @@ figala env pull .env.local     # the non-secret values into a file
 figala run -- npm run dev      # the app's variables, secrets included, for one local command
 ```
 
-`figala run` no escribe secretos en el disco y accede a la base de datos a través de un túnel local.
+`figala run` no escribe los secretos en el disco y accede a la base de datos a través de un túnel local.

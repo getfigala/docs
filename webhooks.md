@@ -47,7 +47,7 @@ Destinations are stored encrypted; the dashboard and the API show only the host 
 | `certificate.expiring` | the certificate of a live custom domain expires within 7 days (renewal is stuck) | yes |
 | `mail.domain_verified` | a sending domain for app email is ready | yes |
 | `mail.domain_failed` | a sending domain cannot send (records gone, setup expired, paused) | yes |
-| `mail.suspended` | app email sending was suspended (bounces or complaints over the threshold) | yes |
+| `mail.suspended` | app email sending was suspended, or the shared address was closed for the project (bounces or complaints over the threshold) | yes |
 | `quota.warning` | a limit is at 80% | yes |
 | `quota.reached` | a limit is reached | yes |
 | `project.plan_changed` | a project moved to another plan, for example back to the free plan when a paid contract ended | yes |

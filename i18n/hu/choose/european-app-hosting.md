@@ -21,7 +21,7 @@ a [Források](sources.md#european-app-hosting) között soroljuk fel. A „nincs
 
 | Platform | Cég | Hol fut az appod és az adatbázisod | Kinek a szerverei | Adatfeldolgozási megállapodás |
 |---|---|---|---|---|
-| **Figala** | Figala Tech Ltd, Egyesült Királyság | Nuremberg, Németország | netcup (Németország); Cloudflare (USA) a hálózat peremén, valamint a fájlok és a mentések tárolására, az EU-s joghatósági területén | [nyilvános](https://figala.dev/legal/dpa) |
+| **Figala** | Figala Tech Ltd, Egyesült Királyság | Nürnberg, Németország | netcup (Németország); Cloudflare (USA) a hálózat peremén, valamint a fájlok és a mentések tárolására, az EU-s joghatósági területén | [nyilvános](https://figala.dev/legal/dpa) |
 | **Scalingo** | Scalingo SAS, Franciaország | Franciaország | 3DS Outscale (Franciaország) | nyilvános |
 | **Clever Cloud** | Clever Cloud SAS, Franciaország | Párizs és más régiók, Európán kívül is | Párizsban saját; máshol OVHcloud, Scaleway, Ionos és mások | nyilvános |
 | **Sliplane** | Sliplane GmbH, Németország | Németország, Finnország, továbbá az USA és Szingapúr | Európában Hetzner | nyilvános |
@@ -87,7 +87,7 @@ A GDPR-nyilvántartásodhoz szükséged van az adatfeldolgozási megállapodásr
 
 ### EU-s cég a Figala?
 
-Nem. A Figala Tech Ltd az Egyesült Királyságban van bejegyezve. Az appok, az adatbázisok és a buildek Nurembergben, Németországban futnak, a
+Nem. A Figala Tech Ltd az Egyesült Királyságban van bejegyezve. Az appok, az adatbázisok és a buildek Nürnbergben, Németországban futnak, a
 mentések tárolása pedig az EU-ban történik.
 
 ### Melyiknek van ingyenes csomagja?
