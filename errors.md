@@ -176,6 +176,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `not_in_plan` | The plan does not include this. |
 | `not_linked` | The user has not connected GitHub. |
 | `not_needed` | It is not needed. |
+| `not_pausable` | Only an active free project without a running deployment can be paused. |
 | `not_paused` | The project is not paused; only a paused free project can be resumed. |
 | `not_preview` | This only works on a preview environment. |
 | `not_ready` | It is not ready yet. |
