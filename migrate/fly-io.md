@@ -117,6 +117,12 @@ Keep the old app for a few days. To go back, point the record at the old address
 - **Only HTTP, WebSocket and SSE** come in from the internet: a raw TCP or UDP service cannot move.
 - **The database** has point-in-time restore on Pro: any second of the last 14 days.
 
+## Let us move it, and two months of credit
+
+For the first 20 organizations we do the move ourselves, free: one app with its database and domain
+([how to ask for it](../migrate.md#we-move-it-for-you)). With your last Fly.io invoice you also get two months of Figala fees as credit, once per
+organization: [how to send it](../migrate.md#migration-credit).
+
 ## With an AI agent
 
 Paste this to Claude Code, Codex, Cursor or another agent, in the repository of the app:

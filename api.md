@@ -105,7 +105,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `DELETE` | `/v1/orgs/{id}/invitations/{iid}` | Cancel a pending invitation (owner, admin; signed in) |
 | `GET` | `/v1/orgs/{id}/integrations` | The GitHub App installations of the organization (account, suspension, since when, the link to manage it on GitHub), the repositories connected to projects, and the link that connects a new installation |
 | `GET` | `/v1/orgs/{id}/usage` | The limits of this month (UTC) per project, or once for the shared limit of a pooled plan: build minutes, served traffic, log ingestion and app e-mail, with use and limit (no extra charge; a notice at 80%); for a free project also database_bytes against its 500 MB. With free projects, free adds the account's awake hours (750 a month), its active free projects (3) and the paused ones |
-| `GET` | `/v1/orgs/{id}/subscription` | Billing of the organization: status, customer type, the subscription with its items, the invoices and the contract actions (cancellation, withdrawal) |
+| `GET` | `/v1/orgs/{id}/subscription` | Billing of the organization: status, customer type, the contract language (contract_language: English, or the language of a consumer in Germany, Spain, France, Italy, Poland or Romania; the order pages and the confirmation e-mail are in it), the subscription with its items, the invoices and the contract actions (cancellation, withdrawal) |
 | `POST` | `/v1/orgs/{id}/subscription/interval` | Switch the running subscription from monthly to annual payment: plans 25% off, add-ons stay monthly; the cycle restarts now, the unused part of the month is credited and the year is invoiced at once (during a consumer's deferred start without an invoice). Owner or billing role, signed in; not with an API token |
 | `GET` | `/v1/orgs/{id}/subscription/plan` | Preview a switch of the running subscription between per-project plans and a pooled plan (plan=studio, agency or per_project; for per_project optionally projects=<id or slug>:<pro\|business\|free>,…): the direction (up: at once with a prorated invoice; down: at the end of the paid cycle; revoke), when it takes effect, the blockers, the shared pool's use and limit under the new plan, the items before and after (extra custom-domain projects of the pool become add-ons), the add-ons that end, and each project's plan afterwards |
 | `POST` | `/v1/orgs/{id}/subscription/plan` | Switch the running subscription: per-project plans to Studio or Agency, and Studio to Agency, at once with a prorated invoice (the projects join the shared pool, project add-ons other than an extra domain end and are credited; a Business project must move to Pro first); Agency to Studio and back to per-project plans at the end of the paid cycle without proration (the projects' plans per `projects`; by default a project with a custom domain is Pro, the others free if they fit). Requesting the current plan revokes a pending change. 409 billing.plan_switch_blocked lists the blockers. Owner or billing role, signed in; not with an API token |
@@ -190,7 +190,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `POST` | `/v1/deployments/{id}/cancel` | Cancel while queued, building or migrating (the build and the migration stop too); a starting deployment cannot be cancelled |
 | `GET` | `/v1/deployments/{id}/explanation` | Why a deployment failed and how to fix it (rule-based): the failure code from the reason, the end of the build log and the runtime log around the deployment; the cause found, up to 5 evidence lines, the fix steps. explanation is null when the deployment did not fail |
 | `GET` | `/v1/deployments/{id}/ai-explanation` | The stored AI explanation of a failed deployment (if one was requested), the organization's monthly AI explanations (used, limit, resets_at) and whether the feature is available. For agents the rule-based explanation (explainFailure) is the one to use |
-| `POST` | `/v1/deployments/{id}/ai-explanation` | Ask the AI assistant why a deployment failed (dashboard only: a signed-in session with deploy rights). The language model (Anthropic) gets the rule-based diagnosis and the last 100 lines of the build and runtime log with the project's secrets redacted, and answers in the user's language. Once per deployment: a second request returns the stored answer (200); a new one is 201. Counts against the organization's monthly limit (10 without a subscription, 50 with one) |
+| `POST` | `/v1/deployments/{id}/ai-explanation` | Ask the AI assistant why a deployment failed (dashboard only: a signed-in session with deploy rights). The language model (Anthropic) gets the rule-based diagnosis and the last 100 lines of the build and runtime log with the project's secrets redacted. Once per deployment: a second request returns the stored answer (200); a new one is 201. Counts against the organization's monthly limit (10 without a subscription, 50 with one) |
 | `POST` | `/v1/deployments/{id}/ai-explanation/feedback` | Tell whether the AI explanation of a deployment helped (signed-in session) |
 | `GET` | `/v1/deployments/{id}/events` | The deployment's live events (SSE): status (the deployment on every change), step (a status transition: from, to, detail, at), agent (a call on the project by an agent or token, from the audit log: action, actor as <user> · <client>, kind cli, mcp or token), end (it reached a final status; the stream closes). A heartbeat every 25 s; resumes after Last-Event-ID. The build log is GET /v1/builds/{id}/logs |
 
@@ -391,8 +391,8 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | Method | Path | What it does |
 |---|---|---|
 | `GET` | `/v1/support/expert-requests` | The organization's expert help requests with status and amounts |
-| `POST` | `/v1/support/expert-requests` | Order expert help (01. 1.9): quick_fix 49 € or rescue 149 € net, charged at once, with VAT where it applies (consumers outside the United Kingdom pay none on this work), on an invoice from Figala (owner or billing role, signed in or CLI; not with an API token or over MCP), or a custom quote without payment (developer too). The work is done by Figala; the attached logs are visible to the developer who works on the request. A failed charge leaves the request payment_failed (the invoice is voided); fix the payment method on the billing page and order again |
-| `GET` | `/v1/support/expert-requests/preview` | The total before ordering, with VAT from your billing address and tax ID (a consumer sees the gross price before the order button) |
+| `POST` | `/v1/support/expert-requests` | Order expert help (01. 1.9): quick_fix 49 € or rescue 149 € net, charged at once, with VAT where it applies (consumers outside the United Kingdom pay none on this work), on an invoice from Figala (owner or billing role, signed in or CLI; not with an API token or over MCP), a custom quote without payment (developer too), or migration: the free move of one app from another platform for the first 20 organizations, once per organization (developer too, no project needed). The work is done by Figala; the attached logs are visible to the developer who works on the request. A failed charge leaves the request payment_failed (the invoice is voided); fix the payment method on the billing page and order again |
+| `GET` | `/v1/support/expert-requests/preview` | The total before ordering, with VAT from your billing address and tax ID (a consumer sees the gross price before the order button). For migration: places_total, places_left and whether this organization has asked already (requested) |
 
 ## Contract-statements
 
@@ -405,6 +405,12 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | Method | Path | What it does |
 |---|---|---|
 | `POST` | `/v1/privacy-complaints` | Complain about how Figala handles personal data, without signing in (public; the form on figala.dev/privacy-complaint). The confirmation goes out at once, the outcome by e-mail |
+
+## Abuse-reports
+
+| Method | Path | What it does |
+|---|---|---|
+| `POST` | `/v1/abuse-reports` | Report illegal content or abuse on an app hosted on Figala, without signing in (public; the form on figala.dev/report; Digital Services Act, Article 16). With an e-mail address the confirmation goes out at once and the decision follows; missing tells what the notice still lacks |
 
 ## Status
 
@@ -464,7 +470,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | Method | Path | What it does |
 |---|---|---|
 | `GET` | `/v1/legal` | The legal documents (public): version, status (draft until it is final), and the versions to accept at checkout (terms, dpa, aup) |
-| `GET` | `/v1/legal/{id}` | A legal document in Markdown (public); the version and the status in the x-figala-document-* headers |
+| `GET` | `/v1/legal/{id}` | A legal document in Markdown (public); the version and the status in the x-figala-document-* headers. The contract documents (terms, aup, dpa, withdrawal) are also in the contract language of consumers in Germany, Spain, France, Italy, Poland and Romania |
 
 ## Reference
 

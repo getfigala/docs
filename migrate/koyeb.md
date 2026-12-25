@@ -114,10 +114,11 @@ Keep the old app for a few days. To go back, point the record at the old address
 - **One region**, Nuremberg in Germany, and no GPUs. For AI model serving Koyeb remains the closer fit.
 - **Email** is part of the platform: [app email](../email.md) over SMTP.
 
-## Two months of credit
+## Let us move it, and two months of credit
 
-With your last Koyeb invoice you get two months of Figala fees as credit, once per organization: [how to send
-it](../migrate.md#migration-credit).
+For the first 20 organizations we do the move ourselves, free: one app with its database and domain
+([how to ask for it](../migrate.md#we-move-it-for-you)). With your last Koyeb invoice you also get two months of Figala fees as credit, once per
+organization: [how to send it](../migrate.md#migration-credit).
 
 ## With an AI agent
 

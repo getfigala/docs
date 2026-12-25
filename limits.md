@@ -1,6 +1,6 @@
 ---
 description: Every limit of Figala in one place, honestly: the edge, the sandbox, builds, memory, databases, logs, email, names, and what Figala does not do.
-updated: 2026-12-08
+updated: 2026-12-25
 ---
 
 # Limits
@@ -86,7 +86,7 @@ one business day is 8 business hours. The free plan has no e-mail support: the d
 
 On the page of a failed deployment the dashboard can also ask an AI system why it failed. It is marked as AI, and the
 language model (Anthropic, in the United States) gets the end of the deployment's logs, the last 100 lines with your
-project's secrets removed, and the rule-based diagnosis. It answers in your language and can be wrong. One answer per
+project's secrets removed, and the rule-based diagnosis. It can be wrong. One answer per
 deployment, at most 10 a month per organization without a subscription and 50 with one; the count resets on the 1st of
 the month (UTC). Agents use the rule-based `explain_failure`: they are language models themselves.
 

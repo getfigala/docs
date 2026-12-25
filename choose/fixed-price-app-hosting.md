@@ -18,7 +18,7 @@ under [Sources](sources.md#fixed-price-app-hosting). Prices are a month, without
 
 | Platform | Price | What you get | Database | At the limit |
 |---|---|---|---|---|
-| **Figala** Pro | 12 € a project | up to 3 services in 1 GB of memory and 2 vCPU, a custom domain, 2,500 emails, 25 GB of files, 500 GB of traffic | Postgres, MariaDB or Valkey included, Postgres with restore to any second of 14 days | the app slows down or restarts; you get a notice at 80%; no overage fee |
+| **Figala** Pro | 12 € a project | up to 3 services in 1 GB of memory and 2 vCPU, a custom domain, 2,500 emails, 25 GB of files, 500 GB of traffic | Postgres, MariaDB or Valkey included, Postgres with restore to any minute of 14 days | the app slows down or restarts; you get a notice at 80%; no overage fee |
 | **Figala** Studio | 39 € | the same for several projects from one pool, 4 with a custom domain | included | the same |
 | **Pethost** Starter | 9.99 € | a machine with 2 vCPU, 3 GB of memory and 30 GB of disk, for any number of projects that fit | on the same machine | above a daily average of 100 Mbit/s the machine is slowed to 100 Mbit/s; no extra bill |
 | **Sliplane** Starter server | 9 € | 1 vCPU, 1 GB of memory, 20 GB of disk, any number of services | your own container; managed Postgres from 19 € | no hard cap on traffic; under 1 TB is "clearly fine", lasting excess is discussed with you |

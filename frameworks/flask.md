@@ -73,7 +73,7 @@ The health check (`health`) must answer 2xx when the app is ready; until then no
   ```toml
   [services.cache]
   type = "worker"
-  image = "docker.io/valkey/valkey:9.1.4"
+  image = "docker.io/valkey/valkey:9.1.5"
   port = 6379
   size = "256mb"
   ```

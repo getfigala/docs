@@ -53,6 +53,12 @@ A `*.val.run` address cannot be pointed elsewhere any more (Val Town's redirects
 [Custom domains](../domains.md) describes. On the free plan the app sleeps after 15 minutes without requests and wakes on
 the next one.
 
+## Let us move it, and two months of credit
+
+For the first 20 organizations we do the move ourselves, free: one app with its database and domain
+([how to ask for it](../migrate.md#we-move-it-for-you)). With your last Val Town invoice you also get two months of Figala fees as credit, once per
+organization: [how to send it](../migrate.md#migration-credit).
+
 ## With an AI agent
 
 Paste this to Claude Code, Codex, Cursor or another agent, in the folder of the cloned val:

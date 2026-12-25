@@ -56,8 +56,11 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `github.user_required` | This needs the user's own signed-in session (the repository is created in their GitHub account): ask the user to do it in the dashboard, or use `figala login`. |
 | `idempotency.in_progress` | Retry the same request with the same Idempotency-Key in a few seconds. |
 | `idempotency.key_reused` | Use a new Idempotency-Key: this one belongs to a different request. |
+| `job.no_live_deployment` | Deploy the service first (the deploy tool, or `figala deploy`), wait until it is live, then retry. |
+| `mail.disabled` | Turn app email on first: the mail_setup tool, `figala mail enable`, or PATCH /v1/projects/{id}/mail with {"smtp": true}; then retry. |
 | `org.not_selected` | Send the Figala-Org header with the organization id; GET /v1/me lists your organizations. |
 | `org.on_hold` | Wait: new accounts like this one are checked, and the hold ends within two business days at the latest; free projects deploy after it. Nothing to fix in the code. A paid plan is not held; support@figala.dev can look at it sooner. |
+| `preview.changed` | Read the new commit of the pull request (head_sha in GET /v1/projects/{id}), then approve again with that sha. |
 | `request.invalid` | Fix the request as the message says; the schema is in GET /v1/openapi.json. |
 | `request.invalid_body` | Fix the request as the message says; the schema is in GET /v1/openapi.json. |
 | `request.invalid_cursor` | Use the next_cursor value of the previous response, or omit cursor to start from the first page. |
@@ -66,6 +69,8 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `sandbox.daily_limit` | Sign in first: run `figala login` (or set FIGALA_TOKEN); signed-in deployments have no such limit. |
 | `sandbox.expired` | Deploy again; an unclaimed deployment lives 1 hour. |
 | `sandbox.no_capacity` | Sign in first: run `figala login` (or set FIGALA_TOKEN); signed-in deployments have no such limit. |
+| `sandbox.upload_limit` | Sign in first: run `figala login` (or set FIGALA_TOKEN); signed-in deployments have no such limit. |
+| `service.not_running` | Deploy the service first (the deploy tool, or `figala deploy`), wait until it is live, then retry. |
 | `source.not_connected` | Connect a GitHub repository to the service first (`figala git connect`, the connect_git tool, or PUT /v1/services/{id}/source), or deploy the folder instead. |
 | `source.ref_not_found` | Use an existing branch of the connected repository, or omit ref to build its default branch. |
 | `source.repo_not_found` | The user installs the Figala Deploy GitHub App on the repository: give them the github_connect_url, then retry. |
@@ -88,6 +93,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `busy` | It is busy. |
 | `ca_not_ready` | The certificate authority of the database is still being created. |
 | `certificate` | The certificate is not ready or not valid. |
+| `changed` | It changed since you opened it. |
 | `checkout_invalid` | The checkout session is not valid any more. |
 | `confirmation_required` | A person has to confirm this action. |
 | `connection_failed` | A connection could not be made. |
@@ -216,6 +222,8 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `unavailable` | It is temporarily unavailable. |
 | `unresolved_reference` | A ${{...}} reference points to something that does not exist. |
 | `unsupported_engine` | The database engine is not supported here. |
+| `upload_limit` | The uploads allowed before sign-in are used up. |
+| `use_v1` | This sign-in endpoint is closed; the /v1 API does it. |
 | `user_required` | This needs the user's own GitHub account. |
 | `value_too_long` | The value is too long. |
 | `vat_id_name_mismatch` | In VIES the VAT number belongs to another company name. |

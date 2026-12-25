@@ -19,7 +19,7 @@ curl -fsSL https://figala.dev/install.sh | sh
 | Option | Description |
 |---|---|
 | `--json` | JSON on stdout (the default for agents) |
-| `--api <value>` | API address (default https://api.figala.dev, or FIGALA_API_URL) |
+| `--api <value>` | API address (default `https://api.figala.dev`, or FIGALA_API_URL) |
 | `--org <value>` | organization id or slug for this call (or FIGALA_ORG) |
 | `--no-input` | never prompt or open a browser |
 | `--yes` (`-y`) | confirm a destructive step (an agent asks the user first) |

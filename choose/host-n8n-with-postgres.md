@@ -8,7 +8,7 @@ nav: Host n8n with Postgres
 
 **Short answer.** A self-hosted n8n needs one container that never sleeps, about 1 GB of memory, a PostgreSQL database, a public
 HTTPS address for the webhooks, and a fixed encryption key. On Figala the n8n template sets all of this up in about two minutes on
-Pro, 12 € a month, and Postgres can go back to any second of the last 14 days. A server of your own or a platform that runs any
+Pro, 12 € a month, and Postgres can go back to any minute of the last 14 days. A server of your own or a platform that runs any
 container is cheaper if you look after the backups. n8n Cloud is the choice if you do not want to update n8n yourself.
 
 This page is written by Figala. The facts about n8n come from its documentation, the prices from the providers' own pages,
@@ -72,7 +72,7 @@ the template contains, if you prefer to keep it in your own repository:
 ```toml
 [services.n8n]
 type = "image"
-image = "docker.io/n8nio/n8n:2.48.5"
+image = "docker.io/n8nio/n8n:2.50.20"
 primary = true
 port = 5678
 health = "/healthz/readiness"

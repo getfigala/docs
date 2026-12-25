@@ -365,7 +365,7 @@ Scope `deploy` · local and hosted
 | `command` | string | The command (/bin/sh -c) |
 | `job_id` | string | Keep waiting for this job instead of starting one |
 | `timeout_seconds` | integer | The job's own limit (default 900) |
-| `wait_seconds` | integer | How long this call waits. Default: `60`. |
+| `wait_seconds` | integer | How long this call waits (clients give up on a call after 60 seconds) Default: `45`. |
 
 ## wordpress
 
@@ -380,7 +380,7 @@ Scope `deploy` · local and hosted
 | `args` | array of string | The WP-CLI arguments after `wp` (a page's content fits in one: at most 32 000 characters each) |
 | `job_id` | string | Keep waiting for an earlier call that was still running |
 | `timeout_seconds` | integer | The job's time limit. Default: `300`. |
-| `wait_seconds` | integer | How long this call waits for the output. Default: `60`. |
+| `wait_seconds` | integer | How long this call waits for the output (clients give up on a call after 60 seconds) Default: `45`. |
 
 ## add_domain
 

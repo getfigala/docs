@@ -62,7 +62,7 @@ predeploy = "npx drizzle-kit migrate"
 
 | Engine | Backup | Restore |
 |---|---|---|
-| Postgres | continuous (the write-ahead log every 60 seconds) and a daily base backup, in EU file storage; on the free plan a daily backup kept 3 days | to any second within the plan's window (Pro 14 days, Business 30); on the free plan to the last daily backup |
+| Postgres | continuous (the write-ahead log every 60 seconds) and a daily base backup, in EU file storage; on the free plan a daily backup kept 3 days | to any minute within the plan's window (Pro 14 days, Business 30); on the free plan to the last daily backup |
 | MariaDB | a daily dump | to the last dump (at most one day of data lost) |
 | Valkey | an hourly snapshot | to the last snapshot (at most one hour) |
 

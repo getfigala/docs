@@ -3,6 +3,7 @@
     {"page": "", "title": "Deploy your first app"},
     {"page": "agents", "title": "Connect your agent"},
     {"page": "claim", "title": "Deploy before sign-in"},
+    {"page": "skills", "title": "Craft skills for your agent"},
     {"page": "docker-compose", "title": "Deploy from Docker Compose"},
     {"page": "export", "title": "Export and switching"}
   ] },
@@ -55,6 +56,7 @@
     {"page": "choose/app-hosting-with-email", "title": "Hosting that sends email"},
     {"page": "choose/host-n8n-with-postgres", "title": "Host n8n with Postgres"},
     {"page": "choose/host-umami", "title": "Host Umami"},
+    {"page": "choose/publishing-platform-hosting", "title": "Hosting for Ghost"},
     {"page": "choose/lovable-app-hosting", "title": "Host a Lovable app"},
     {"page": "choose/sources", "title": "Sources"}
   ] },

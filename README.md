@@ -18,21 +18,12 @@ Facts only: every command and number here was run or measured on Figala, and the
 | `limits.md` | Every limit in one place |
 | `cli.md`, `mcp.md`, `api.md`, `figala-toml.md`, `errors.md` | References, **generated from the code** (do not edit them here) |
 | `nav.json` | The order of the pages in the navigation |
-| `i18n/<language>/` | Machine translations into Hungarian, German, French, Spanish, Italian, Polish, Dutch, Portuguese and Romanian (`/docs/<language>/…`); `i18n/glossary.json` and `i18n/languages.json` steer them, `i18n/ui.en.json` holds the site's own strings |
+| `ui.json` | The site's own strings (search, copy button, table of contents) |
 
 A page starts with a short front matter (`description`, `updated`). Links between pages are relative (`databases.md`),
 so they work here and on the site. Four HTML comments mark blocks that the site renders specially and GitHub shows as
 plain Markdown: `<!-- tabs -->` (code blocks under `####` headings become tabs), `<!-- box: fit -->` (two `###` columns),
 `<!-- next -->` (a list of links becomes cards), and `<!-- prompt -->` (a quoted request to an agent).
-
-## Translations
-
-Every translated page carries the hash of its English source (`source_hash`). When the English page changes, the
-translation is redone by the translation chain (`apps/panel/scripts/docs-forditas.mjs` in the Figala repository); until then
-the site shows the English page with a note. A translation changes only the prose: code blocks, inline code, links and the
-structure of the headings stay exactly as in English, so a command never differs between languages. Until a reviewer
-has checked a language, every page says it is a machine translation and links the English original. The references
-generated from the code stay in English.
 
 ## Contributing
 

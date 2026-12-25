@@ -65,4 +65,5 @@ The bucket accepts requests from any origin (CORS); every write must be signed, 
 - Five buckets per project; the storage comes with the plan (free 1 GB, Pro 25 GB, Business 100 GB). At 100% no new
   bucket can be created; the existing ones keep working.
 - A bucket's name cannot be changed.
-- `figala export` includes the files of every bucket.
+- `figala export` lists the files of every bucket; you copy them with the bucket's key and any S3 tool
+  ([Export and switching](export.md#what-is-in-it)).

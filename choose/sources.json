@@ -1,7 +1,8 @@
 {
  "checked": "2026-12-23",
  "read": {
-  "host-umami": "2026-12-24"
+  "host-umami": "2026-12-24",
+  "publishing-platform-hosting": "2026-12-25"
  },
  "pages": {
   "hosting-with-mcp-server": {
@@ -505,6 +506,31 @@
     "https://sliplane.io/pricing"
    ]
   },
+  "publishing-platform-hosting": {
+   "Ghost": [
+    "https://docs.ghost.org/hosting",
+    "https://docs.ghost.org/faq/supported-databases",
+    "https://docs.ghost.org/faq/mailgun-newsletters",
+    "https://docs.ghost.org/config",
+    "https://docs.ghost.org/update",
+    "https://docs.ghost.org/install/docker",
+    "https://docs.ghost.org/migration/ghost",
+    "https://ghost.org/help/exports/",
+    "https://ghost.org/help/imports/",
+    "https://ghost.org/trademark/",
+    "https://github.com/TryGhost/Ghost/blob/v6.85.1/clients/admin/src/settings/email/mailgun.tsx",
+    "https://github.com/TryGhost/Ghost/blob/v6.85.1/ghost/shared/mail/sender-policy.ts"
+   ],
+   "Ghost(Pro)": [
+    "https://ghost.org/pricing/"
+   ],
+   "PikaPods": [
+    "https://www.pikapods.com/apps",
+    "https://www.pikapods.com/",
+    "https://help.pikapods.com/manage/backup",
+    "https://help.pikapods.com/faq/technical"
+   ]
+  },
   "lovable-app-hosting": {
    "Lovable": [
     "https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership",
@@ -743,6 +769,17 @@
   "https://www.pikapods.com/": "20261219202848",
   "https://www.pikapods.com/apps": "20261216103925",
   "https://www.nodion.com/en/docs/api/cron-jobs/": "20261224010547",
-  "https://www.hostinger.com/web-apps-hosting": "20261224010601"
+  "https://www.hostinger.com/web-apps-hosting": "20261224010601",
+  "https://ghost.org/pricing/": "20261224184240",
+  "https://ghost.org/help/exports/": "20261210012936",
+  "https://ghost.org/help/imports/": "20261223043906",
+  "https://docs.ghost.org/migration/ghost": "20261104003356",
+  "https://docs.ghost.org/hosting": "20261210152109",
+  "https://docs.ghost.org/faq/supported-databases": "20261208102111",
+  "https://docs.ghost.org/faq/mailgun-newsletters": "20261203184701",
+  "https://docs.ghost.org/config": "20261211062107",
+  "https://docs.ghost.org/update": "20261209112543",
+  "https://docs.ghost.org/install/docker": "20261201133347",
+  "https://ghost.org/trademark/": "20261223232930"
  }
 }

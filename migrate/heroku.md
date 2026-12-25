@@ -144,10 +144,11 @@ Keep the old app for a few days. To go back, point the record at the old address
 - Heroku announced in 2026 that new Enterprise Account contracts are available in limited cases only; for customers who pay by
   card it announced no price change.
 
-## Two months of credit
+## Let us move it, and two months of credit
 
-With your last Heroku invoice you get two months of Figala fees as credit, once per organization: [how to send
-it](../migrate.md#migration-credit).
+For the first 20 organizations we do the move ourselves, free: one app with its database and domain
+([how to ask for it](../migrate.md#we-move-it-for-you)). With your last Heroku invoice you also get two months of Figala fees as credit, once per
+organization: [how to send it](../migrate.md#migration-credit).
 
 ## With an AI agent
 
