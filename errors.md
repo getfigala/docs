@@ -50,6 +50,7 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `config.compose_invalid` | Send the text of a Docker Compose file (docker-compose.yml) with at least one service that runs your app; the message says what could not be read. |
 | `config.invalid` | Fix figala.toml at each details[].path (with line and column for TOML syntax errors), check it with POST /v1/config/validate (the validate_config tool), then apply it again. |
 | `deployment.not_failed` | Only a failed deployment can be explained; check its status with GET /v1/deployments/{id}. |
+| `domain.edge_ips` | Attach the www address instead (`figala domains add www.<domain>`, or add_domain with it), and forward the bare domain to it at the DNS provider if they offer that. Or move the DNS to Cloudflare (free), then attach the bare domain. |
 | `github.not_configured` | GitHub is not available on Figala's side right now: deploy the folder instead, or retry later. |
 | `github.not_linked` | The user signs in with GitHub: give them the github_signin_url, then retry. |
 | `github.token_expired` | The user signs in with GitHub: give them the github_signin_url, then retry. |
