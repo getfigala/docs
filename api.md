@@ -76,7 +76,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 
 | Method | Path | What it does |
 |---|---|---|
-| `GET` | `/v1/names/check` | Whether a name is free for a project and its address (<name>.figala.app): the format, reserved names, brand names (with typos) and offensive words, other projects' names and addresses (an old address that still redirects too) |
+| `GET` | `/v1/names/check` | Whether a name is free for a project and its address (<name>.figala.app): the format, reserved names, brand names (with typos) and offensive words, other projects' names and addresses (an old address that still redirects too). Works without sign-in too, at most 60 a minute per address |
 
 ## Organizations
 
