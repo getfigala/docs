@@ -5,8 +5,8 @@ updated: 2026-12-26
 
 # Limits
 
-What Figala cannot do, and the numbers your app has to fit. The limits that grow with the plan, and the net
-prices, are on the [pricing page](https://figala.dev/pricing.md); the checkout adds the local tax. This page lists the limits that hold
+What Figala cannot do, and the numbers your app has to fit. The limits that grow with the plan, and the
+prices, are on the [pricing page](https://figala.dev/pricing.md). This page lists the limits that hold
 everywhere, and what to do about each.
 
 ## Requests (the edge)
@@ -56,7 +56,7 @@ The dependency cache makes the next build faster; the first build of a project i
 
 ## Data
 
-- **Projects on Business:** 3 are in the plan; each further project is €9 a month and adds its share of the limits. On Pro
+- **Projects on Business:** 3 are in the plan; each further project is €9<!--ar--> a month and adds its share of the limits. On Pro
   each project has its own plan.
 - **One database per environment** (Postgres; MariaDB and Valkey from the Pro plan). Point-in-time restore is
   Postgres only; MariaDB restores the last daily dump, Valkey the last hourly snapshot.

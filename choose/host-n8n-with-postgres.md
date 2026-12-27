@@ -8,7 +8,7 @@ nav: Host n8n with Postgres
 
 **Short answer.** A self-hosted n8n needs one container that never sleeps, about 1 GB of memory, a PostgreSQL database, a public
 HTTPS address for the webhooks, and a fixed encryption key. On Figala the n8n template sets all of this up in about two minutes on
-Pro, 12 € a month, and Postgres can go back to any minute of the last 14 days. A server of your own or a platform that runs any
+Pro, 12 €<!--ar--> a month, and Postgres can go back to any minute of the last 14 days. A server of your own or a platform that runs any
 container is cheaper if you look after the backups. n8n Cloud is the choice if you do not want to update n8n yourself.
 
 This page is written by Figala. The facts about n8n come from its documentation, the prices from the providers' own pages,
@@ -36,11 +36,11 @@ n8n uses SQLite by default: one file next to the program. It supports PostgreSQL
 
 ## What it costs
 
-A month, net, for one n8n and its PostgreSQL:
+A month, net, for one n8n and its PostgreSQL<!--de:; Figala's price includes {afa}, with the net amount beside it-->:
 
 | Where | Price | Who updates and backs up |
 |---|---|---|
-| **Figala** Pro | 12 € | Figala runs Postgres and its backups; you change the n8n version |
+| **Figala** Pro | 12 €<!--ar--> | Figala runs Postgres and its backups; you change the n8n version |
 | **Hostim.dev** | about 3.50 € | daily database backups, 7 days; you change the n8n version |
 | **Sliplane** Starter server | 9 € | your own Postgres container on the same server, without managed backups; with managed Postgres 28 € |
 | **Pethost** Starter | 9.99 € | nightly snapshots; the machine has room for more apps |
@@ -127,7 +127,7 @@ If you have a Compose file, [the converter](../docker-compose.md) writes the con
 ## When Figala is not the right place
 
 - **You need queue mode with several workers.** That is a main n8n, workers and Valkey, more than Pro's memory: count with
-  Business, 29 €.
+  Business, 29 €<!--ar-->.
 - **You offer n8n to your customers.** The licence of n8n allows your own internal use, on any host.
 - **Your workflows use hours of processor time every day.** A server of your own is cheaper.
 

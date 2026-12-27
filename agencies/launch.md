@@ -24,7 +24,7 @@ figala launch send --yes --message "It was a pleasure to build this with you."
 ```
 
 An owner or an admin of the agency sends it. The client gets a link, valid for 14 days, to a page that says what they receive, that
-the Pro plan costs 12 € a month (net; the checkout adds the local tax), and that you look after the project. The page also says that
+the Pro plan costs 12 €<!--ar--> a month<!--netto--> (net; the checkout adds the local tax)<!--/netto-->, and that you look after the project. The page also says that
 you receive a share of the plan, and that their price is the same with or without you.
 
 The client signs in or opens a Figala account, chooses or creates an organization, and pays. Then:

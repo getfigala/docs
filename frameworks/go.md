@@ -10,7 +10,7 @@ custom domains and email. This guide was checked with Go 1.27, `net/http` and pg
 Fiber apps start the same way.
 
 The free plan runs one app with its own PostgreSQL without a card; the app sleeps after 15 minutes without requests and wakes on
-the next one. Pro is €12 a month per project: no sleep, a custom domain, restore to any second of the last 14 days
+the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom domain, restore to any second of the last 14 days
 ([pricing](https://figala.dev/pricing.md)).
 
 ## Deploy

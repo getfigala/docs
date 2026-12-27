@@ -48,7 +48,7 @@ product. Move the data if the tables are what you need, or if everything has to 
 | | Price a month |
 |---|---|
 | **Figala** Free | 0 €: the app and a Postgres with daily backups at `<name>.figala.app`; it sleeps when nobody visits it |
-| **Figala** Pro | 12 €: your own domain, always awake, Postgres with restore to any second of 14 days, email from the app |
+| **Figala** Pro | 12 €<!--ar-->: your own domain, always awake, Postgres with restore to any second of 14 days, email from the app |
 | **A static host** for an older app | often free; the backend is separate |
 
 ## Let an agent move it

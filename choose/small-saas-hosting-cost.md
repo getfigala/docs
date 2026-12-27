@@ -7,12 +7,12 @@ nav: What a small SaaS costs
 # What it costs to host a small SaaS
 
 **Short answer.** For a web service, a worker, an hourly cron job, Postgres with point-in-time restore, some files and 2,000
-emails a month, we count 12 € on Figala Pro, 15 € on your own server with Coolify, 20 to 31 € on Railway, 43 € on Fly.io, 48 €
+emails a month, we count 12 €<!--ar--> on Figala Pro, 15 € on your own server with Coolify, 20 to 31 € on Railway, 43 € on Fly.io, 48 €
 on Render, 60 € on Heroku and 75 to 143 € on Vercel with Neon. The database with restore is usually the largest item. Email is
 included at Figala and extra at the others.
 
 This page is written by Figala. The calculation uses the providers' public price lists, read on 22 December 2026 and listed
-under [Sources](sources.md#what-a-small-saas-costs). We read them again every month.
+under [Sources](sources.md#what-a-small-saas-costs). We read them again every month.<!--de:  The amounts of the other providers are net, as they publish them; Figala's includes {afa}, with the net amount beside it.-->
 
 ## The workload
 
@@ -32,7 +32,7 @@ under [Sources](sources.md#what-a-small-saas-costs). We read them again every mo
 
 | Platform | Total | In the provider's currency | The largest item | Restore window | Email |
 |---|---|---|---|---|---|
-| **Figala** Pro | **12 €** | 12 € | the plan; everything is in it | any second of 14 days | included, 2,500 |
+| **Figala** Pro | **12 €<!--ar-->** | <!--netto-->12 €<!--/netto--><!--de: 12 € net--> | the plan; everything is in it | any second of 14 days | included, 2,500 |
 | **Coolify Cloud** with a Hetzner server | **14.67 €** | $5 + 9.99 € | the server; updates, backups and incidents are your work | scheduled dumps only | extra |
 | **Railway** Pro | **20.02 to 31.38 €** | $21.40 to $33.54 | web and database; depends on how busy the processor is | about 4 weeks | extra |
 | **Fly.io** | **42.78 €** | $45.73 | Managed Postgres, $38, with a standby machine | 10 days | extra |
@@ -82,7 +82,7 @@ smallest plans where we found it documented:
 | **Scalingo** | Starter 512 MB | 7.20 € | 7 days |
 | **Crunchy Bridge** | Hobby-0 | $9 and storage | 10 days |
 | **UpCloud** | Developer, 1 GB | 9 € | 3 days |
-| **Figala** Pro | 512 MB, in the plan with the app | 12 € | 14 days |
+| **Figala** Pro | 512 MB, in the plan with the app | 12 €<!--ar--> | 14 days |
 | **DigitalOcean** | one node, 1 GB | $15 | 7 days |
 | **Sliplane** | PG Starter | 19 € | 7 days |
 | **Ubicloud** | hobby-1 | $19.54 | 7 days |
@@ -108,10 +108,10 @@ A managed Postgres is a machine of its own, often with a standby, and somebody k
 database has 512 MB of memory and no standby. If a server is lost, we restore the
 database on another one; at most about a minute of data can be lost.
 
-### Is 12 € enough when the app grows?
+### Is Pro enough when the app grows?
 
 Pro has 1 GB of memory and 2 vCPU for the app, 5 GB of database and 500 GB of traffic. Above that the next step is an add-on,
-or Business (29 €) when you have a second and a third project. The app does not get an invoice by itself: it reaches a limit, you get a notice, and you decide.
+or Business (29 €<!--ar-->) when you have a second and a third project. The app does not get an invoice by itself: it reaches a limit, you get a notice, and you decide.
 
 ### Can I check the numbers?
 

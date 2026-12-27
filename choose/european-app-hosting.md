@@ -36,11 +36,11 @@ under [Sources](sources.md#european-app-hosting). "Not documented" means that we
 ## Database, jobs, email and price
 
 The price is one app that never sleeps with 512 MB to 1 GB of memory and the smallest managed Postgres that is not a free
-test database, a month, net. Except for Figala, Pethost and the one-price rows it is our own sum of the listed prices.
+test database, a month, net. Except for Figala, Pethost and the one-price rows it is our own sum of the listed prices.<!--de:  Figala's price includes {afa}, with the net amount beside it.-->
 
 | Platform | Postgres backups | Worker and cron | Email from the app | App and Postgres |
 |---|---|---|---|---|
-| **Figala** Pro | to any second of the last 14 days, included | yes, both | 2,500 a month included | 12 €, with a custom domain |
+| **Figala** Pro | to any second of the last 14 days, included | yes, both | 2,500 a month included | 12 €<!--ar-->, with a custom domain |
 | **Scalingo** | daily, and to a point in time (7 days on Starter), included | yes; the scheduler's containers are billed | not included | 21.60 € |
 | **Clever Cloud** | daily, kept 7 days; point in time through support | yes; no workers in Docker apps | paid add-on (MailPace) | about 10.90 € |
 | **Sliplane** | to a point in time, 7 days, included | workers as services; cron not documented | not documented | 28 € |
@@ -77,7 +77,7 @@ For your GDPR records you need the data processing agreement and the list of sub
   Cloudflare stands in front of the apps and stores the backups.
 - **A certified French public-sector environment:** Scalingo has a SecNumCloud region on request.
 - **The lowest price for one small app:** Hostim.dev or Nodion.
-- **Many small projects for one price:** Pethost, a Sliplane server, or Figala Business (29 € for three projects).
+- **Many small projects for one price:** Pethost, a Sliplane server, or Figala Business (29 €<!--ar--> for three projects).
 - **A fixed price with database, restore, email and domain in it, operated by your AI agent:** Figala.
 - **Several regions, or a region outside Europe:** Clever Cloud, Northflank or Upsun.
 

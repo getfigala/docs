@@ -20,8 +20,8 @@ Everything here can be clicked in the dashboard, typed in the CLI, or asked of y
 | The workspace | 0 €, no card |
 | Your own site | one project with the limits of the Pro plan, free of charge, under the condition below |
 | Projects you build for clients | free while you build, with the limits of the free plan |
-| The client, from the launch | the Pro plan, 12 € a month, net |
-| Your share | 25% of the net amount of every invoice the client pays: 3 € of 12 € |
+| The client, from the launch | the Pro plan, 12 €<!--ar--> a month<!--netto-->, net<!--/netto--> |
+| Your share | 25% of the net amount of every invoice the client pays: 3 € of 12 €<!--de:  net--> |
 
 **The condition for your own site:** it runs with the Pro limits for the first 30 days, and after that for as long as at least
 one client pays. Without a paying client on day 30, the project goes back to the [free plan](https://figala.dev/pricing.md); your

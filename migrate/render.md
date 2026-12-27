@@ -120,7 +120,7 @@ Keep the old app for a few days. To go back, point the record at the old address
 
 ## What is different
 
-- **The price is per project, not per service.** Pro is €12 a month for up to 3 services in 1 GB of memory, with
+- **The price is per project, not per service.** Pro is €12<!--ar--> a month for up to 3 services in 1 GB of memory, with
   the database in it. On Render the instances, the database and the traffic above the plan's allowance are separate items.
   [Figala vs Render](https://figala.dev/compare/render) counts three workloads line by line, also where Render is cheaper.
 - **Traffic is not billed.** Render's Hobby workspace includes 5 GB, and more costs $0.15 a GB.

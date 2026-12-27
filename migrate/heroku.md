@@ -132,7 +132,7 @@ Keep the old app for a few days. To go back, point the record at the old address
 
 ## What is different
 
-- **The price is fixed per project.** Pro is €12 a month for up to 3 services in 1 GB of memory, with the database
+- **The price is fixed per project.** Pro is €12<!--ar--> a month for up to 3 services in 1 GB of memory, with the database
   in it. [Figala vs Heroku](https://figala.dev/compare/heroku) counts three workloads line by line, also where Heroku is cheaper.
 - **The free plan** runs one web service, one cron job and a Postgres database without a card; the app sleeps after 15 minutes
   without requests.

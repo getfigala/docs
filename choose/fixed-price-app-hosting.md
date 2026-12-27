@@ -12,14 +12,14 @@ Railway, Vercel, Fly.io, Northflank and Upsun bill what you use. With a fixed pr
 the limit?
 
 This page is written by Figala. The facts about the others come from their own pages, read on 23 December 2026 and listed
-under [Sources](sources.md#fixed-price-app-hosting). Prices are net, a month.
+under [Sources](sources.md#fixed-price-app-hosting). <!--netto-->Prices are net, a month.<!--/netto--><!--de: Prices are a month. The other providers' prices are net; Figala's includes {afa}, with the net amount beside it.-->
 
 ## Prices that do not grow
 
 | Platform | Price | What you get | Database | At the limit |
 |---|---|---|---|---|
-| **Figala** Pro | 12 € a project | up to 3 services in 1 GB of memory and 2 vCPU, a custom domain, 2,500 emails, 25 GB of files, 500 GB of traffic | Postgres, MariaDB or Valkey included, Postgres with restore to any minute of 14 days | the app slows down or restarts; you get a notice at 80%; no overage fee |
-| **Figala** Business | 29 € for three projects | 4.5 GB of memory and 6 vCPU shared by the projects, a custom domain for each, 7,500 emails, 75 GB of files, 1.5 TB of traffic; one more project is 9 € | included, from the shared memory | the same |
+| **Figala** Pro | 12 €<!--ar--> a project | up to 3 services in 1 GB of memory and 2 vCPU, a custom domain, 2,500 emails, 25 GB of files, 500 GB of traffic | Postgres, MariaDB or Valkey included, Postgres with restore to any minute of 14 days | the app slows down or restarts; you get a notice at 80%; no overage fee |
+| **Figala** Business | 29 €<!--ar--> for three projects | 4.5 GB of memory and 6 vCPU shared by the projects, a custom domain for each, 7,500 emails, 75 GB of files, 1.5 TB of traffic; one more project is 9 €<!--ar--> | included, from the shared memory | the same |
 | **Pethost** Starter | 9.99 € | a machine with 2 vCPU, 3 GB of memory and 30 GB of disk, for any number of projects that fit | on the same machine | above a daily average of 100 Mbit/s the machine is slowed to 100 Mbit/s; no extra bill |
 | **Sliplane** Starter server | 9 € | 1 vCPU, 1 GB of memory, 20 GB of disk, any number of services | your own container; managed Postgres from 19 € | no hard cap on traffic; under 1 TB is "clearly fine", lasting excess is discussed with you |
 | **Hostim.dev** | from 2.50 € an app | 1 vCPU, 1 GB of memory | Postgres with 256 MB for 0 €, 1 GB for 1 € | traffic is not metered; the terms allow suspension for excessive use, without a number |
@@ -75,4 +75,4 @@ organization with three projects.
 
 ### Do the prices include tax?
 
-No. All prices on this page are net. Figala's checkout adds the local tax and shows the total before the order.
+<!--netto-->No. All prices on this page are net. Figala's checkout adds the local tax and shows the total before the order.<!--/netto--><!--de: Figala's price includes {afa}, with the net amount beside it for businesses with a valid VAT ID. The other providers' prices are net, as they publish them.-->

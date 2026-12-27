@@ -122,7 +122,7 @@ Keep the old app for a few days. To go back, point the record at the old address
 
 ## What is different
 
-- **A fixed price instead of usage.** Railway bills memory, processor, volume and traffic by use. On Figala Pro is €12 a month
+- **A fixed price instead of usage.** Railway bills memory, processor, volume and traffic by use. On Figala Pro is €12<!--ar--> a month
   per project, with the database, and it does not grow: at the limit the app slows down or restarts, and you get a notice at 80%.
   [Figala vs Railway](https://figala.dev/compare/railway) counts three workloads line by line, also where Railway is cheaper.
 - **Memory has a ceiling.** Railway lets a service grow with the load. On Figala the services of a project share the plan's memory: 1 GB on Pro,

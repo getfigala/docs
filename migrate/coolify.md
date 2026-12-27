@@ -107,7 +107,7 @@ Keep the old app for a few days. To go back, point the record at the old address
 - **You like running servers**, and somebody takes over when you are on holiday.
 
 What Figala does instead of you: system and database updates, backups with a restore test, certificates, monitoring, isolation
-between apps with gVisor, and mail delivery. Pro is €12 a month per project.
+between apps with gVisor, and mail delivery. Pro is €12<!--ar--> a month per project.
 
 ## Let us move it, and two months of credit
 

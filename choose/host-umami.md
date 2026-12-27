@@ -8,7 +8,7 @@ nav: Host Umami
 
 **Short answer.** Umami is web analytics without cookies, under the MIT licence. Your own copy needs one container with about
 512 MB of memory and a PostgreSQL database. On Figala the template starts both on servers in Germany in about two minutes. The
-free plan is enough to try it and for a site with few visitors; for a site you rely on, take Pro, 12 € a month, where Umami
+free plan is enough to try it and for a site with few visitors; for a site you rely on, take Pro, 12 €<!--ar--> a month, where Umami
 never sleeps and has its own domain. Umami Cloud is the choice if you do not want to update Umami yourself, and PikaPods is
 cheaper if you look after the backups.
 
@@ -29,12 +29,12 @@ It needs no volume and no email service.
 
 ## What it costs
 
-A month, net, for one Umami and its database:
+A month, net, for one Umami and its database<!--de:; Figala's price includes {afa}, with the net amount beside it-->:
 
 | Where | Price | What to know |
 |---|---|---|
 | **Figala** Free | 0 € | sleeps without visitors ([what that means](#what-the-free-plan-does-with-it)); 500 MB database, a daily backup kept 3 days |
-| **Figala** Pro | 12 € | never sleeps, your own domain; Postgres goes back to any second of the last 14 days |
+| **Figala** Pro | 12 €<!--ar--> | never sleeps, your own domain; Postgres goes back to any second of the last 14 days |
 | **Umami Cloud** Hobby | $0 | 1 website, 100,000 events a month, data kept 6 months |
 | **Umami Cloud** Pro | $20 | 20 websites, 1 million events a month, data kept 2 years |
 | **PikaPods** | from $2.75 | updates included; nightly backups go to an S3 storage that you bring |
