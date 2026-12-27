@@ -373,6 +373,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `POST` | `/v1/admin/maintenance/{id}` | Platform admin: cancel a maintenance window before it starts (the customers are told), or end a running one early |
 | `GET` | `/v1/admin/imports/{id}/invoice` | Platform admin: the uploaded invoice of a migration credit request (PDF) |
 | `POST` | `/v1/admin/imports/{id}/credit` | Platform admin: approve (the credit is granted at once) or reject a migration credit request |
+| `GET` | `/v1/admin/ads` | Platform admin: the ads of figala.dev by campaign, ad and country, from the visit to the revenue; ?format=csv the full table |
 | `GET` | `/v1/admin/payouts` | Platform admin: agency commissions to pay (approved, unpaid invoices); ?format=csv the transfer list |
 | `POST` | `/v1/admin/commission-statements/{sid}/approve` | Platform admin: manual approval of an agency VAT invoice (then it goes to the transfer list) |
 | `POST` | `/v1/admin/commission-statements/{sid}/paid` | Platform admin: paying out the commission with the reference of the bank transfer |
