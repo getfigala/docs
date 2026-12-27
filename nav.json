@@ -47,6 +47,12 @@
     {"page": "fix-failed-deploys", "title": "Fix failed deploys"},
     {"page": "sites", "title": "Figala Sites"}
   ] },
+  { "title": "Agencies", "ui": "section_agencies", "items": [
+    {"page": "agencies", "title": "Figala for Agencies"},
+    {"page": "agencies/clients", "title": "Clients and versions"},
+    {"page": "agencies/documents", "title": "Proposals and contracts"},
+    {"page": "agencies/launch", "title": "Launch and your share"}
+  ] },
   { "title": "Choosing a platform", "ui": "section_choosing", "items": [
     {"page": "choose/hosting-with-mcp-server", "title": "Hosting with an MCP server"},
     {"page": "choose/deploy-without-an-account", "title": "Deploy without an account"},

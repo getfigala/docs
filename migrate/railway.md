@@ -1,6 +1,6 @@
 ---
 description: Move a Railway project to Figala: railway.json or railway.toml as figala.toml, variables, Railway Postgres with a row-count check, volumes, cron, the domain, and what is different.
-updated: 2026-12-24
+updated: 2026-12-26
 nav: From Railway
 ---
 
@@ -123,10 +123,10 @@ Keep the old app for a few days. To go back, point the record at the old address
 ## What is different
 
 - **A fixed price instead of usage.** Railway bills memory, processor, volume and traffic by use. On Figala Pro is €12 a month
-  without VAT per project, with the database, and it does not grow: at the limit the app slows down or restarts, and you get a notice at 80%.
+  per project, with the database, and it does not grow: at the limit the app slows down or restarts, and you get a notice at 80%.
   [Figala vs Railway](https://figala.dev/compare/railway) counts three workloads line by line, also where Railway is cheaper.
 - **Memory has a ceiling.** Railway lets a service grow with the load. On Figala the services of a project share the plan's memory: 1 GB on Pro,
-  4 GB on Business. An app with short, high peaks may be better off with usage-based billing.
+  4.5 GB for the whole organization on Business. An app with short, high peaks may be better off with usage-based billing.
 - **One region**, Nuremberg in Germany.
 - **Email** is part of the platform: [app email](../email.md) over SMTP.
 - **Agents:** Figala has a [hosted MCP server](../mcp.md) and a CLI with JSON output; an agent can deploy before anybody signed in, and you

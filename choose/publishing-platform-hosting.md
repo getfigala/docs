@@ -1,6 +1,6 @@
 ---
 description: Hosting for Ghost on servers in the EU at a fixed price. What Ghost needs, what it costs next to Ghost(Pro) and PikaPods, the configuration that runs it with its own MySQL on Figala, newsletters, backups, updates, and how to move a site.
-updated: 2026-12-25
+updated: 2026-12-26
 nav: Hosting for Ghost
 ---
 
@@ -8,7 +8,7 @@ nav: Hosting for Ghost
 
 **Short answer.** Ghost is a publishing platform for blogs, newsletters and paid memberships, under the MIT licence. Your own copy
 needs about 1 GB of memory for Ghost and its MySQL 8 database. On Figala the template starts both on servers in Germany in
-about two minutes, for 12 € a month without VAT, however many readers or members you have. Newsletters go out through your own
+about two minutes, for 12 € a month, however many readers or members you have. Newsletters go out through your own
 Mailgun account, because Ghost can send them only that way. Take Ghost(Pro) if nobody on your side wants to update Ghost, and
 PikaPods if the lowest price matters most.
 
@@ -28,7 +28,7 @@ the prices from the providers' own pages, read on 25 December 2026 and listed un
 
 ## What it costs
 
-A month, at list price. Figala and PikaPods add VAT where it applies.
+A month, at net list price.
 
 | Where | Price | What to know |
 |---|---|---|

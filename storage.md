@@ -1,6 +1,6 @@
 ---
 description: S3-compatible file storage on Figala, in the EU: creating a bucket, the variables, public buckets, uploads larger than 100 MB with presigned URLs, and the limits.
-updated: 2026-11-20
+updated: 2026-12-26
 nav: File storage
 ---
 
@@ -62,7 +62,7 @@ The bucket accepts requests from any origin (CORS); every write must be signed, 
 
 ## Limits
 
-- Five buckets per project; the storage comes with the plan (free 1 GB, Pro 25 GB, Business 100 GB). At 100% no new
+- Five buckets per project; the storage comes with the plan (free 1 GB, Pro 25 GB, Business 75 GB for the organization). At 100% no new
   bucket can be created; the existing ones keep working.
 - A bucket's name cannot be changed.
 - `figala export` lists the files of every bucket; you copy them with the bucket's key and any S3 tool

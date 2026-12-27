@@ -1,6 +1,6 @@
 ---
 description: Move a Next.js or other app from Vercel to Figala: what changes in the code, environment variables, the Postgres database, crons, the domain, and what is different on a long-running server.
-updated: 2026-12-24
+updated: 2026-12-26
 nav: From Vercel
 ---
 
@@ -111,7 +111,7 @@ Keep the old app for a few days. To go back, point the record at the old address
 - **A server, not functions.** Memory stays between requests, WebSockets work, and there is no cold start on a paid plan. A process that
   leaks memory shows, too: at the limit it restarts.
 - **No edge network for your code.** Requests arrive through Cloudflare's edge; the code runs in one place, Nuremberg in Germany.
-- **A fixed price per project, not per seat.** Pro is €12 a month without VAT, with the database in it.
+- **A fixed price per project, not per seat.** Pro is €12 a month, with the database in it.
   [Figala vs Vercel](https://figala.dev/compare/vercel) counts three workloads line by line, also where Vercel is cheaper.
 - **The free plan allows commercial use.** Vercel's Hobby plan is for personal, non-commercial use.
 

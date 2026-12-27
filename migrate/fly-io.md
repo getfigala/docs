@@ -1,6 +1,6 @@
 ---
 description: Move a Fly.io app to Figala: fly.toml as figala.toml, secrets, Managed Postgres through fly mpg proxy, volumes, scheduled jobs, the domain, and what is different.
-updated: 2026-12-24
+updated: 2026-12-26
 nav: From Fly.io
 ---
 
@@ -110,7 +110,7 @@ Keep the old app for a few days. To go back, point the record at the old address
 
 - **One region.** If your app runs close to users on several continents, that is Fly's strength, and Figala does not replace it. Figala
   runs in Nuremberg, Germany, behind Cloudflare's edge.
-- **A fixed price instead of usage.** Pro is €12 a month without VAT per project, with the database in it.
+- **A fixed price instead of usage.** Pro is €12 a month per project, with the database in it.
   [Figala vs Fly.io](https://figala.dev/compare/fly) counts three workloads line by line, also where Fly.io is cheaper.
 - **No virtual machine:** apps run as containers under gVisor. There is no `ssh` into the app; [one-off jobs](../cli.md#figala-job) run a command
   with the live version's image and variables.

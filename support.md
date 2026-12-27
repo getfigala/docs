@@ -1,6 +1,6 @@
 ---
 description: How to get help with Figala: the support address, response times per plan, what to put in the message, and where to report an outage, abuse or a vulnerability.
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 # Support
@@ -10,8 +10,7 @@ Write to **support@figala.dev**, in English or Hungarian.
 | Plan | First answer |
 |---|---|
 | Free | no personal support: the docs, the [error codes](errors.md) and your agent |
-| Pro, Studio, Agency | within 1 business day |
-| Business | within 4 business hours, first in the queue |
+| Pro, Business | within 1 business day |
 
 Business hours are Monday to Friday, 9:00 to 17:00 Hungarian time (Europe/Budapest), except Hungarian public holidays.
 Questions about your account, an invoice, a cancellation, a refund or your personal data are answered on every plan.

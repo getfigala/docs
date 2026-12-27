@@ -32,6 +32,16 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `address.invalid_name` | Choose another name: GET /v1/names/check?project=<name> (or `figala check-name <name>`) says whether a name is free. |
 | `address.name_taken` | Choose another name: GET /v1/names/check?project=<name> (or `figala check-name <name>`) says whether a name is free. |
 | `address.too_soon` | The address of a project can change once every 30 days: keep the current one, or retry after retry_after. |
+| `agency.code_required` | Ask for a code with POST /v1/public/agency/documents/{token}/code, then send it to /verify; the document opens for 12 hours. |
+| `agency.daily_limit` | The workspace sent its emails for today: hand the private link over yourself, or retry after midnight (UTC). |
+| `agency.email_unverified` | Ask the user to open the confirmation email from Figala, then retry. |
+| `agency.limit_exceeded` | The chosen organization has no room for another project: make room in it, or choose another organization. |
+| `agency.linked_elsewhere` | The client ends the other connection first (organization settings, Agency), then the invitation can be accepted. |
+| `agency.no_live_deployment` | Deploy the project first and wait until it is live, then share the version. |
+| `agency.not_allowed` | The client's organization decides this itself: ask the client. An agency reads, creates, changes and deploys the client's projects; members, payment, tokens and notifications stay with the client. |
+| `agency.not_found` | List the parent to get a valid id: GET /v1/agency/clients, /v1/agency/projects, /v1/agency/documents or /v1/agency/tasks. |
+| `agency.not_registered` | A signed-in user registers it first: the Agency page of the dashboard, `figala agency register`, or POST /v1/agency. It is free. An API token belongs to one organization: use the token of the agency's organization. |
+| `agency.person_required` | Ask the user to do this in the Figala dashboard: signing needs a signed-in person. |
 | `ai.budget_exhausted` | Use the rule-based explanation: GET /v1/deployments/{id}/explanation (the explain_failure tool). |
 | `ai.monthly_limit` | The organization's AI explanations for this month are used up; the rule-based explanation (GET /v1/deployments/{id}/explanation) stays available, and the count resets on the 1st of the month (UTC). |
 | `ai.provider_error` | Try again in a few minutes; the rule-based explanation (GET /v1/deployments/{id}/explanation) stays available. |
@@ -96,6 +106,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `certificate` | The certificate is not ready or not valid. |
 | `changed` | It changed since you opened it. |
 | `checkout_invalid` | The checkout session is not valid any more. |
+| `code_required` | The document opens after the six-digit code sent by email. |
 | `confirmation_required` | A person has to confirm this action. |
 | `connection_failed` | A connection could not be made. |
 | `cross_origin` | The signed-in request came from another site. |
@@ -106,6 +117,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `disabled` | It is turned off. |
 | `domain_taken` | The domain is already used by another project. |
 | `duplicate` | The same value appears twice. |
+| `email_unverified` | The email address of the account is not confirmed yet. |
 | `empty` | The value is empty. |
 | `expired` | It has expired. |
 | `extension_not_allowed` | The database extension is not on the allowed list. |
@@ -155,6 +167,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `last_project` | This is the last paid project of the subscription. |
 | `limit_exceeded` | A limit of the plan or the platform is reached. |
 | `link_not_allowed` | Links are not allowed here. |
+| `linked_elsewhere` | The organization is already connected with another agency. |
 | `monthly_limit` | The monthly limit of the organization for this feature is used up; it resets on the 1st of the month (UTC). |
 | `multiple_installations` | The GitHub App is installed on more than one account; the account must be chosen. |
 | `name_taken` | The name is already used. |
@@ -167,6 +180,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `no_project` | There is no project for this. |
 | `no_subscription` | The organization has no subscription. |
 | `node` | A server of the platform is not available. |
+| `not_allowed` | An agency cannot do this in a client's organization. |
 | `not_allowed_in_preview` | This is not available in a preview environment. |
 | `not_configured` | It is not set up on Figala's side. |
 | `not_connected` | No repository is connected. |
@@ -181,6 +195,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `not_paused` | The project is not paused; only a paused free project can be resumed. |
 | `not_preview` | This only works on a preview environment. |
 | `not_ready` | It is not ready yet. |
+| `not_registered` | The organization has no agency workspace. |
 | `not_running` | It is not running. |
 | `not_selected` | No organization is selected. |
 | `not_suspended` | It is not suspended. |
@@ -193,6 +208,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `password_preview_only` | Password protection is only available on previews; use figala_login on production. |
 | `password_required` | A password is required with this protection. |
 | `payment_required` | A paid plan is needed for this. |
+| `person_required` | Only a signed-in person can do this, not a token or an agent. |
 | `plan_limit` | A limit of the plan is reached. |
 | `platform_admin_required` | Only Figala's staff can do this. |
 | `postgis_needs_new_cluster` | PostGIS needs a new database (the image differs). |

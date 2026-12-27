@@ -1,6 +1,6 @@
 ---
 description: Pull request previews on Figala: an environment with its own address and database for every pull request, protection, forks, sleeping and the limits.
-updated: 2026-11-20
+updated: 2026-12-26
 nav: Previews
 ---
 
@@ -8,14 +8,14 @@ nav: Previews
 
 With a connected GitHub repository, every pull request gets its own environment: the services built from the pull
 request's head, with their own address and, if production has a database, an empty database of their own. When the pull
-request is closed, the preview and its database are deleted. Previews are in Pro, Business, Studio and Agency.
+request is closed, the preview and its database are deleted. Previews are in Pro and Business.
 
 | What | Value |
 |---|---|
 | Environment name | `pr-<number>` |
 | Address | `<service>--<project>--pr-<number>.figala.app` |
 | Size | 384 MB of memory for the app, 128 MB for the database |
-| Awake at the same time | Pro 1 per project, Business 3; Studio 2 and Agency 5 across the organization |
+| Awake at the same time | Pro 1 per project, Business 3 across the organization |
 | Sleep | after 24 hours without a request; the first request wakes it |
 
 The pull request gets one comment that is updated with the address and the state, a check, and a GitHub deployment.

@@ -1,6 +1,6 @@
 ---
 description: Deploy a Next.js app on Figala with PostgreSQL and Drizzle: the tested figala.toml, migrations, variables, limits and what to do when it fails.
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 # Deploy Next.js on Figala
@@ -53,8 +53,7 @@ The health check (`health`) must answer 2xx when the app is ready; until then no
   database once.
 - **Images:** `next/image` optimizes on the server (with sharp); the optimized images count towards the app's memory and
   temporary storage.
-- **ISR with more than one instance:** the default cache is per instance. With `replicas > 1` (on Business the default
-  is 2) use a shared cache (a Valkey service and a cache handler), or set `replicas = 1`.
+- **ISR with more than one instance:** the default cache is per instance. With `replicas > 1` use a shared cache (a Valkey service and a cache handler), or set `replicas = 1`.
 - **Migrations:** put them in `predeploy` (`npm run db:migrate` with Drizzle, `npx prisma migrate deploy` with Prisma):
   they run once per deployment, with the new image, before traffic switches; if they fail, the old version keeps
   serving.

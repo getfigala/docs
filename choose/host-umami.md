@@ -1,6 +1,6 @@
 ---
 description: Run your own Umami web analytics on servers in the EU: what it needs, what it costs next to Umami Cloud and PikaPods, the configuration that deploys it on Figala, and what the free plan does with it.
-updated: 2026-12-24
+updated: 2026-12-26
 nav: Host Umami
 ---
 
@@ -29,7 +29,7 @@ It needs no volume and no email service.
 
 ## What it costs
 
-A month, without VAT, for one Umami and its database:
+A month, net, for one Umami and its database:
 
 | Where | Price | What to know |
 |---|---|---|

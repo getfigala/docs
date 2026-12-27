@@ -1,6 +1,6 @@
 ---
 description: Deploy a Flask app with PostgreSQL on servers in the EU: the tested figala.toml with gunicorn, a migration command before each release, proxy headers, limits and what to do when it fails.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Deploy Flask on Figala
@@ -9,7 +9,7 @@ Figala runs your Flask app with gunicorn on servers in the EU, with a managed Po
 email. This guide was checked with Flask 3.1, gunicorn 27 and psycopg 3.3 on Python 3.13 on 2026-12-24.
 
 The free plan runs one app with its own PostgreSQL without a card; the app sleeps after 15 minutes without requests and wakes on
-the next one. Pro is €12 a month per project without VAT: no sleep, a custom domain, restore to any second of the last 14 days
+the next one. Pro is €12 a month per project: no sleep, a custom domain, restore to any second of the last 14 days
 ([pricing](https://figala.dev/pricing.md)).
 
 ## Deploy

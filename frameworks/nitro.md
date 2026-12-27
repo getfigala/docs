@@ -1,6 +1,6 @@
 ---
 description: Deploy a Nitro server on Figala: the tested figala.toml, a database, variables, limits and what to do when it fails.
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 
 # Deploy Nitro on Figala
@@ -48,7 +48,7 @@ The health check (`health`) must answer 2xx when the app is ready; until then no
   must last, use the project's database (`DATABASE_URL`), file storage (`[buckets.<name>]` in `figala.toml`, the `S3_*`
   variables), or a Valkey service.
 - **Scheduled tasks:** prefer a Figala cron service (`type = "cron"`, `schedule`, `command`) over Nitro's in-process
-  scheduler when more than one instance runs (on Business a web service runs 2 by default).
+  scheduler when more than one instance runs.
 
 ## Environment variables
 

@@ -1,6 +1,6 @@
 ---
 description: Thirteen app hosting platforms that run in Europe, compared by the company behind them, the owner of the servers, Postgres backups, background jobs and the entry price with a database.
-updated: 2026-12-23
+updated: 2026-12-26
 nav: European app hosting
 ---
 
@@ -36,7 +36,7 @@ under [Sources](sources.md#european-app-hosting). "Not documented" means that we
 ## Database, jobs, email and price
 
 The price is one app that never sleeps with 512 MB to 1 GB of memory and the smallest managed Postgres that is not a free
-test database, a month, without VAT. Except for Figala, Pethost and the one-price rows it is our own sum of the listed prices.
+test database, a month, net. Except for Figala, Pethost and the one-price rows it is our own sum of the listed prices.
 
 | Platform | Postgres backups | Worker and cron | Email from the app | App and Postgres |
 |---|---|---|---|---|
@@ -77,7 +77,7 @@ For your GDPR records you need the data processing agreement and the list of sub
   Cloudflare stands in front of the apps and stores the backups.
 - **A certified French public-sector environment:** Scalingo has a SecNumCloud region on request.
 - **The lowest price for one small app:** Hostim.dev or Nodion.
-- **Many small projects for one price:** Pethost, a Sliplane server, or Figala's Studio and Agency plans.
+- **Many small projects for one price:** Pethost, a Sliplane server, or Figala Business (29 € for three projects).
 - **A fixed price with database, restore, email and domain in it, operated by your AI agent:** Figala.
 - **Several regions, or a region outside Europe:** Clever Cloud, Northflank or Upsun.
 

@@ -1,6 +1,6 @@
 ---
 description: Which app hosting platforms can send your app's email (sign-in links, receipts), what it costs, and which ones block the SMTP ports 25, 465 and 587.
-updated: 2026-12-23
+updated: 2026-12-26
 nav: Hosting that sends email
 ---
 
@@ -18,7 +18,7 @@ newsletter service on every platform.
 
 | Platform | Email from the app | Price |
 |---|---|---|
-| **Figala** | in every plan, over SMTP, from your own domain on the paid ones | 200 messages a month on Free, 2,500 on Pro, 5,000 on Business |
+| **Figala** | in every plan, over SMTP, from your own domain on the paid ones | 200 messages a month on Free, 2,500 on Pro, 7,500 on Business |
 | **Upsun** | in the plan, a relay through SendGrid; no delivery guarantee | included |
 | **Nodion** | its own SMTP relay | 0.00025 € a delivered message |
 | **Scaleway** | its own service, a separate product | 300 messages free, then 0.25 € per 1,000 |

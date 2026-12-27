@@ -5,7 +5,7 @@ description: Every command and option of the figala CLI, with the exit codes and
 
 # CLI reference
 
-The `figala` command, version 0.3.0. It is the same for people and for AI agents: with `--json` (the default
+The `figala` command, version 0.4.0. It is the same for people and for AI agents: with `--json` (the default
 when an agent runs it) the result is JSON on stdout, messages go to stderr, and it never prompts without a person at a
 terminal. `figala help --json` prints this page as JSON.
 
@@ -115,15 +115,19 @@ figala services [list | delete <name> --yes | deleted | restore <name>] [--env <
 
 ## figala buckets
 
-File storage: list, delete (asks first, permanent); create it in figala.toml.
+File storage: list it, browse, download and upload files, delete one (asks first, permanent); create it in figala.toml.
 
 ```text
-figala buckets [list | delete <name> --yes]
+figala buckets [list | files <name> [<folder>] | get <name> <key> | put <name> <file> [<key>] | delete <name> --yes]
 ```
 
 | Option | Description |
 |---|---|
 | `--project <value>` | project slug or id (default: the linked one) |
+| `--out <value>` | get: the file to write (default: the key's last part) |
+| `--link` | get: only a download link, open for 15 minutes |
+| `--force` | get: overwrite the file |
+| `--cursor <value>` | files: next_cursor of the page before |
 
 ## figala init
 
@@ -164,14 +168,14 @@ figala status [--project <p>]
 Upload the folder, build and deploy it; waits until it is live (works without an account).
 
 ```text
-figala deploy [<folder>] [--project <p>] [--service <s>] [--env <environment>] [--plan free|pro|business] [--no-wait] [--timeout <s>]
+figala deploy [<folder>] [--project <p>] [--service <s>] [--env <environment>] [--plan free|pro] [--no-wait] [--timeout <s>]
 ```
 
 | Option | Description |
 |---|---|
 | `--project <value>` | project slug or id (created when missing) |
 | `--service <value>` | service name (default: the primary one) |
-| `--plan <value>` | plan of a new project (default free; pool in a Studio or Agency organization) |
+| `--plan <value>` | plan of a new project (default free; pool in an organization on the Business plan) |
 | `--env <value>` | the environment (default production; for example pr-12) |
 | `--no-wait` | return once the deployment is queued |
 | `--timeout <value>` | seconds to wait (default 900) |
@@ -443,6 +447,207 @@ figala previews [list | approve <pr> | sleep <pr> | wake <pr> | protect [<pr>] n
 |---|---|
 | `--project <value>` | project slug or id (default: the linked one) |
 | `--stdin` | protect password: read the password from stdin |
+
+## figala agency
+
+Figala for Agencies: register, what needs doing, settings, your own site, revenue, tasks, reports, lead forms, files, export.
+
+```text
+figala agency [overview | register <name> | settings | own-site [<project> | none] | logo <image | none> | revenue | timeline | connections | disconnect <organization> | tasks [add <client> <title> | edit <id> | delete <id>] | reports [create | edit | send] | forms [add | edit | delete] | files [upload <file> | get <id> | delete <id>] | export]
+```
+
+| Option | Description |
+|---|---|
+| `--email <value>` | the email address |
+| `--website <value>` | the website |
+| `--country <value>` | two-letter country code |
+| `--legal-name <value>` | the legal name in documents |
+| `--address <value>` | the postal address in documents |
+| `--tax-id <value>` | tax or VAT number in documents |
+| `--name <value>` | settings, forms: the name |
+| `--signer <value>` | settings: who signs for the agency |
+| `--signer-title <value>` | settings: the signer's position |
+| `--auto-reports <value>` | settings: on or off, the monthly reports go out without approval |
+| `--client <value>` | the client's name, email or id |
+| `--project <value>` | project slug or id (default: the linked one) |
+| `--status <value>` | tasks: open, in_progress, done or declined; reports: draft, approved or skipped |
+| `--title <value>` | tasks, forms: the title |
+| `--body <value>` | tasks: details |
+| `--reply <value>` | tasks: the answer the client reads |
+| `--due <value>` | tasks: the deadline (YYYY-MM-DD) |
+| `--visible <value>` | tasks: yes or no, the client sees it in the room |
+| `--request` | tasks add: the client asked for it |
+| `--all` | tasks: the finished ones too |
+| `--month <value>` | reports: the month (YYYY-MM; default: the last one) |
+| `--note <value>` | reports edit: your sentence at the top |
+| `--intro <value>` | forms: the text under the title |
+| `--button <value>` | forms: the button |
+| `--thanks <value>` | forms: the message after sending |
+| `--field <value>` | forms: phone\|company\|website\|budget=off\|optional\|required (repeatable) |
+| `--enable` | forms edit: open the form |
+| `--disable` | forms edit: close the form |
+| `--limit <value>` | timeline: how many |
+| `--cursor <value>` | timeline: next_cursor of the page before |
+| `--out <value>` | export, files get: the file to write |
+| `--force` | overwrite the file |
+
+## figala clients
+
+Agencies: the clients, their client rooms and their projects.
+
+```text
+figala clients [list | show <client> | add <name> | edit <client> | note <client> <text> | room <client> [--new | --open | --close] | delete <client> | restore <client> | projects [<project>] | new-project <client> <name> | assign <client> <project> | set-project <project> | unassign <project>]
+```
+
+| Option | Description |
+|---|---|
+| `--email <value>` | the email address |
+| `--website <value>` | the website |
+| `--country <value>` | two-letter country code |
+| `--legal-name <value>` | the legal name in documents |
+| `--address <value>` | the postal address in documents |
+| `--tax-id <value>` | tax or VAT number in documents |
+| `--name <value>` | edit: the client's name |
+| `--contact <value>` | the person |
+| `--phone <value>` | phone |
+| `--stage <value>` | new, talking, proposal, contract, client or lost |
+| `--lost-reason <value>` | with --stage lost: why |
+| `--value <value>` | expected one-time value, net (1200) |
+| `--monthly <value>` | expected monthly value, net (49.90) |
+| `--currency <value>` | default EUR |
+| `--next-step <value>` | what comes next |
+| `--next-step-on <value>` | when (YYYY-MM-DD) |
+| `--query <value>` (`-q`) | list: part of the name, the contact or the email |
+| `--deleted` | list: the deleted ones |
+| `--new` | room: a new link, the old one stops working |
+| `--open` | room: open it |
+| `--close` | room: close it |
+| `--client <value>` | the client's name, email or id |
+| `--slug <value>` | new-project: <slug>.figala.app (default: from the name) |
+| `--due <value>` | the project's deadline (YYYY-MM-DD) |
+| `--phase <value>` | projects: filter; set-project: building, review or approved |
+| `--in-client-organization` | new-project: in the connected client's own organization |
+
+## figala share
+
+Agencies: name what is live as a version for the client, put an earlier one live, answer the comments.
+
+```text
+figala share "<name of the version>" [--note <text>] | list | present <number> | comments [--all] | comment <text> [--page /about] | reply <comment id> <text> | resolve <comment id> | reopen <comment id>
+```
+
+| Option | Description |
+|---|---|
+| `--project <value>` | project slug or id (default: the linked one) |
+| `--note <value>` | what changed; the client reads it |
+| `--all` | comments: the resolved ones too |
+| `--page <value>` | comment: the page it is about |
+| `--version <value>` | comment, reply: the version's number |
+
+## figala launch
+
+Agencies: the checklist before the launch, and the invitation that hands the project over to the client (asks first).
+
+```text
+figala launch [check | send [--email <address>] [--message <text>] [--link-only] | cancel] [--project <p>]
+```
+
+| Option | Description |
+|---|---|
+| `--project <value>` | project slug or id (default: the linked one) |
+| `--email <value>` | send: who takes it over (default: the client's address) |
+| `--message <value>` | send: a short message in the email |
+| `--link-only` | send: no email, only the link |
+
+## figala documents
+
+Agencies: proposals and contracts from templates, sent for signature (asks first), with their PDF.
+
+```text
+figala documents [list | show <document> | templates [show <template> | save <name> --file <text.md> | delete <template>] | create --client <client> (--template <name> | --file <text.md> | --pdf <file.pdf>) | edit <document> | send <document> | remind <document> | void <document> | duplicate <document> | delete <document> | pdf <document> [--out <file>]]
+```
+
+| Option | Description |
+|---|---|
+| `--client <value>` | the client's name, email or id |
+| `--project <value>` | the client's project it is about |
+| `--template <value>` | create: the template's name or id |
+| `--file <value>` | the text, a Markdown file |
+| `--pdf <value>` | a PDF instead of a text |
+| `--kind <value>` | proposal, contract or other |
+| `--status <value>` | list: draft, sent, viewed, signed, accepted, declined, expired, void or open |
+| `--title <value>` | the title |
+| `--item <value>` | "Website=4500", "Care plan=120/month", "Page=300 x 4" (net; repeatable, replaces the items) |
+| `--currency <value>` | default EUR |
+| `--valid-until <value>` | the last day to sign (YYYY-MM-DD) |
+| `--ends-on <value>` | when the contract ends (YYYY-MM-DD) |
+| `--message <value>` | a short message in the email |
+| `--signer <value>` | "Name <address>" (repeatable; default: the client's contact) |
+| `--agency-signs` | the agency signs too |
+| `--client-only` | only the client signs |
+| `--link-only` | send: no email, only the link |
+| `--out <value>` | pdf: the file to write |
+| `--force` | pdf: overwrite the file |
+
+## figala config
+
+The project's live settings as figala.toml, or change them from a file (secret values are never in it).
+
+```text
+figala config [show | apply [<file>] [--dry-run]] [--project <p>]
+```
+
+| Option | Description |
+|---|---|
+| `--project <value>` | project slug or id (default: the linked one) |
+| `--dry-run` | apply: only say what would change |
+
+## figala transfer
+
+Hand the project over to another organization or person (asks first): they get an email, and after they accept it is theirs, without downtime.
+
+```text
+figala transfer <organization|email> [--note <text>] --yes | figala transfer list | figala transfer cancel <id>
+```
+
+| Option | Description |
+|---|---|
+| `--project <value>` | project slug or id (default: the linked one) |
+| `--note <value>` | a short message in the email |
+
+## figala notifications
+
+Who hears about what: the channels (Slack, Discord, Telegram, email) and which event goes where.
+
+```text
+figala notifications [list | connect slack|discord --stdin | connect telegram [--group] | test <id> | remove <id> | on|off <event> --channel <id|email>]
+```
+
+| Option | Description |
+|---|---|
+| `--channel <value>` | on, off: a channel's id, its kind if there is one of it, or email |
+| `--stdin` | connect: the webhook address from stdin |
+| `--group` | connect telegram: a group instead of a private chat |
+
+## figala members
+
+Who is in the organization with which role, and the open invitations (changing them: in the dashboard).
+
+```text
+figala members
+```
+
+## figala pause
+
+Pause a free project (asks first): the app and its database stop, the data stays, and one of the three free places is open again.
+
+```text
+figala pause [--project <p>] --yes
+```
+
+| Option | Description |
+|---|---|
+| `--project <value>` | project slug or id (default: the linked one) |
 
 ## figala resume
 

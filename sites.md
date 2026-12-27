@@ -1,6 +1,6 @@
 ---
 description: Figala Sites is WordPress that your AI agent builds and runs: starting a site, the WordPress tool, plugins, the edge cache, email, backups and undo, and the limits.
-updated: 2026-11-20
+updated: 2026-12-26
 nav: Figala Sites (WordPress)
 ---
 
@@ -10,7 +10,7 @@ Figala Sites is WordPress that your AI agent builds and runs for you. You descri
 WordPress, picks a theme, creates the pages and the menu, adds the plugins, and keeps it running, through the Figala MCP
 server. Before every change it makes a backup, and one request undoes the change.
 
-It is your own WordPress installation, on the Pro plan or a Studio or Agency pool. Updating WordPress, the themes and the
+It is your own WordPress installation, on the Pro or the Business plan. Updating WordPress, the themes and the
 plugins is yours; minor WordPress releases and plugin and theme updates install automatically.
 
 ## Start a site

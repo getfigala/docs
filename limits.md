@@ -1,12 +1,13 @@
 ---
 description: Every limit of Figala in one place, honestly: the edge, the sandbox, builds, memory, databases, logs, email, names, and what Figala does not do.
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Limits
 
-What Figala cannot do, and the numbers your app has to fit. The limits that grow with the plan are on the
-[pricing page](https://figala.dev/pricing.md); this page lists the ones that hold everywhere, and what to do about each.
+What Figala cannot do, and the numbers your app has to fit. The limits that grow with the plan, and the net
+prices, are on the [pricing page](https://figala.dev/pricing.md); the checkout adds the local tax. This page lists the limits that hold
+everywhere, and what to do about each.
 
 ## Requests (the edge)
 
@@ -46,17 +47,17 @@ The dependency cache makes the next build faster; the first build of a project i
 ## Services
 
 - **Memory** is shared by the services of a project, counted as size × instances, within the plan (free 512 MB, Pro
-  1 GB, Business 4 GB, for example two instances of 2 GB). A service takes `256mb`, `512mb`, `1gb`, `2gb` or `4gb` (`size` in `figala.toml`).
-- **0-10 instances** per service (`replicas`). Without it, the plan decides: on Business, in the production environment,
-  a web, static or image service without a volume runs **2 instances on separate machines**; everything else runs 1
-  (previews, workers, crons, services with a volume, every other plan). `replicas = 1` runs one. A service with a volume
-  has one instance, and a new version replaces it with a short stop.
+  1 GB). On Business the projects of the organization share 4.5 GB, databases included. A service takes `256mb`, `512mb`, `1gb`, `2gb` or `4gb` (`size` in `figala.toml`).
+- **0-10 instances** per service (`replicas`); without it, one. More instances share the plan's memory and run on separate
+  machines. A service with a volume has one instance, and a new version replaces it with a short stop.
 - **Cron** schedules are five fields, in UTC.
 - **One-off jobs**: at most three at a time per project, each at most an hour.
 - **One region**: Nuremberg, Germany. There is no second region and no edge function.
 
 ## Data
 
+- **Projects on Business:** 3 are in the plan; each further project is €9 a month and adds its share of the limits. On Pro
+  each project has its own plan.
 - **One database per environment** (Postgres; MariaDB and Valkey from the Pro plan). Point-in-time restore is
   Postgres only; MariaDB restores the last daily dump, Valkey the last hourly snapshot.
 - **Preview databases** start empty and are not backed up.
@@ -76,11 +77,15 @@ most, and a monthly number with the plan. [App email](email.md#limits).
 - Names like `www`, `api`, `app`, `admin`, `status`, `mail`, `docs` are reserved; so is every service name that starts
   with `pg-`.
 
+## Agencies
+
+The workspace of [Figala for Agencies](agencies.md#limits) has its own limits: client projects in the making, emails to clients a day,
+files.
+
 ## Support
 
 E-mail support goes to `support@figala.dev`, from the address of your Figala account (that is how the plan is
-recognised). Pro, Studio and Agency get a reply within 1 business day, Business within 4 business hours and first in the
-queue. Business hours are Monday to Friday, 9:00-17:00 Hungarian time (Europe/Budapest), except Hungarian public holidays;
+recognised). Pro and Business get a reply within 1 business day. Business hours are Monday to Friday, 9:00-17:00 Hungarian time (Europe/Budapest), except Hungarian public holidays;
 one business day is 8 business hours. The free plan has no e-mail support: the docs and the failure explanation help
 (`figala deploy` prints it when a deployment fails; with MCP, `explain_failure`). Paid expert help is in the dashboard, next to a failed deployment.
 

@@ -1,6 +1,6 @@
 ---
 description: Move a site or app from Netlify to Figala: netlify.toml, Netlify Functions and Forms, environment variables, scheduled functions, the database, the domain, and what is different.
-updated: 2026-12-24
+updated: 2026-12-26
 nav: From Netlify
 ---
 
@@ -125,7 +125,7 @@ Keep the old app for a few days. To go back, point the record at the old address
 
 - **A server, not functions:** WebSockets work, memory stays between requests, and a request is not cut at a function's time limit; the
   first byte has to arrive within 125 seconds.
-- **A fixed price, no credits.** Netlify counts bandwidth, compute and requests in credits. On Figala Pro is €12 a month without VAT per project, with
+- **A fixed price, no credits.** Netlify counts bandwidth, compute and requests in credits. On Figala Pro is €12 a month per project, with
   the database, 2,500 emails and 500 GB of traffic in it, and no overage fee ([pricing](https://figala.dev/pricing.md)).
 - **If you have only a static site**, Netlify's free plan may be all you need: it stops at 300 credits a month and serves from a global network.
   Figala serves static files from Nuremberg through Cloudflare's edge.

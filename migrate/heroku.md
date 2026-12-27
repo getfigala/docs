@@ -1,6 +1,6 @@
 ---
 description: Move a Heroku app to Figala step by step: the Procfile as figala.toml, config vars, Heroku Postgres with a row-count check, Scheduler jobs, the domain, and what is different.
-updated: 2026-12-24
+updated: 2026-12-26
 nav: From Heroku
 ---
 
@@ -132,7 +132,7 @@ Keep the old app for a few days. To go back, point the record at the old address
 
 ## What is different
 
-- **The price is fixed per project.** Pro is €12 a month without VAT for up to 3 services in 1 GB of memory, with the database
+- **The price is fixed per project.** Pro is €12 a month for up to 3 services in 1 GB of memory, with the database
   in it. [Figala vs Heroku](https://figala.dev/compare/heroku) counts three workloads line by line, also where Heroku is cheaper.
 - **The free plan** runs one web service, one cron job and a Postgres database without a card; the app sleeps after 15 minutes
   without requests.

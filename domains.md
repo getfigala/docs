@@ -1,6 +1,6 @@
 ---
 description: Connect your own domain to a Figala app: the DNS records, setting them at your DNS provider, the apex domain, moving a live domain without downtime, and the steps per DNS provider (Cloudflare, INWX, Rackhost and others).
-updated: 2026-12-24
+updated: 2026-12-26
 nav: Custom domains
 ---
 
@@ -118,7 +118,7 @@ the record landed on the right name.
 
 ## Limits
 
-- Custom domains come with a paid plan: Pro 1 (more with the +1 domain add-on), Business 5; the free plan has none,
+- Custom domains come with a paid plan: one per project on Pro and Business (more with the +1 domain add-on); the free plan has none,
   its app lives at `<name>.figala.app`. A domain counts with its `www` and its other subdomains as one.
 - A domain belongs to one project. After removal it is held for 30 days for your organization, so that nobody else can
   claim it in the meantime.

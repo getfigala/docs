@@ -1,6 +1,6 @@
 ---
 description: Connect Claude Code, Codex, Cursor, VS Code, GitHub Copilot, claude.ai or any other agent to Figala, with the MCP server, the CLI or the plugin.
-updated: 2026-12-24
+updated: 2026-12-26
 nav: Connect your agent
 ---
 
@@ -136,6 +136,9 @@ An agent does almost everything itself. Four steps are links it gives you:
 - **connecting GitHub** (`github_connect_url`): installing the Figala Deploy GitHub App on the repository;
 - **claiming an app** deployed before sign-in (`claim_url`);
 - **the DNS records** of your own domain, at your DNS provider.
+
+An agency's agent has more tools, for clients, documents and launches, and never writes to a client without your confirmation:
+[Figala for Agencies](agencies.md#with-your-agent).
 
 Deleting a project and changing the plan are in the dashboard or the CLI, never in an MCP tool. Destructive steps
 (rollback, scaling to 0) ask you first.

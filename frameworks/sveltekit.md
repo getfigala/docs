@@ -1,6 +1,6 @@
 ---
 description: Deploy a SvelteKit app with server rendering on servers in the EU: adapter-node, the tested figala.toml, form actions behind the proxy, a PostgreSQL database, limits and what to do when it fails.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Deploy SvelteKit on Figala
@@ -9,7 +9,7 @@ Figala runs your SvelteKit app as a Node server in the EU, with an optional Post
 This guide was checked with SvelteKit 3.3 and adapter-node 6 on Node 24 on 2026-11-19.
 
 The free plan runs one app with its own PostgreSQL without a card; the app sleeps after 15 minutes without requests and wakes on
-the next one. Pro is €12 a month per project without VAT: no sleep, a custom domain, restore to any second of the last 14 days
+the next one. Pro is €12 a month per project: no sleep, a custom domain, restore to any second of the last 14 days
 ([pricing](https://figala.dev/pricing.md)).
 
 ## Deploy

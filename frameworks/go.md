@@ -1,6 +1,6 @@
 ---
 description: Deploy a Go web service with PostgreSQL on servers in the EU: no Dockerfile needed, the tested figala.toml, migrations with the same binary, limits and what to do when it fails.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Deploy a Go app on Figala
@@ -10,7 +10,7 @@ custom domains and email. This guide was checked with Go 1.27, `net/http` and pg
 Fiber apps start the same way.
 
 The free plan runs one app with its own PostgreSQL without a card; the app sleeps after 15 minutes without requests and wakes on
-the next one. Pro is €12 a month per project without VAT: no sleep, a custom domain, restore to any second of the last 14 days
+the next one. Pro is €12 a month per project: no sleep, a custom domain, restore to any second of the last 14 days
 ([pricing](https://figala.dev/pricing.md)).
 
 ## Deploy

@@ -1,6 +1,6 @@
 ---
 description: Host an app made with Lovable yourself: what Lovable lets you take with you, what changes with the older React and Vite apps and the newer TanStack Start apps, and what happens to Supabase.
-updated: 2026-12-23
+updated: 2026-12-26
 nav: Host a Lovable app
 ---
 
@@ -48,7 +48,7 @@ product. Move the data if the tables are what you need, or if everything has to 
 | | Price a month |
 |---|---|
 | **Figala** Free | 0 €: the app and a Postgres with daily backups at `<name>.figala.app`; it sleeps when nobody visits it |
-| **Figala** Pro | 12 € without VAT: your own domain, always awake, Postgres with restore to any second of 14 days, email from the app |
+| **Figala** Pro | 12 €: your own domain, always awake, Postgres with restore to any second of 14 days, email from the app |
 | **A static host** for an older app | often free; the backend is separate |
 
 ## Let an agent move it

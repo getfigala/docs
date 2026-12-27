@@ -62,7 +62,7 @@ One table per service; the name is 1-20 characters `[a-z0-9-]`, starts with a le
 | `health` | string | health check path (starts with /); without it, a TCP check on the port |
 | `predeploy` | string | pre-deploy command (migration): runs once before the switch; on failure the old version stays |
 | `size` | `256mb`, `512mb`, `1gb`, `2gb`, `4gb` | memory; the apps of the project together within the plan limit |
-| `replicas` | integer | instances (0 stops the service); without it, the plan's default: 2 for a web, static or image service without a volume in a Business project's production environment, on separate machines, otherwise 1 (0-10) |
+| `replicas` | integer | instances (0 stops the service); without it, one; more instances share the memory and CPU of the plan and run on separate machines (0-10) |
 | `schedule` | string | cron: schedule (UTC, five fields) |
 | `domains` | list of string or table | custom domains: the hostname, or a table with the apex domain mode |
 | `volume` | table | persistent volume: { path = "/data", size = "1gb" }; on web, worker and image types, one instance, replaced with a stop |

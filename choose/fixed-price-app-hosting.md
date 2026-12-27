@@ -1,6 +1,6 @@
 ---
 description: App hosting with a fixed monthly price instead of usage-based billing: what is in the price, what happens above the limit, and which "fixed" prices still have a traffic fee.
-updated: 2026-12-23
+updated: 2026-12-26
 nav: Fixed-price app hosting
 ---
 
@@ -12,14 +12,14 @@ Railway, Vercel, Fly.io, Northflank and Upsun bill what you use. With a fixed pr
 the limit?
 
 This page is written by Figala. The facts about the others come from their own pages, read on 23 December 2026 and listed
-under [Sources](sources.md#fixed-price-app-hosting). Prices are a month, without VAT.
+under [Sources](sources.md#fixed-price-app-hosting). Prices are net, a month.
 
 ## Prices that do not grow
 
 | Platform | Price | What you get | Database | At the limit |
 |---|---|---|---|---|
 | **Figala** Pro | 12 € a project | up to 3 services in 1 GB of memory and 2 vCPU, a custom domain, 2,500 emails, 25 GB of files, 500 GB of traffic | Postgres, MariaDB or Valkey included, Postgres with restore to any minute of 14 days | the app slows down or restarts; you get a notice at 80%; no overage fee |
-| **Figala** Studio | 39 € | the same for several projects from one pool, 4 with a custom domain | included | the same |
+| **Figala** Business | 29 € for three projects | 4.5 GB of memory and 6 vCPU shared by the projects, a custom domain for each, 7,500 emails, 75 GB of files, 1.5 TB of traffic; one more project is 9 € | included, from the shared memory | the same |
 | **Pethost** Starter | 9.99 € | a machine with 2 vCPU, 3 GB of memory and 30 GB of disk, for any number of projects that fit | on the same machine | above a daily average of 100 Mbit/s the machine is slowed to 100 Mbit/s; no extra bill |
 | **Sliplane** Starter server | 9 € | 1 vCPU, 1 GB of memory, 20 GB of disk, any number of services | your own container; managed Postgres from 19 € | no hard cap on traffic; under 1 TB is "clearly fine", lasting excess is discussed with you |
 | **Hostim.dev** | from 2.50 € an app | 1 vCPU, 1 GB of memory | Postgres with 256 MB for 0 €, 1 GB for 1 € | traffic is not metered; the terms allow suspension for excessive use, without a number |
@@ -70,10 +70,9 @@ it the app shows a notice page until the end of the month.
 
 ### Is the price per app or per account?
 
-On Free, Pro and Business it is per project: web, worker, cron job, database, files and email together. Studio and Agency are
-one price for the whole organization.
+On Free and Pro it is per project: web, worker, cron job, database, files and email together. Business is one price for the
+organization with three projects.
 
-### Is VAT included?
+### Do the prices include tax?
 
-No. All prices on this page are net. A company in the EU with a valid VAT number pays the net price on Figala; for a
-private person the checkout shows the total with VAT before the order.
+No. All prices on this page are net. Figala's checkout adds the local tax and shows the total before the order.

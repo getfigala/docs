@@ -33,7 +33,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 
 | Method | Path | What it does |
 |---|---|---|
-| `GET` | `/v1/projects` | The projects of the organization |
+| `GET` | `/v1/projects` | The projects of the organization. For an agency, include=clients adds the projects in the organizations of its connected clients, each with organization and client |
 | `POST` | `/v1/projects` | Create a project; its namespace in the cluster is ready within seconds. The default plan is free (no card, at <name>.figala.app). A paid plan needs a live subscription: without one the project is created on the free plan, payment_required is true and checkout_url moves it to the requested plan |
 | `POST` | `/v1/projects/{id}/transfer` | Offer the project to another organization (to: its slug) or to an email address (the owner of the client; no account needed yet): the receiver gets an email with accept_url; valid for 14 days, one open offer per project. After acceptance the project moves without downtime and from then on the receiver pays; the GitHub connection is cut (it used the giver's installation). Owner or admin |
 | `GET` | `/v1/projects/{id}` | Overview of the project in one call: its data, environments, services with their URLs, the live and the last deployment of each (with failure.code on failure) |
@@ -85,17 +85,20 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `GET` | `/v1/orgs/{id}/transfers` | Incoming and outgoing project transfers of the organization (the latest 50); incoming also includes offers to the signed-in user's verified email that have no organization yet |
 | `GET` | `/v1/orgs/{id}/variables` | The variables of a scope; secret values do not come out (null). Scope: organization < project < environment < service, the narrower wins |
 | `PUT` | `/v1/orgs/{id}/variables` | Set variables with merging (null deletes, keys not listed stay). References: ${{<service>.<KEY>}}, ${{<service>.PUBLIC_URL}}, ${{<service>.PRIVATE_URL}}; resolved at deployment. requires says what is needed for the change to take effect |
-| `GET` | `/v1/orgs/{id}/branding` | The client view of an Agency organization (white label): the display name and the logo that members with the viewer role see in the dashboard header instead of Figala's. available is false outside the Agency plan |
-| `PUT` | `/v1/orgs/{id}/branding` | Set the display name of the client view (1-60 characters; null removes it). Owner or admin; Agency plan only |
+| `GET` | `/v1/orgs/{id}/branding` | The client view of an agency (white label): the display name and the logo that members with the viewer role see in the dashboard header instead of Figala's. available is false if the organization is not an agency |
+| `PUT` | `/v1/orgs/{id}/branding` | Set the display name of the client view (1-60 characters; null removes it). Owner or admin; agencies only |
 | `DELETE` | `/v1/orgs/{id}/branding` | Remove the client view (the name and the logo). Owner or admin |
 | `GET` | `/v1/orgs/{id}/branding/logo` | The logo of the client view, as the stored image (image/png or image/webp) |
-| `PUT` | `/v1/orgs/{id}/branding/logo` | Upload the logo of the client view: the raw file as the body, PNG or WebP (SVG is not accepted), at most 256 KB, 16-4096 pixels on each side; the type and size are read from the file. Owner or admin; Agency plan only |
+| `PUT` | `/v1/orgs/{id}/branding/logo` | Upload the logo of the client view: the raw file as the body, PNG or WebP (SVG is not accepted), at most 256 KB, 16-4096 pixels on each side; the type and size are read from the file. Owner or admin; agencies only |
 | `DELETE` | `/v1/orgs/{id}/branding/logo` | Remove the logo of the client view (the name stays). Owner or admin |
 | `GET` | `/v1/orgs/{id}/members` | The members of the organization with role, two-step sign-in and last activity, and the pending invitations. Every member can read it |
 | `POST` | `/v1/orgs/{id}/members` | Invite by email (owner, admin; signed in). The invitee opens the link of the email (/meghivo/{id}), signs in with that address and accepts; the member limit of the plan applies at acceptance. Only an owner can invite an owner |
 | `GET` | `/v1/orgs/{id}` | The organization: name, kind, your role, whether two-step sign-in is required, and how many members have it on |
 | `PATCH` | `/v1/orgs/{id}` | Rename the organization, or require two-step sign-in from every member (owner, admin; signed in). You need it on yourself first; members without it get 403 auth.two_factor_required until they turn it on |
 | `GET` | `/v1/orgs/{id}/notifications` | The notification channels (without their secret destination), how many owners and admins get e-mail, the dashboard rows, and for every event type the channels that get it (the rule, or the default). Every member can read it |
+| `GET` | `/v1/orgs/{id}/notifications/inbox` | The latest events of the organization, newest first, with the same sentences that went out by e-mail, Slack or webhook: what happened, in which project, and the dashboard page where you can act on it |
+| `GET` | `/v1/orgs/{id}/deployments` | The latest deployments of every project in the organization, newest first (previews included), with the project, the service, the environment and the commit; and `days`: how many went live and how many failed per day (UTC) |
+| `GET` | `/v1/orgs/{id}/traffic` | The requests of the last 24 hours per project (production only), with the server errors (5xx) and an hourly breakdown, oldest first |
 | `PATCH` | `/v1/orgs/{id}/alert-rules` | Turn one channel on or off for a group of events (owner, admin). E-mail cannot be turned off for billing.payment_failed, security.scan_findings and the free project events (project.paused, project.deletion_warning, project.deleted) |
 | `GET` | `/v1/orgs/{id}/notification-channels` | The notification channels of the organization (webhook, Slack, Discord, Telegram); the destination is never returned |
 | `POST` | `/v1/orgs/{id}/notification-channels` | Connect Slack or Discord with the incoming webhook URL (live at once, a test message follows), or Telegram: the response has a one-time link to the Figala bot, valid for 30 minutes (owner, admin). At most 10 channels per organization |
@@ -105,34 +108,37 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `DELETE` | `/v1/orgs/{id}/members/{mid}` | Remove a member (owner, admin; signed in). The last owner cannot be removed |
 | `DELETE` | `/v1/orgs/{id}/invitations/{iid}` | Cancel a pending invitation (owner, admin; signed in) |
 | `GET` | `/v1/orgs/{id}/integrations` | The GitHub App installations of the organization (account, suspension, since when, the link to manage it on GitHub), the repositories connected to projects, and the link that connects a new installation |
-| `GET` | `/v1/orgs/{id}/usage` | The limits of this month (UTC) per project, or once for the shared limit of a pooled plan: build minutes, served traffic, log ingestion and app e-mail, with use and limit (no extra charge; a notice at 80%); for a free project also database_bytes against its 500 MB. With free projects, free adds the account's awake hours (750 a month), its active free projects (3) and the paused ones |
-| `GET` | `/v1/orgs/{id}/subscription` | Billing of the organization: status, customer type, the contract language (contract_language: English, or the language of a consumer in Germany, Spain, France, Italy, Poland or Romania; the order pages and the confirmation e-mail are in it), the subscription with its items, the ordered plan that has not started yet (pending_start: starts_at, plan, projects; a consumer who did not ask for an immediate start starts after the 14-day withdrawal period), the order whose first payment did not go through (pending_payment: pay_by, plan, projects; pay it with POST /v1/orgs/{id}/payment-method), an unpaid invoice of a running subscription (overdue: since, stops_at, stopped; the apps stop at stops_at and start again once it is paid the same way), the invoices and the contract actions (cancellation, withdrawal) |
+| `GET` | `/v1/orgs/{id}/usage` | The limits of this month (UTC) per project, or once for the shared limit of the Business plan: build minutes, served traffic, log ingestion and app e-mail, with use and limit (no extra charge; a notice at 80%); for a free project also database_bytes against its 500 MB. With free projects, free adds the account's awake hours (750 a month), its active free projects (3) and the paused ones |
+| `GET` | `/v1/orgs/{id}/subscription` | Billing of the organization: status, customer type, the contract language (contract_language: English, or the language of a consumer in Germany, Spain, France, Italy, Poland or Romania; the order pages and the confirmation e-mail are in it), the subscription with its items, the ordered plan that has not started yet (pending_start: starts_at, plan, projects; a consumer who did not ask for an immediate start starts after the 14-day withdrawal period), the order whose first payment did not go through (pending_payment: pay_by, plan, projects; pay it with POST /v1/orgs/{id}/payment-method), what the Business plan would cover today (business: projects, included, extra; the extra projects are billed as business_project add-ons), an unpaid invoice of a running subscription (overdue: since, stops_at, stopped; the apps stop at stops_at and start again once it is paid the same way), the invoices and the contract actions (cancellation, withdrawal). While a switch of the plan waits for the end of the cycle, subscription.items are the running ones with ends_at, and pending_plan.items the ones that follow |
+| `GET` | `/v1/orgs/{id}/invoices/{iid}/pdf` | One invoice of the organization as a PDF (iid: the id in invoices of the subscription; invoices[].pdf says whether the file is there, normally within minutes of the invoice) |
 | `POST` | `/v1/orgs/{id}/subscription/interval` | Switch the running subscription from monthly to annual payment: plans 25% off, add-ons stay monthly; the cycle restarts now, the unused part of the month is credited and the year is invoiced at once (during a consumer's deferred start without an invoice). Owner or billing role, signed in; not with an API token |
-| `GET` | `/v1/orgs/{id}/subscription/plan` | Preview a switch of the running subscription between per-project plans and a pooled plan (plan=studio, agency or per_project; for per_project optionally projects=<id or slug>:<pro\|business\|free>,…): the direction (up: at once with a prorated invoice; down: at the end of the paid cycle; revoke), when it takes effect, the blockers, the shared pool's use and limit under the new plan, the items before and after (extra custom-domain projects of the pool become add-ons), the add-ons that end, and each project's plan afterwards |
-| `POST` | `/v1/orgs/{id}/subscription/plan` | Switch the running subscription: per-project plans to Studio or Agency, and Studio to Agency, at once with a prorated invoice (the projects join the shared pool, project add-ons other than an extra domain end and are credited; a Business project must move to Pro first); Agency to Studio and back to per-project plans at the end of the paid cycle without proration (the projects' plans per `projects`; by default a project with a custom domain is Pro, the others free if they fit). Requesting the current plan revokes a pending change. 409 billing.plan_switch_blocked lists the blockers. Owner or billing role, signed in; not with an API token |
+| `GET` | `/v1/orgs/{id}/subscription/plan` | Preview a switch of the running subscription between per-project plans and the Business plan (plan=business or per_project; for per_project optionally projects=<id or slug>:<pro\|free>,…): the direction (up: at once with a prorated invoice; down: at the end of the paid cycle; revoke), when it takes effect, the blockers, the shared pool's use and limit under the new plan, the items before and after (projects over the 3 of the Business plan become business_project add-ons), the add-ons that end, and each project's plan afterwards |
+| `POST` | `/v1/orgs/{id}/subscription/plan` | Switch the running subscription: per-project plans to Business at once with a prorated invoice (the projects join the shared pool, project add-ons other than an extra domain end and are credited); back to per-project plans at the end of the paid cycle without proration (the projects' plans per `projects`; by default a project with a custom domain is Pro, the others free if they fit). Requesting the current plan revokes a pending change. 409 billing.plan_switch_blocked lists the blockers. Owner or billing role, signed in; not with an API token |
 | `GET` | `/v1/orgs/{id}/billing-details` | Billing details: name, email, address, customer type, VAT ID and whether it is verified, and a short description of the default payment method (null before the first checkout) |
 | `PATCH` | `/v1/orgs/{id}/billing-details` | Change the billing details with the checkout rules: the country only within the same currency, the customer type stays the contract's, a VAT ID only for a business (checked again in VIES when it changes). Owner or billing role |
 | `POST` | `/v1/orgs/{id}/payment-method` | Change the payment method of the running subscription: returns checkout_url (Stripe Checkout, setup mode) for the person to open; afterwards the new method is the default and open invoices that already failed are charged again, the first invoice of an order too (pending_payment in GET /v1/orgs/{id}/subscription). With pay: true the goal is the unpaid invoice: if the bank wants the person to approve the charge, checkout_url is the invoice page at Stripe (bank_approval true, session null); if it is paid already, 200 with paid true and no checkout_url. Owner or billing role |
-| `POST` | `/v1/orgs/{id}/checkout` | The checkout (no trial): the order (plan pro or business for the named free project_id, or studio or agency for the organization), the consumer steps logged (acceptances, request for an immediate start), the Stripe customer with tax id, and the hosted Checkout of the payment method in setup mode; the url of the response is the Checkout. 409 billing.state if the organization already has a subscription (switch a project with PATCH /v1/projects/{id}); 409 billing.first_payment_failed if the first payment of the last order did not go through (POST /v1/orgs/{id}/payment-method) |
+| `POST` | `/v1/orgs/{id}/checkout` | The checkout (no trial): the order (plan pro for the named free project_id, or business for the organization), the consumer steps logged (acceptances, request for an immediate start), the Stripe customer with tax id, and the hosted Checkout of the payment method in setup mode; the url of the response is the Checkout. 409 billing.state if the organization already has a subscription (switch a project with PATCH /v1/projects/{id}); 409 billing.first_payment_failed if the first payment of the last order did not go through (POST /v1/orgs/{id}/payment-method) |
 | `POST` | `/v1/orgs/{id}/checkout/{session}/complete` | Complete the checkout after Checkout: default payment method, the subscription with the order; the project moves to the paid plan once the first payment succeeds (a consumer without an immediate start: after the 14-day withdrawal period, starts_at); the confirmation by email |
 | `POST` | `/v1/orgs/{id}/cancellations` | Cancellation (§312k BGB): one project or the whole subscription, at the end of the paid cycle (a consumer with annual payment: from the next day, the unused part of the annual fee refunded by day within 14 days, effective_at tells which); the confirmation goes to the given address at once. With `switching` for switching providers or leaving (EU Data Act): kind provider, on_premises or erase; the notice period is at most two months (for the annual fee as well), then a 0-30 day transition at the usual fee (none for erase), the fee for the time after the end is refunded with a credit note, the data can be downloaded for 76 days after the end (for erase it is erased right after the end, restorable on request for 7 days); a switched project does not return to the free plan unless stay_free is set; a confirmation e-mail follows the final erasure |
 | `POST` | `/v1/orgs/{id}/cancellations/{cid}/revoke` | Revoke the cancellation of the whole subscription until the end of the cycle (cancelling a project cannot be revoked: the project can be added again) |
 | `POST` | `/v1/orgs/{id}/cancellations/{cid}/transition` | The new end of the switching transition (EU Data Act, Art. 25): it can be shortened to the end of the notice period, extended once, by at most one year; at least one hour before the end |
 | `POST` | `/v1/orgs/{id}/cancellations/{cid}/completed` | The switch is complete (EU Data Act, switching.md 1.7): the contract ends as soon as possible, at the end of the notice period or, if that has passed, in about one hour; the fee for the time after the end is refunded. Without it the switch counts as completed at the end of the transition (we ask by e-mail seven days before) |
 | `POST` | `/v1/orgs/{id}/cancellations/{cid}/not-completed` | The switch has not been completed (EU Data Act, switching.md 1.7): the contract continues at the standard fees until a new switching notice; nothing stops and nothing is erased; at least one hour before the end. Not for leaving with erasure (revoke the cancellation instead) |
-| `GET` | `/v1/orgs/{id}/addons` | The add-ons of the shared pool of a pooled plan (Studio, Agency) |
-| `POST` | `/v1/orgs/{id}/addons` | Add-on for the shared pool of a pooled plan: immediately, prorated |
-| `DELETE` | `/v1/orgs/{id}/addons/{item}` | Cancel an add-on of the pooled plan (?quantity=n): immediately, with a prorated credit |
+| `GET` | `/v1/orgs/{id}/addons` | The add-ons of the shared pool of the Business plan |
+| `POST` | `/v1/orgs/{id}/addons` | Add-on for the shared pool of the Business plan (business_project: one more project with its share of the limits): immediately, prorated |
+| `DELETE` | `/v1/orgs/{id}/addons/{item}` | Cancel an add-on of the Business plan (?quantity=n): immediately, with a prorated credit |
 | `POST` | `/v1/orgs/{id}/withdrawals` | Withdrawal from the contract (Directive 2023/2673, Art. 11a): for an EU consumer, within 14 days of the contract; immediate termination, refund with a credit note, the receipt with the content of the statement and the time of receipt |
 | `GET` | `/v1/orgs/{id}/price-changes` | Announced price changes that concern the organization (Terms 6.7): the old and the new net price (cent), the reason, the effective date; a Consumer must accept a new price expressly (needs_acceptance), otherwise the current price stays (outcome kept_old) |
 | `POST` | `/v1/orgs/{id}/price-changes/{change}/accept` | A Consumer accepts a new price expressly (Terms 6.7.c); recorded with the time and IP. The item moves to the new price from the effective date, the period already paid for does not change. A Business customer does not need to accept (409). |
 | `GET` | `/v1/orgs/{id}/legal-acceptances` | The contract documents (terms, dpa, aup): the current and the accepted version, and whether a new version waits for the acceptance of a Consumer (Terms 18.4; until then the accepted version stays in force) |
 | `POST` | `/v1/orgs/{id}/legal-acceptances` | Accept the current final version of a contract document (recorded with the time and IP; a signed-in user) |
 | `POST` | `/v1/orgs/{id}/referral` | Bind the organization to the partner who brought it: the code of the partner link (the partner's slug); once, before the first paid invoice |
-| `GET` | `/v1/orgs/{id}/partner` | The Partner page: the partner code, the kind (referrer: 20% for the first 12 months as balance credit; agency: 20% for life, paid quarterly by transfer), the customers brought, the open commission, the statements, the bank account (masked) |
+| `GET` | `/v1/orgs/{id}/partner` | The referral earnings of the organization: its code, the kind (referrer: 20% for the first 12 months as balance credit; agency: 25% for as long as the client stays, paid quarterly by transfer), the customers brought, the open commission, the statements, the bank account (masked) |
 | `GET` | `/v1/orgs/{id}/partner/statements/{sid}` | One quarterly commission statement with its lines; ?format=csv the lines as CSV |
 | `POST` | `/v1/orgs/{id}/partner/statements/{sid}/invoice` | The agency's invoice for a payable statement (PDF, ≤ 5 MB): the net is the statement amount; VAT invoices are checked manually; paid within 30 days of receipt |
 | `PUT` | `/v1/orgs/{id}/partner/payout-account` | The agency's bank account for the commission transfer (IBAN with checksum); only with the dashboard session |
+| `GET` | `/v1/orgs/{id}/agency` | The client's side: which agency looks after this organization's projects, since when, what it can do, and that it receives a share. null when there is none |
+| `DELETE` | `/v1/orgs/{id}/agency` | The client ends the connection (owner or admin): the agency loses access at once and receives no more share. Projects, plan and price stay as they are |
 
 ## Transfers
 
@@ -140,7 +146,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 |---|---|---|
 | `GET` | `/v1/transfers/{tid}` | A transfer with the project and the two sides, for a member of either organization or the email recipient; can_accept_in lists the user's organizations where it can be accepted (owner or billing) |
 | `DELETE` | `/v1/transfers/{tid}` | The giver cancels a pending or payment-awaiting transfer |
-| `POST` | `/v1/transfers/{tid}/accept` | Accept into the Figala-Org organization (owner or billing) with the plan of the project (per-project plans). With a live subscription the project moves at once (200); without one 202 awaiting_payment with checkout_url: the project moves with the first subscription. The giver's subscription is credited for the rest of the cycle |
+| `POST` | `/v1/transfers/{tid}/accept` | Accept into the Figala-Org organization (owner or billing) with the plan of the project (per-project plans). On the Business plan the project joins the shared pool, up to the projects of the plan (402 billing.payment_required with reason business_projects). With a live subscription the project moves at once (200); without one 202 awaiting_payment with checkout_url: the project moves with the first subscription. The giver's subscription is credited for the rest of the cycle |
 | `POST` | `/v1/transfers/{tid}/decline` | The receiver declines |
 
 ## Services
@@ -278,6 +284,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `GET` | `/v1/databases/{id}/ca` | The cluster's own CA (PEM) for verify-full; the same after a restore |
 | `POST` | `/v1/databases/{id}/query` | Data browser (Postgres): one SQL statement with parameters. read (default, deploy scope): with the read-only role, in a read-only transaction; write (admin scope): as the owner, in one transaction. Row limit (default 200, at most 5000), timeout (default 15, at most 60 s), cells as text, cut at 10,000 characters. Every query is logged (with the SQL hash). 422 query.sql_error: the Postgres error (pg_code, position); 422 query.timeout; 409 query.not_available (being created, asleep) or query.engine (MariaDB, Valkey); 429 query.busy (two at a time per database) |
 | `GET` | `/v1/databases/{id}/usage` | Current use of a Postgres database: size, connections and their maximum, cache hit ratio, commits, rollbacks, deadlocks, number of tables and the installed extensions (measured with a fixed statistics query, cached for 30 seconds) |
+| `GET` | `/v1/databases/{id}/metrics` | The processor (cores) and the memory (bytes) of the database over time, with its limits; any engine. The range is 1h, 6h, 24h, 7d or 30d, within the plan's look-back |
 | `GET` | `/v1/databases/{id}/credentials` | The credentials (user, password, internal and public connection string); admin scope, every read is recorded in the audit log |
 | `POST` | `/v1/databases/{id}/tunnel` | A ticket for the database tunnel (figala db connect, db shell, run): open a WebSocket to url within 60 seconds with the subprotocols figala-tunnel.v1 and ticket.<ticket>; binary messages carry the TCP stream to the database inside the cluster. One use per ticket; admin scope, recorded in the audit log. The database login still needs its credentials |
 | `GET` | `/v1/databases/{id}/backups` | The backup status and the base backups, newest first. WAL is continuous (60 s), the base backup daily |
@@ -298,7 +305,9 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `DELETE` | `/v1/buckets/{id}` | The bucket and all its files are deleted permanently; the key and the public address stop immediately. Confirm with ?confirm=<bucket name> |
 | `GET` | `/v1/buckets/{id}/credentials` | The S3 credential (endpoint, region, bucket, key, secret, public address; env with the variable names); admin scope, every read is recorded in the audit log. 409: the key is still being created |
 | `GET` | `/v1/buckets/{id}/objects` | Browse the file storage: the files and the folders under a prefix (folder path ending with /), at most 200 files a page (next_cursor); only names, sizes and times, read with the bucket's own key |
+| `DELETE` | `/v1/buckets/{id}/objects` | Delete one file for good; only from the dashboard (a signed-in session, not a token). The app deletes files over S3 with the bucket's own key |
 | `POST` | `/v1/buckets/{id}/objects/link` | A signed address for one file, valid for 15 minutes: download (GET; inline for display) or, with upload: true, upload (PUT, straight to the storage). Every address is recorded in the audit log (the key, not the address) |
+| `POST` | `/v1/buckets/{id}/objects/previews` | Signed display addresses for up to 60 files at once, valid for 15 minutes (the image grid of the file manager). One request is one entry in the audit log, with the number of files |
 | `POST` | `/v1/buckets/{id}/keys` | Key rotation: the new key is ready within a minute; the old one stops after 24 hours, or with revoke_previous: now every earlier key stops immediately. The services get the new one with the next deployment |
 
 ## Builds
@@ -354,7 +363,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `PATCH` | `/v1/admin/contract-statements/{id}` | Platform admin: execute a statement (cancellation at the end of the paid period, withdrawal with the time of receipt, both confirmed by e-mail) or close it with a note |
 | `GET` | `/v1/admin/expert-requests/{id}` | Platform admin: an expert request with the attached logs |
 | `PATCH` | `/v1/admin/expert-requests/{id}` | Platform admin: move a request on (in_progress with an optional ticket reference, done, cancelled) |
-| `GET` | `/v1/admin/support-tickets` | Platform admin: the support queue: tickets waiting for our reply, Business first, then by due time; ?all=true adds the answered and closed ones. Metadata only (sender, subject, times), no mail body |
+| `GET` | `/v1/admin/support-tickets` | Platform admin: the support queue: tickets waiting for our reply, paid plans first, then by due time; ?all=true adds the answered and closed ones. Metadata only (sender, subject, times), no mail body |
 | `PATCH` | `/v1/admin/support-tickets/{id}` | Platform admin: close a ticket (no reply needed), mark it answered elsewhere (the clock stops), or reopen it (the clock starts now) |
 | `GET` | `/v1/admin/incidents` | Platform admin: incidents (hidden ones too) with their updates, and maintenance windows with the notification state |
 | `POST` | `/v1/admin/incidents` | Platform admin: open an incident on the status page (status.getfigala.com) and the dashboard banner |
@@ -367,20 +376,18 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `GET` | `/v1/admin/payouts` | Platform admin: agency commissions to pay (approved, unpaid invoices); ?format=csv the transfer list |
 | `POST` | `/v1/admin/commission-statements/{sid}/approve` | Platform admin: manual approval of an agency VAT invoice (then it goes to the transfer list) |
 | `POST` | `/v1/admin/commission-statements/{sid}/paid` | Platform admin: paying out the commission with the reference of the bank transfer |
-| `POST` | `/v1/admin/orgs/{id}/credits` | Platform admin: a credit after the evidence: migration (monthly: 100% for two months; annual: balance with two months' fees), student (1 Pro project for 12 months), oss (1 Pro project until revoked), sla (credit note to the balance), wholesale (agency: 25% on the Agency plan, instead of commission) |
-| `POST` | `/v1/admin/orgs/{id}/credits/sla-payout` | Platform admin: pay out the unused service (SLA) credits instead of a credit, at the request of a Consumer (SLA 4.2); refunded to the payment method, removed from the balance. At the end of a subscription the worker pays them out by itself. |
+| `POST` | `/v1/admin/orgs/{id}/credits` | Platform admin: a credit after the evidence: migration (monthly: 100% for two months; annual: balance with two months' fees), student (1 Pro project for 12 months), oss (1 Pro project until revoked) |
 | `GET` | `/v1/admin/price-changes` | Platform admin: price changes with the outcome per organization (kept_old: a Consumer did not accept; a termination under Terms 9.3 is a human decision) |
 | `POST` | `/v1/admin/price-changes` | Platform admin: announce a price change of a catalog item (Terms 6.7): the new Stripe price, the reason (goes to the customers), effective at least 60 days later. Business customers are informed, Consumers are asked to accept. |
 | `POST` | `/v1/admin/price-changes/{change}/cancel` | Platform admin: withdraw an announced price change before it takes effect; the notified organizations get an e-mail that the price does not change |
 | `POST` | `/v1/admin/orgs/{id}/terminate` | Platform admin: termination by Figala without cause: ends after 60 days, the fee for the time after the end is refunded with a credit note, the data can be downloaded for 76 days; the customer gets an email |
 | `POST` | `/v1/admin/credits/{cid}/revoke` | Platform admin: revoke a €0 credit (open source, student); the project goes back to the paid item |
-| `POST` | `/v1/admin/orgs/{id}/wholesale/off` | Platform admin: turn off the wholesale discount (the agency gets commission again) |
 
 ## Pricing
 
 | Method | Path | What it does |
 |---|---|---|
-| `GET` | `/v1/pricing` | The price list (public): every price is net, VAT on top, by the buyer's location. With customer_type=consumer and country, the VAT and the total too (calculated by Stripe Tax, cached for a day per country) |
+| `GET` | `/v1/pricing` | The price list (public): every price is net, the same number for individuals and businesses; checkout adds the local tax before the order. With customer_type=consumer and country, tax and gross carry that tax too (calculated by Stripe Tax, cached for a day per country) |
 
 ## Feedback
 
@@ -473,6 +480,102 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 |---|---|---|
 | `GET` | `/v1/legal` | The legal documents (public): version, status (draft until it is final), and the versions to accept at checkout (terms, dpa, aup) |
 | `GET` | `/v1/legal/{id}` | A legal document in Markdown (public); the version and the status in the x-figala-document-* headers. The contract documents (terms, aup, dpa, withdrawal) are also in the contract language of consumers in Germany, Spain, France, Italy, Poland and Romania |
+
+## Agency
+
+| Method | Path | What it does |
+|---|---|---|
+| `GET` | `/v1/agency` | The agency workspace of the organization: settings, the own site and until when it runs with the Pro limits, paying clients, limits. 404 agency.not_registered when the organization has none |
+| `POST` | `/v1/agency` | Register an agency workspace: free, no card. In an organization you own or administer, or in a new one. One workspace per owner; the email address must be confirmed |
+| `PATCH` | `/v1/agency` | Change the settings of the workspace (owner or admin): name, contact address, the legal details and signer used in documents |
+| `DELETE` | `/v1/agency` | Close the workspace (owner, signed in). Not possible while a client connection is live; the data stays and comes back when you register again |
+| `PUT` | `/v1/agency/own-site` | Choose the agency's own site: that project runs with the Pro limits free of charge for 30 days, then as long as at least one client pays |
+| `GET` | `/v1/agency/overview` | Everything for the first page of the workspace in one call: what waits for the agency, the board in numbers, projects by phase, the revenue (null unless you are an owner, admin or billing member; with a token: admin scope), a 30-day series and the newest events |
+| `GET` | `/v1/agency/revenue` | The agency's share: the rate, the expected monthly part per client, this quarter, twelve months and the entries. Statements, the invoice and the bank account are under /v1/orgs/{id}/partner |
+| `GET` | `/v1/agency/events` | The timeline of the workspace, a client or a project, newest first |
+| `GET` | `/v1/agency/export` | The whole workspace in one ZIP: JSON files, the documents as PDF and the uploaded files. Private links are not in it |
+| `GET` | `/v1/agency/links` | The connections with clients' organizations, live and ended |
+| `DELETE` | `/v1/agency/links/{org}` | End the connection with a client's organization: the access and the share stop at once, the client gets an email, repositories of the agency are disconnected. What runs keeps running |
+| `GET` | `/v1/agency/clients` | Leads and clients: the cards of the board with their projects and open items |
+| `POST` | `/v1/agency/clients` | Add a lead or client. The answer carries the private link of the client room |
+| `GET` | `/v1/agency/clients/{id}` | A client with everything about it: projects (project_cards), documents, tasks, files, launches, reports and the newest events |
+| `PATCH` | `/v1/agency/clients/{id}` | Change the card: contact, legal details for documents, the column on the board, values, the next step; room_enabled closes or opens the client room |
+| `DELETE` | `/v1/agency/clients/{id}` | Delete the card: it can be restored for 30 days, then its data is erased (signed documents stay). Not possible while the connection with its organization is live |
+| `POST` | `/v1/agency/clients/{id}/restore` | Restore a deleted card |
+| `POST` | `/v1/agency/clients/{id}/notes` | An internal note on the timeline; the client never sees it |
+| `POST` | `/v1/agency/clients/{id}/room-link` | A new private link for the client room; the old one stops working at once |
+| `GET` | `/v1/agency/projects` | The projects of clients, in the agency's organization and in the clients' own, with the newest version, deployment and launch |
+| `POST` | `/v1/agency/projects` | A project for a client: a new one in the agency's organization on the free limits (up to 5 at once, one more for each paying client, 25 at most), or an existing one (project_id) |
+| `GET` | `/v1/agency/projects/{id}` | A project with its versions, comments, launch checklist and invitation, tasks, documents, reports and newest events. The id is the agency project's or the Figala project's |
+| `PATCH` | `/v1/agency/projects/{id}` | The phase before launch (building, review, approved) and the deadline |
+| `DELETE` | `/v1/agency/projects/{id}` | Take the project off the client's card. The project itself stays where it is |
+| `GET` | `/v1/agency/projects/{id}/versions` | The versions shown to the client, newest first |
+| `POST` | `/v1/agency/projects/{id}/versions` | Name what is live now as a new version (figala share): the client sees it in the room, comments, approves or asks for changes. No email goes out; hand over room_url |
+| `GET` | `/v1/agency/projects/{id}/comments` | Comments of the client and the agency |
+| `POST` | `/v1/agency/projects/{id}/comments` | Comment or reply (parent_id); the client sees it in the room |
+| `GET` | `/v1/agency/projects/{id}/checklist` | The launch checklist, measured by the platform: live deployment, domain, certificate, mail records, database backup, approved version, signed contract, payment method |
+| `GET` | `/v1/agency/projects/{id}/launch` | The checklist and the state of the launch invitation |
+| `POST` | `/v1/agency/projects/{id}/launch` | Invite the client to take the project over (owner or admin): the client opens the link, chooses Pro or Business and pays; the project moves to the client's organization without downtime, and the agency keeps working on it |
+| `DELETE` | `/v1/agency/projects/{id}/launch` | Withdraw the open launch invitation |
+| `GET` | `/v1/agency/projects/{id}/reports` | The monthly reports of a project |
+| `POST` | `/v1/agency/projects/{id}/reports` | Make or refresh the report of a month from measured data; a report already sent does not change |
+| `POST` | `/v1/agency/versions/{id}/present` | Put an earlier version back live from the same image, without a build. migration_between: a migration ran since, and the database does not go back |
+| `PATCH` | `/v1/agency/comments/{id}` | Close or reopen a comment |
+| `GET` | `/v1/agency/tasks` | Tasks of the team and requests of clients |
+| `POST` | `/v1/agency/tasks` | Add a task, or note a request the client made by phone or email |
+| `GET` | `/v1/agency/tasks/{id}` | A task or request |
+| `PATCH` | `/v1/agency/tasks/{id}` | Change it, move it on, or answer the client (reply) |
+| `DELETE` | `/v1/agency/tasks/{id}` | Delete a task |
+| `GET` | `/v1/agency/documents` | Proposals, contracts and other documents |
+| `POST` | `/v1/agency/documents` | A draft from a template, your own Markdown or an uploaded PDF. preview.missing lists the variables without a value; nothing goes out until you send it |
+| `GET` | `/v1/agency/documents/{id}` | A document with its text, items, preview and chained record |
+| `PATCH` | `/v1/agency/documents/{id}` | Change a draft |
+| `DELETE` | `/v1/agency/documents/{id}` | Delete a draft; a finished document only a signed-in person deletes |
+| `POST` | `/v1/agency/documents/{id}/send` | Send it to the signers: the text is frozen and gets a SHA-256 fingerprint. mails says for each address whether the email went out; url is the private page |
+| `POST` | `/v1/agency/documents/{id}/remind` | Remind those who have not signed yet, at most once a day |
+| `POST` | `/v1/agency/documents/{id}/void` | Withdraw a document that is out for signature; its link closes |
+| `POST` | `/v1/agency/documents/{id}/duplicate` | A new draft with the same text and items |
+| `POST` | `/v1/agency/documents/{id}/sign` | The agency's own signature: only a signed-in person (owner or admin) in the dashboard; tokens and agents cannot sign |
+| `GET` | `/v1/agency/documents/{id}/pdf` | The document as PDF: a preview of a draft, or the frozen text with the signatures and the record |
+| `GET` | `/v1/agency/documents/{id}/record` | Check the chained record: whether every link matches and the text still has the frozen fingerprint |
+| `GET` | `/v1/agency/templates` | The six built-in templates and your own; variables lists what the text may use |
+| `POST` | `/v1/agency/templates` | Save your own template |
+| `GET` | `/v1/agency/templates/{id}` | A template with its text |
+| `PATCH` | `/v1/agency/templates/{id}` | Change your own template |
+| `DELETE` | `/v1/agency/templates/{id}` | Delete your own template; documents made from it stay |
+| `GET` | `/v1/agency/files` | Uploaded files |
+| `POST` | `/v1/agency/files` | Upload a file: the raw bytes in the body. PDF, PNG, JPEG or WebP, 5 MB at most, 500 MB for the workspace |
+| `GET` | `/v1/agency/files/{id}` | Download a file |
+| `DELETE` | `/v1/agency/files/{id}` | Delete a file; one that a document uses stays |
+| `GET` | `/v1/agency/forms` | The contact forms: url is a ready page, html is the form for your own site |
+| `POST` | `/v1/agency/forms` | Add a contact form; each message becomes a lead on the board |
+| `PATCH` | `/v1/agency/forms/{id}` | Change a form or turn it off (enabled: false) |
+| `DELETE` | `/v1/agency/forms/{id}` | Delete a form; its leads stay |
+| `GET` | `/v1/agency/reports` | The monthly reports of every client |
+| `GET` | `/v1/agency/reports/{id}` | A monthly report |
+| `PATCH` | `/v1/agency/reports/{id}` | The agency's sentence, and approving (approved) or skipping (skipped) the report |
+| `POST` | `/v1/agency/reports/{id}/send` | Email the report to the client; from then on the room shows it too |
+
+## Public
+
+| Method | Path | What it does |
+|---|---|---|
+| `GET` | `/v1/public/agency/logos/{sha}` | The logo of an agency, by the SHA-256 the public pages carry |
+| `GET` | `/v1/public/agency/rooms/{token}` | The client room behind a private link: the client's sites with their versions and comments, documents to sign, requests and sent reports |
+| `POST` | `/v1/public/agency/rooms/{token}/wake` | Wake the sleeping free projects of the room, so that the frame shows the running site |
+| `POST` | `/v1/public/agency/rooms/{token}/comments` | The client's comment on a project, a version, a page or a point of a page |
+| `POST` | `/v1/public/agency/rooms/{token}/versions/{vid}/decision` | The client approves a version or asks for changes |
+| `POST` | `/v1/public/agency/rooms/{token}/requests` | The client asks for something; it lands among the agency's tasks |
+| `GET` | `/v1/public/agency/documents/{token}` | The signing page: before the emailed code only the title and masked addresses (access: false), after it the full text |
+| `POST` | `/v1/public/agency/documents/{token}/code` | Email a six-digit code to a signer: valid for 10 minutes, five an hour |
+| `POST` | `/v1/public/agency/documents/{token}/verify` | Check the code (five tries). An HttpOnly cookie then opens the document for 12 hours |
+| `POST` | `/v1/public/agency/documents/{token}/sign` | Sign the document, or accept the proposal, with a typed or drawn signature and explicit consent |
+| `POST` | `/v1/public/agency/documents/{token}/decline` | Decline the document, with a reason if you like |
+| `GET` | `/v1/public/agency/documents/{token}/pdf` | The document as PDF for the signer |
+| `GET` | `/v1/public/agency/launch/{token}` | The launch invitation: the project, the agency, the offered plan and until when it is open |
+| `POST` | `/v1/public/agency/launch/{token}/accept` | Accept the invitation, signed in on figala.dev: into an organization where you are an owner or billing member, or a new one. 202 with checkout_url when a payment comes first; the project moves with it |
+| `GET` | `/v1/public/agency/forms/{id}` | A contact form of an agency |
+| `POST` | `/v1/public/agency/forms/{id}` | Send the form: JSON answers 201; a plain HTML form (form-encoded) is sent back to the form's page with ?sent=1 or ?error= |
 
 ## Reference
 

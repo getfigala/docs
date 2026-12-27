@@ -1,6 +1,6 @@
 ---
 description: Deploy an Express app with PostgreSQL on servers in the EU: the tested figala.toml, migrations before each release, the proxy setting, limits and what to do when it fails.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Deploy Express (Node.js) on Figala
@@ -10,7 +10,7 @@ and email. This guide was checked with Express 5.3 and pg 8.23 on Node 24 on 202
 Hono or a plain `node:http` server.
 
 The free plan runs one app with its own PostgreSQL without a card; the app sleeps after 15 minutes without requests and wakes on
-the next one. Pro is €12 a month per project without VAT: no sleep, a custom domain, restore to any second of the last 14 days
+the next one. Pro is €12 a month per project: no sleep, a custom domain, restore to any second of the last 14 days
 ([pricing](https://figala.dev/pricing.md)).
 
 ## Deploy

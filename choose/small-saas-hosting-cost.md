@@ -1,6 +1,6 @@
 ---
 description: One small SaaS (web, worker, hourly cron, Postgres with point-in-time restore, files, 2,000 emails) priced at seven hosting platforms, item by item, plus the cheapest Postgres plans with point-in-time restore.
-updated: 2026-12-23
+updated: 2026-12-26
 nav: What a small SaaS costs
 ---
 
@@ -28,7 +28,7 @@ under [Sources](sources.md#what-a-small-saas-costs). We read them again every mo
 | Team | two people |
 | Region | in the EU |
 
-## The bill, a month, without VAT
+## The bill, a month, net
 
 | Platform | Total | In the provider's currency | The largest item | Restore window | Email |
 |---|---|---|---|---|---|
@@ -105,12 +105,13 @@ database's page. [Databases](../databases.md)
 ### Why is the database so expensive?
 
 A managed Postgres is a machine of its own, often with a standby, and somebody keeps the backups. On Figala Pro the
-database has 512 MB of memory and no standby; a standby on a second machine comes with Business, 49 €.
+database has 512 MB of memory and no standby. If a server is lost, we restore the
+database on another one; at most about a minute of data can be lost.
 
 ### Is 12 € enough when the app grows?
 
-Pro has 1 GB of memory and 2 vCPU for the app, 5 GB of database and 500 GB of traffic. Above that the next step is Business,
-or an add-on. The app does not get an invoice by itself: it reaches a limit, you get a notice, and you decide.
+Pro has 1 GB of memory and 2 vCPU for the app, 5 GB of database and 500 GB of traffic. Above that the next step is an add-on,
+or Business (29 €) when you have a second and a third project. The app does not get an invoice by itself: it reaches a limit, you get a notice, and you decide.
 
 ### Can I check the numbers?
 

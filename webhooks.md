@@ -1,6 +1,6 @@
 ---
 description: Notifications from Figala by e-mail, webhook, Slack, Discord and Telegram: the events, the signed webhook request and how to verify it, retries for 24 hours, and how to connect each channel.
-updated: 2026-12-23
+updated: 2026-12-26
 nav: Notifications and webhooks
 ---
 
@@ -64,6 +64,21 @@ Destinations are stored encrypted; the dashboard and the API show only the host 
 | `maintenance.scheduled` | Figala announced maintenance of the platform: planned at least 5 days ahead, an urgent security fix with shorter notice; `data.maintenance` has the title, the kind, the start, the end and the affected components | always |
 | `maintenance.reminder` | the announced maintenance starts in 24 hours | always |
 | `maintenance.canceled` | the announced maintenance will not happen; `data.maintenance.cancel_reason` says why | always |
+
+### Events of an agency
+
+An organization that is registered with [Figala for Agencies](agencies.md) has seven more. They are about its clients, wherever the
+project lives, and arrive in the agency's organization.
+
+| Event | When | E-mail by default |
+|---|---|---|
+| `agency.lead_created` | somebody filled in your lead form; `data.client` is the new card, `data.message` the text | yes |
+| `agency.comment` | a client wrote a comment on a version, or asked for changes (`data.comment.changes_requested`) | yes |
+| `agency.version_approved` | a client approved a version; `data.version` has its number and name | yes |
+| `agency.request_created` | a client sent a request from the client room | yes |
+| `agency.document_signed` | a client signed, accepted or declined a document; `data.document.status` says which | yes |
+| `agency.client_launched` | a client took over their project and the plan is paid; `data.commission` is `false` when no share is due | yes |
+| `agency.client_payment_failed` | the payment of a connected client failed | yes |
 
 `service.crashed`, `service.oom` and `service.errors` come at most once an hour per service, and each of them at most once a
 day for the same deployment; they stay silent while the service deploys, sleeps or is stopped. A crash during a deploy comes as

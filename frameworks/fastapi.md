@@ -1,6 +1,6 @@
 ---
 description: Deploy a FastAPI app with PostgreSQL on servers in the EU: the tested figala.toml with uvicorn, migrations before each release, async connections, limits and what to do when it fails.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Deploy FastAPI on Figala
@@ -9,7 +9,7 @@ Figala runs your FastAPI app as a server in the EU, with a managed PostgreSQL da
 guide was checked with FastAPI 0.168, uvicorn 0.58 and asyncpg 0.32 on Python 3.13 on 2026-12-24.
 
 The free plan runs one app with its own PostgreSQL without a card; the app sleeps after 15 minutes without requests and wakes on
-the next one. Pro is €12 a month per project without VAT: no sleep, a custom domain, restore to any second of the last 14 days
+the next one. Pro is €12 a month per project: no sleep, a custom domain, restore to any second of the last 14 days
 ([pricing](https://figala.dev/pricing.md)).
 
 ## Deploy

@@ -1,6 +1,6 @@
 ---
 description: Move an app from Deno Deploy to Figala before it shuts down in April 2027: Deno.serve as it is, Deno KV to Postgres with a tested copy script, Deno.cron as a cron service, variables, a Prisma Postgres database and the domain.
-updated: 2026-12-24
+updated: 2026-12-26
 nav: From Deno Deploy
 ---
 
@@ -230,7 +230,7 @@ Keep the old app for a few days. To go back, point the record at the old address
   that they stop developing it, and it stays open source. If you want to leave it later, a Hono app runs on Node with `@hono/node-server`, on
   the same service.
 - **One region**, Nuremberg in Germany. The data is stored there; Deno KV keeps its primary copy in Northern Virginia.
-- **A fixed price per project.** Pro is €12 a month without VAT for up to 3 services in 1 GB of memory, with the database in it
+- **A fixed price per project.** Pro is €12 a month for up to 3 services in 1 GB of memory, with the database in it
   ([pricing](https://figala.dev/pricing.md)).
 - **The free plan** runs one web service, one cron job and a Postgres database without a card, also commercially; the app sleeps after 15
   minutes without requests.

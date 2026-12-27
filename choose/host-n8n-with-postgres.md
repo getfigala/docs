@@ -1,6 +1,6 @@
 ---
 description: Run your own n8n with PostgreSQL, HTTPS, webhooks, email and backups: what it needs, what it costs on several platforms, and the configuration that deploys it on Figala.
-updated: 2026-12-23
+updated: 2026-12-26
 nav: Host n8n with Postgres
 ---
 
@@ -36,7 +36,7 @@ n8n uses SQLite by default: one file next to the program. It supports PostgreSQL
 
 ## What it costs
 
-A month, without VAT, for one n8n and its PostgreSQL:
+A month, net, for one n8n and its PostgreSQL:
 
 | Where | Price | Who updates and backs up |
 |---|---|---|
@@ -127,7 +127,7 @@ If you have a Compose file, [the converter](../docker-compose.md) writes the con
 ## When Figala is not the right place
 
 - **You need queue mode with several workers.** That is a main n8n, workers and Valkey, more than Pro's memory: count with
-  Business, 49 €.
+  Business, 29 €.
 - **You offer n8n to your customers.** The licence of n8n allows your own internal use, on any host.
 - **Your workflows use hours of processor time every day.** A server of your own is cheaper.
 

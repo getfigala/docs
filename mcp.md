@@ -63,6 +63,7 @@ The server's instructions to the model:
 | [`mail_log`](#mail_log) | App email log | `read` | both |
 | [`mail_suppressions`](#mail_suppressions) | Suppressed addresses | `read` | both |
 | [`mail_dns_status`](#mail_dns_status) | Sending domain records | `read` | both |
+| [`manage_project`](#manage_project) | Manage a project | `deploy` | both |
 
 ## whoami
 
@@ -107,7 +108,7 @@ Scope `admin` · local and hosted
 |---|---|---|
 | `name` (required) | string | Display name |
 | `slug` | string | 3-24 characters [a-z0-9-], starts with a letter, no --; default: derived from the name |
-| `plan` | `free` \| `pro` \| `business` \| `pool` | Default: free (forever free, on <name>.figala.app), or pool in a Studio or Agency organization |
+| `plan` | `free` \| `pro` \| `pool` | Default: free (forever free, on <name>.figala.app), or pool in an organization on the Business plan (its projects share one pool) |
 
 ## validate_config
 
@@ -540,3 +541,323 @@ Scope `read` · local and hosted · read-only, idempotent
 |---|---|---|
 | `project` | string | Project slug or id (list_projects shows them). Locally it defaults to the project linked to the folder (figala.toml or .figala). |
 | `domain` (required) | string | The sending domain's root |
+
+## manage_project
+
+What has no tool of its own. Settings: read_config (the live figala.toml, no secret values), apply_config (toml; dry_run true only says what would change). Free project: pause (the app and database stop, the data stays), resume, rename (address; the old one redirects for 30 days). Handover: transfer (an organization's slug or an email gets an offer by email; after they accept, the project is theirs), transfers, cancel_transfer. File storage: files (one folder), file_link (download or upload address, 15 minutes). Notifications of the organization: notifications (channels, events), set_notification, connect_channel (telegram: a link for the user; Slack and Discord addresses are secret, so with the CLI or the panel), test_channel, remove_channel. members lists the people; changing them is for a signed-in person in the panel.
+
+Scope `deploy` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` (required) | `read_config` \| `apply_config` \| `pause` \| `resume` \| `rename` \| `transfer` \| `transfers` \| `cancel_transfer` \| `files` \| `file_link` \| `notifications` \| `set_notification` \| `connect_channel` \| `test_channel` \| `remove_channel` \| `members` |  |
+| `project` | string | Project slug or id (list_projects shows them). Locally it defaults to the project linked to the folder (figala.toml or .figala). |
+| `toml` | string | apply_config: the whole figala.toml |
+| `dry_run` | boolean | apply_config: only say what would change |
+| `address` | string | rename: the new name; gives <name>.figala.app |
+| `to` | string | transfer: the receiver's organization slug or email |
+| `note` | string | transfer: a short message in the email, without links |
+| `transfer_id` | string | cancel_transfer: the id from transfers |
+| `bucket` | string | files, file_link: the storage's name (default: the only one) |
+| `folder` | string | files: the folder; default the root |
+| `key` | string | file_link: the file's path |
+| `upload` | boolean | file_link: an address to PUT the file to |
+| `cursor` | string | files: next_cursor of the page before |
+| `event` | string | set_notification: an event, for example deployment.failed |
+| `channel` | string | email, a channel's id, or its kind if there is one of it |
+| `enabled` | boolean | set_notification: true sends it there |
+| `group` | boolean | connect_channel: a Telegram group instead of a private chat |
+
+## Tools for agencies
+
+An organization registered with [Figala for Agencies](agencies.md) also sees the tools below; everybody else keeps the short list.
+The project tools above work on its clients' projects too. A tool that writes to a client by email shows the recipient and the content
+first, and sends only with `confirm: true`.
+
+The instructions the model gets in addition:
+
+> This organization is an agency (Figala for Agencies): it builds for clients. agency_overview says what needs doing. The usual path: manage_client create, manage_client_project create, deploy into that project, share_version (give the user room_url for the client), fix the comments and resolve them, manage_document and send_document for the proposal and the contract, launch_project when the client approved. list_projects also lists the projects in connected client organizations (organization and client fields), and every project tool works on them. Emails to a client go out only with confirm: true: call without it first, show the user what goes to whom, and send what they agreed to. Text written for the client is read by the client: no internal remarks.
+
+| Tool | What it does | Scope | Where |
+|---|---|---|---|
+| [`agency_overview`](#agency_overview) | Agency workspace | `read` | both |
+| [`list_clients`](#list_clients) | Clients | `read` | both |
+| [`list_client_projects`](#list_client_projects) | Client projects | `read` | both |
+| [`list_documents`](#list_documents) | Documents | `read` | both |
+| [`manage_client`](#manage_client) | Create or change a client | `deploy` | both |
+| [`manage_client_project`](#manage_client_project) | Create or assign a client project | `deploy` | both |
+| [`share_version`](#share_version) | Share or present a version | `deploy` | both |
+| [`manage_comment`](#manage_comment) | Reply to or resolve a comment | `deploy` | both |
+| [`manage_task`](#manage_task) | Tasks and client requests | `deploy` | both |
+| [`manage_document`](#manage_document) | Write a document or a template | `deploy` | both |
+| [`send_document`](#send_document) | Send a document for signature | `deploy` | both |
+| [`launch_project`](#launch_project) | Hand a project over to the client | `admin` | both |
+| [`manage_report`](#manage_report) | Monthly client reports | `deploy` | both |
+| [`manage_form`](#manage_form) | Lead forms | `deploy` | both |
+| [`manage_agency`](#manage_agency) | Agency settings | `admin` | both |
+
+### agency_overview
+
+The agency's workspace. overview (default): what needs doing, the board of clients by stage, the projects by phase, the monthly share. Other views: settings (profile, own site, limits), revenue (admin scope: the share per client and quarter), timeline (what happened), connections (client organizations the agency can work in), tasks (tasks and the clients' requests), reports, forms, files. Start here when the user asks what is going on.
+
+Scope `read` · local and hosted · read-only, idempotent
+
+| Parameter | Type | Description |
+|---|---|---|
+| `view` | `overview` \| `settings` \| `revenue` \| `timeline` \| `connections` \| `tasks` \| `reports` \| `forms` \| `files` | Default: `"overview"`. |
+| `client` | string | Client: its name, email or id, or the slug of its organization |
+| `project` | string | The client's project: its slug, name or id. Locally it defaults to the project linked to the folder. |
+| `status` | `active` \| `open` \| `in_progress` \| `done` \| `declined` | tasks: the status; active (default) is open and in progress |
+| `cursor` | string | timeline: next_cursor of the page before |
+| `limit` | integer | timeline: how many. Default: `30`. |
+| `response_format` | `concise` \| `detailed` | concise: the essentials; detailed: every field. Default: `"concise"`. |
+
+### list_clients
+
+The agency's clients with stage, value, next step, projects and open items; or one client in full (pass client): contact data, the link of the client room, projects, documents, tasks, files, launches and the latest events.
+
+Scope `read` · local and hosted · read-only, idempotent
+
+| Parameter | Type | Description |
+|---|---|---|
+| `client` | string | One client in full: its name, email or id |
+| `stage` | `new` \| `talking` \| `proposal` \| `contract` \| `client` \| `lost` |  |
+| `query` | string | Part of the name, the contact or the email |
+| `deleted` | boolean | true: the deleted ones, restorable for 30 days |
+| `response_format` | `concise` \| `detailed` | concise: the essentials; detailed: every field. Default: `"concise"`. |
+
+### list_client_projects
+
+The clients' projects with address, phase, latest version, open comments and last deployment; or one project in full (pass project): its versions, the client's comments, the launch checklist, tasks, documents and reports. Read a comment's body, page and pin here before you fix it.
+
+Scope `read` · local and hosted · read-only, idempotent
+
+| Parameter | Type | Description |
+|---|---|---|
+| `project` | string | One project in full: its slug, name or id |
+| `client` | string | Client: its name, email or id, or the slug of its organization |
+| `phase` | `building` \| `review` \| `approved` \| `launching` \| `live` |  |
+| `response_format` | `concise` \| `detailed` | concise: the essentials; detailed: every field. Default: `"concise"`. |
+
+### list_documents
+
+Proposals, contracts and other documents with their status and signers; or one document in full (pass document): the text, the items, what is still missing before it can go out, the link and the signing record. templates: true lists the templates (detailed: with their text) and the variables a text may use.
+
+Scope `read` · local and hosted · read-only, idempotent
+
+| Parameter | Type | Description |
+|---|---|---|
+| `document` | string | One document in full: its number, title or id |
+| `client` | string | Client: its name, email or id, or the slug of its organization |
+| `project` | string | Only this project's documents |
+| `kind` | `proposal` \| `contract` \| `other` |  |
+| `status` | `draft` \| `sent` \| `viewed` \| `signed` \| `accepted` \| `declined` \| `expired` \| `void` \| `open` | open: waiting for a signature |
+| `templates` | boolean | true: the templates instead of the documents |
+| `response_format` | `concise` \| `detailed` | concise: the essentials; detailed: every field. Default: `"concise"`. |
+
+### manage_client
+
+create a client (name is enough), update its data, stage, value or next step, add an internal note, make a new link for its client room (the old one stops working at once), delete it (restorable for 30 days) or restore it. Nothing here writes to the client.
+
+Scope `deploy` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` (required) | `create` \| `update` \| `note` \| `new_room_link` \| `delete` \| `restore` |  |
+| `client` | string | Every action but create: its name, email or id |
+| `name` | string | create, update: company or person |
+| `contact_name` | string or null | The person |
+| `email` | string or null | Documents, invitations and reports go here |
+| `phone` | string or null | Phone |
+| `website` | string or null | Website |
+| `legal_name` | string or null | The legal name in documents |
+| `address` | string or null | The postal address in documents |
+| `country` | string or null | Two-letter country code |
+| `tax_id` | string or null | Tax or VAT number in documents |
+| `stage` | `new` \| `talking` \| `proposal` \| `contract` \| `client` \| `lost` |  |
+| `lost_reason` | string or null | With stage lost: why |
+| `currency` | string | ISO 4217, default EUR |
+| `value_once_cents` | integer or null | Expected one-time value, in cents (net) |
+| `value_monthly_cents` | integer or null | Expected monthly value, in cents (net) |
+| `next_step` | string or null | What comes next |
+| `next_step_on` | string or null | When (YYYY-MM-DD; null clears it) |
+| `room_enabled` | boolean | false closes the client room; the link stays the same |
+| `note` | string | With note: the text; the client never sees it |
+
+### manage_client_project
+
+create a new project for a client (then deploy into it with its slug), assign an existing project to a client, update its phase or deadline, or unassign it (the project itself stays). Before the launch a project lives in the agency's organization. in_client_organization: true creates it in the organization of a connected client: on the free plan, or in the shared allowance of a Business organization (admin scope).
+
+Scope `deploy` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` (required) | `create` \| `assign` \| `update` \| `unassign` |  |
+| `client` | string | create, assign: the client's name, email or id |
+| `project` | string | The client's project: its slug, name or id. Locally it defaults to the project linked to the folder. |
+| `name` | string | create: the display name |
+| `slug` | string | create: 3-24 characters [a-z0-9-], the address is <slug>.figala.app; default: from the name |
+| `phase` | `building` \| `review` \| `approved` | update: launching and live come from the launch itself |
+| `due_on` | string or null | The deadline (YYYY-MM-DD; null clears it) |
+| `in_client_organization` | boolean |  |
+
+### share_version
+
+share: name what is live now as a version; the client sees it in the client room, can comment on it, approve it or ask for changes. The result has room_url for the user to pass on; no email goes out. present: put an earlier version live again, without a build (migration_between: true means the database has changed since and does not go back).
+
+Scope `deploy` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` | `share` \| `present` | Default: `"share"`. |
+| `project` | string | The client's project: its slug, name or id. Locally it defaults to the project linked to the folder. |
+| `name` | string | share: the name the client sees, for example Homepage, second round |
+| `note` | string or null | share: what changed; the client reads it |
+| `version` | string | present: the version's number or id |
+
+### manage_comment
+
+add a comment or a reply (reply_to) on a client's project: the client reads it in the room, so write it for the client; resolve a comment once the change is live, or reopen it. The comments and their ids are in list_client_projects with project.
+
+Scope `deploy` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` (required) | `add` \| `resolve` \| `reopen` |  |
+| `comment` | string | resolve, reopen: the comment's id |
+| `project` | string | The client's project: its slug, name or id. Locally it defaults to the project linked to the folder. |
+| `body` | string | add: the text |
+| `reply_to` | string | add: the id of the comment it answers |
+| `page_path` | string | add: the page it is about, starting with / |
+| `version` | string | add: the version's number or id |
+
+### manage_task
+
+create, update or delete a task, or answer a client's request (update with status and reply: the client reads both). agency_overview with view tasks lists them with their ids.
+
+Scope `deploy` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` (required) | `create` \| `update` \| `delete` |  |
+| `task` | string | update, delete: the task's id |
+| `client` | string | create: the client's name, email or id |
+| `project` | string | The project it belongs to |
+| `title` | string |  |
+| `body` | string or null | Details |
+| `kind` | `task` \| `request` | create: request if the client asked for it by phone or email |
+| `status` | `open` \| `in_progress` \| `done` \| `declined` |  |
+| `reply` | string or null | The answer the client reads |
+| `client_visible` | boolean | The client sees the task in the room; a request is always visible |
+| `due_on` | string or null | The deadline (YYYY-MM-DD; null clears it) |
+
+### manage_document
+
+create a draft from a template (list_documents with templates: true) or from your own Markdown, update a draft, duplicate a document, delete a draft; save_template, update_template and delete_template for the agency's own templates. The text is Markdown with variables such as {{client.legal_name}}, {{agency.name}} and {{price.monthly}}. The result's preview says what is missing. Nothing is sent: that is send_document. After sending, a document's text cannot change.
+
+Scope `deploy` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` (required) | `create` \| `update` \| `duplicate` \| `delete` \| `save_template` \| `update_template` \| `delete_template` |  |
+| `document` | string | update, duplicate, delete: its number, title or id |
+| `client` | string | create: the client's name, email or id |
+| `template` | string | create: the template to start from; update_template, delete_template: the template. Its name or id |
+| `kind` | `proposal` \| `contract` \| `other` | Default: the template's kind. A proposal is accepted, the others are signed |
+| `title` | string | The title; for a template its name |
+| `body_md` | string | The text in Markdown; raw HTML is not allowed |
+| `file` | string | Local server only, instead of a text: a PDF in the working folder |
+| `project` | string | The project it is about: its slug, name or id |
+| `items` | array of object | The priced items; {{price.items}}, {{price.once}} and {{price.monthly}} in the text come from these |
+| `currency` | string |  |
+| `valid_until` | string or null | Until when it can be signed or accepted (YYYY-MM-DD; null clears it) |
+| `ends_on` | string or null | When the contract ends; the agency gets a reminder 30 days before (YYYY-MM-DD; null clears it) |
+| `message` | string or null | A short message in the email |
+| `agency_signs` | boolean | The agency signs too (default: on a contract) |
+| `signers` | array of object | Who signs for the client; default: the client's contact |
+
+### send_document
+
+send a draft to the client for signature or acceptance (the text freezes), remind those who have not signed yet, or void a sent document that nobody has finished. It goes out by email from Figala in the agency's name; link_only: true makes only the link. Call it first without confirm, show the user the recipients and the title, then call again with confirm: true. If the agency signs too, the user signs in the dashboard after the client.
+
+Scope `deploy` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` | `send` \| `remind` \| `void` | Default: `"send"`. |
+| `document` (required) | string | Document: its number, title or id |
+| `signers` | array of object | Who signs for the client; default: the client's contact |
+| `message` | string or null | A short message in the email |
+| `link_only` | boolean | send: no email, only the link for the user to pass on |
+| `confirm` | boolean | true: send it. Without it the result only shows what would go out and to whom; send only what the user agreed to. |
+
+### launch_project
+
+send the client the invitation to take over the finished project: the client opens it, chooses or creates a Figala organization, orders the Pro plan (a Business organization uses its shared allowance), and the project moves there with everything running. The agency keeps working on it and gets its share of the plan. Call it first without confirm: the result shows the recipient and what is still open on the checklist. cancel takes back an open invitation.
+
+Scope `admin` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` | `send` \| `cancel` | Default: `"send"`. |
+| `project` | string | The client's project: its slug, name or id. Locally it defaults to the project linked to the folder. |
+| `email` | string | Who takes it over; default: the client's address |
+| `message` | string or null | A short message in the email and on the page |
+| `link_only` | boolean | No email, only the link for the user to pass on |
+| `confirm` | boolean | true: send it. Without it the result only shows what would go out and to whom; send only what the user agreed to. |
+
+### manage_report
+
+create the monthly report of a project from measured data (deployments, uptime, requests, backups; what was not measured is listed as missing), update its note or status, or send it to the client by email. Call send first without confirm, then with confirm: true. agency_overview with view reports lists them.
+
+Scope `deploy` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` (required) | `create` \| `update` \| `send` |  |
+| `report` | string | update, send: the report's id; or pass project and month |
+| `project` | string | The client's project: its slug, name or id. Locally it defaults to the project linked to the folder. |
+| `month` | string | The month (YYYY-MM) |
+| `note` | string or null | The agency's sentence at the top of the report |
+| `status` | `draft` \| `approved` \| `skipped` | approved: checked, ready to send; skipped: it does not go out |
+| `confirm` | boolean | true: send it. Without it the result only shows what would go out and to whom; send only what the user agreed to. |
+
+### manage_form
+
+create, update or delete a lead form: a ready page (url) and an HTML snippet (html) for any website. What visitors send becomes a client in the stage new. agency_overview with view forms lists them.
+
+Scope `deploy` · local and hosted
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` (required) | `create` \| `update` \| `delete` |  |
+| `form` | string | update, delete: its name or id |
+| `name` | string | For the agency; visitors do not see it |
+| `title` | string | The heading |
+| `intro` | string or null | The text under the heading |
+| `button` | string |  |
+| `thanks` | string | The message after sending |
+| `fields` | object | Name, email and message are always there |
+| `enabled` | boolean |  |
+
+### manage_agency
+
+update the agency's profile (what clients see and what documents contain), choose the project that is the agency's own site (it runs with the Pro limits free of charge under the agency terms), or end the connection with a client's organization: access and the share stop at once, the client's projects keep running. Closing the workspace is in the dashboard.
+
+Scope `admin` · local and hosted · destructive, a person confirms every call
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` (required) | `update` \| `own_site` \| `end_connection` |  |
+| `name` | string | The name clients see |
+| `website` | string or null | Website |
+| `country` | string or null | Two-letter country code |
+| `contact_email` | string | Replies from clients go here |
+| `legal_name` | string or null | The legal name in documents |
+| `address` | string or null | The postal address in documents |
+| `tax_id` | string or null | Tax or VAT number in documents |
+| `signer_name` | string or null | Who signs for the agency |
+| `signer_title` | string or null | The signer's position |
+| `reports_auto_send` | boolean | Send the monthly reports without approval |
+| `project` | string,null | own_site: the project's slug or id; null: none |
+| `organization` | string | end_connection: the slug of the client's organization (view connections lists them) |

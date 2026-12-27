@@ -1,12 +1,12 @@
 ---
 description: Postgres, MariaDB and Valkey on Figala: creating a database, the variables the app gets, backups, point-in-time restore, tunnels, read-only queries and public access.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Databases
 
 Each environment of a project can have one database: **Postgres** (17 or 18, the default is 18), **MariaDB** (12) or
-**Valkey** (9). Postgres is in every plan; MariaDB and Valkey are in Pro, Studio and Agency ([pricing](https://figala.dev/pricing.md)).
+**Valkey** (9). Postgres is in every plan; MariaDB and Valkey are in Pro and Business ([pricing](https://figala.dev/pricing.md)).
 The database runs next to the app, in the same project, and its size comes with the plan.
 
 ## Create one
@@ -62,7 +62,7 @@ predeploy = "npx drizzle-kit migrate"
 
 | Engine | Backup | Restore |
 |---|---|---|
-| Postgres | continuous (the write-ahead log every 60 seconds) and a daily base backup, in EU file storage; on the free plan a daily backup kept 3 days | to any minute within the plan's window (Pro 14 days, Business 30); on the free plan to the last daily backup |
+| Postgres | continuous (the write-ahead log every 60 seconds) and a daily base backup, in EU file storage; on the free plan a daily backup kept 3 days | to any minute within the plan's window (14 days on Pro and Business); on the free plan to the last daily backup |
 | MariaDB | a daily dump | to the last dump (at most one day of data lost) |
 | Valkey | an hourly snapshot | to the last snapshot (at most one hour) |
 
