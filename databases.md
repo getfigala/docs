@@ -1,6 +1,6 @@
 ---
 description: Postgres, MariaDB and Valkey on Figala: creating a database, the variables the app gets, backups, point-in-time restore, tunnels, read-only queries and public access.
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Databases
@@ -66,14 +66,19 @@ predeploy = "npx drizzle-kit migrate"
 | MariaDB | a daily dump | to the last dump (at most one day of data lost) |
 | Valkey | an hourly snapshot | to the last snapshot (at most one hour) |
 
-A restore never overwrites the running database. It creates a new one next to it; you check it, then swap it in:
+A restore never overwrites the running database. It creates a new one next to it; you look at it, then swap it in:
 
 ```bash
 figala db backups                              # what can be restored, from when
 figala db restore --to 2026-11-19T09:30:00Z    # into a new database; the old one keeps running
 figala db restores                             # its state, and the actual time it reached
+figala db query "select count(*) from users" --restore <restore id>    # look at the copy, read only
 figala db swap <restore id>                    # asks first; the address and DATABASE_URL stay the same
+figala db cancel <restore id>                  # or drop the copy; the running database does not change
 ```
+
+Rows written to the old database after the restored time are not in the copy. The backups of the old database are kept
+after the swap, so within the plan's window you can still go back to any minute before it.
 
 Preview databases are not backed up.
 

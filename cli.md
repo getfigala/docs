@@ -5,7 +5,7 @@ description: Every command and option of the figala CLI, with the exit codes and
 
 # CLI reference
 
-The `figala` command, version 0.4.0. It is the same for people and for AI agents: with `--json` (the default
+The `figala` command, version 0.4.1. It is the same for people and for AI agents: with `--json` (the default
 when an agent runs it) the result is JSON on stdout, messages go to stderr, and it never prompts without a person at a
 terminal. `figala help --json` prints this page as JSON.
 
@@ -365,10 +365,10 @@ figala domains [list | add <hostname> | status <h> | verify <h> | mode <h> redir
 
 ## figala db
 
-Databases: create, status, query, connect and shell through a tunnel, backups, restore and swap, CA, pooler, public access, delete.
+Databases: create, status, query, connect and shell through a tunnel, backups, restore, swap or cancel, CA, pooler, public access, delete.
 
 ```text
-figala db [list | create | status [name] | query [name] "<sql>" | connect [name] [--port n] | shell [name] [-- client args] | backups | restore [--to <time>] | restores | swap <id> | ca | pool on|off | public on|off | delete <name>]
+figala db [list | create | status [name] | query [name] "<sql>" | connect [name] [--port n] | shell [name] [-- client args] | backups | restore [--to <time>] | restores | swap <id> | cancel <id> | ca | pool on|off | public on|off | delete <name>]
 ```
 
 | Option | Description |
@@ -385,6 +385,7 @@ figala db [list | create | status [name] | query [name] "<sql>" | connect [name]
 | `--param <value>` | query: the value of $1, $2, … (repeatable) |
 | `--limit <value>` | query: at most this many rows |
 | `--write` | query: a writing statement (admin; asks first) |
+| `--restore <value>` | query: run it on the copy of a ready restore, before the swap |
 | `--to <value>` | restore: the point in time (RFC 3339; Pro and up) |
 | `--backup <value>` | restore: the id of a base backup (figala db backups); on the free plan this or the latest state |
 | `--out <value>` | ca: the file (default <name>-ca.pem) |

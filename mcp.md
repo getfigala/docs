@@ -340,6 +340,7 @@ Scope `deploy` · local and hosted · read-only, idempotent
 | `sql` (required) | string |  |
 | `params` | array of string,number,boolean,null |  |
 | `limit` | integer | Default: `50`. |
+| `restore_id` | string | Look at the copy of a ready restore before the swap (the id from restore_database) |
 
 ## add_bucket
 

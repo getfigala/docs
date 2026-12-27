@@ -1,6 +1,6 @@
 ---
 description: S3-compatible file storage on Figala, in the EU: creating a bucket, the variables, public buckets, uploads larger than 100 MB with presigned URLs, and the limits.
-updated: 2026-12-26
+updated: 2026-12-27
 nav: File storage
 ---
 
@@ -39,13 +39,18 @@ const s3 = new S3Client({
   region: process.env.S3_REGION,
   credentials: { accessKeyId: process.env.S3_ACCESS_KEY_ID, secretAccessKey: process.env.S3_SECRET_ACCESS_KEY },
 });
-await s3.send(new PutObjectCommand({ Bucket: process.env.S3_BUCKET, Key: "reports/2026-11.pdf", Body: pdf }));
+await s3.send(new PutObjectCommand({ Bucket: process.env.S3_BUCKET, Key: "reports/2026-11.pdf", Body: pdf, ContentType: "application/pdf" }));
 ```
 
 ## Public buckets
 
 `public = true` serves every object of the bucket for reading at `https://<bucket>--<project>--files.figala.app/<key>`.
 Writing always needs the key. Keep private files in a private bucket and give them out with presigned URLs.
+
+- Turning public reading on takes up to two minutes; `public_ready` in `GET /v1/buckets/{id}` says when the address is
+  connected. Turning it off closes the address within seconds.
+- A file is served with the `ContentType` of its upload. Set it: an SVG, a stylesheet or a script without a type does not
+  work on a web page. The dashboard sets it for you.
 
 ## Large uploads
 

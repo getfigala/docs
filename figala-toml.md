@@ -51,7 +51,7 @@ One table per service; the name is 1-20 characters `[a-z0-9-]`, starts with a le
 |---|---|---|
 | `type` | `web`, `worker`, `cron`, `static`, `image` | web \| worker \| cron \| static \| image; cannot be changed for an existing service. Default: `"web"`. |
 | `image` | string | a ready image from a public registry, with an exact tag ("docker.io/n8nio/n8n:2.47.7"); the service is deployed from it without a build (web, worker, cron, image) (at most 512 characters) |
-| `primary` | boolean | this gets the <project>.figala.app address (one per project) |
+| `primary` | boolean | this gets the <project>.figala.app address (one per project; if no service is marked, the first web, static or image service gets it) |
 | `root` | string | monorepo: the root directory of the service in the repository |
 | `watch` | list of string | only changes matching these start a build (globs relative to the repository root) |
 | `build` | string | build command; optional: Railpack detects it |
