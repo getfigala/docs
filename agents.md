@@ -1,6 +1,6 @@
 ---
 description: Connect Claude Code, Codex, Cursor, VS Code, GitHub Copilot, claude.ai or any other agent to Figala, with the MCP server, the CLI or the plugin.
-updated: 2026-12-26
+updated: 2026-12-27
 nav: Connect your agent
 ---
 
@@ -98,17 +98,17 @@ A tool that needs a higher level fails with `auth.insufficient_scope`; reconnect
 
 ## The plugin with skills
 
-The plugin adds the hosted MCP server and six Agent Skills that teach the agent the steps (deploying, claiming,
-debugging, Postgres, WordPress). Ask before you install it.
+The plugin adds the hosted MCP server and six Agent Skills that teach the agent the steps (deploying, debugging, Postgres,
+WordPress, agency work). It runs nothing on your computer, so it deploys repositories and templates. Ask before you install it.
 
 | Agent | Install |
 |---|---|
 | Claude Code | `/plugin install figala --marketplace getfigala/agent` |
 | OpenAI Codex | `codex plugin marketplace add getfigala/agent`, then `codex plugin add figala@figala` |
 | GitHub Copilot CLI | `copilot plugin install getfigala/agent` |
-| any other agent | `npx skills add getfigala/agent` (the skills only; it deploys with the CLI) |
+| any other agent | `npx skills add https://figala.dev` (skills for the CLI, which also deploys a local folder) |
 
-The same skills are listed at `https://figala.dev/.well-known/agent-skills/index.json`.
+The skills for the CLI are listed at `https://figala.dev/.well-known/agent-skills/index.json`.
 
 For the work around hosting (design, a check before launch, migrations, payments, text) there is a second, free pack that
 works with any host: [Craft skills for your agent](skills.md).
