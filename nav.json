@@ -60,6 +60,7 @@
     {"page": "choose/fixed-price-app-hosting", "title": "Fixed-price app hosting"},
     {"page": "choose/small-saas-hosting-cost", "title": "What a small SaaS costs"},
     {"page": "choose/app-hosting-with-email", "title": "Hosting that sends email"},
+    {"page": "choose/leaving-heroku", "title": "Leaving Heroku in 2027"},
     {"page": "choose/host-n8n-with-postgres", "title": "Host n8n with Postgres"},
     {"page": "choose/host-umami", "title": "Host Umami"},
     {"page": "choose/publishing-platform-hosting", "title": "Hosting for Ghost"},

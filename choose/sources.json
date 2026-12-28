@@ -2,7 +2,8 @@
  "checked": "2026-12-23",
  "read": {
   "host-umami": "2026-12-24",
-  "publishing-platform-hosting": "2026-12-25"
+  "publishing-platform-hosting": "2026-12-25",
+  "leaving-heroku": "2026-12-28"
  },
  "pages": {
   "hosting-with-mcp-server": {
@@ -460,6 +461,63 @@
     "https://resend.com/pricing"
    ]
   },
+  "leaving-heroku": {
+   "Heroku": [
+    "https://www.heroku.com/blog/an-update-on-heroku/",
+    "https://www.heroku.com/pricing/",
+    "https://devcenter.heroku.com/articles/stack",
+    "https://help.heroku.com/NQNCQTEJ/heroku-22-end-of-life-faq",
+    "https://devcenter.heroku.com/changelog-items/3750",
+    "https://devcenter.heroku.com/changelog-items/3794",
+    "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
+    "https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases",
+    "https://devcenter.heroku.com/articles/heroku-postgres-plans",
+    "https://devcenter.heroku.com/articles/heroku-postgres-backups",
+    "https://devcenter.heroku.com/articles/maintenance-mode",
+    "https://devcenter.heroku.com/articles/scheduler",
+    "https://devcenter.heroku.com/articles/connecting-heroku-postgres",
+    "https://devcenter.heroku.com/articles/connecting-heroku-redis",
+    "https://devcenter.heroku.com/articles/dynos",
+    "https://devcenter.heroku.com/articles/dyno-metadata",
+    "https://devcenter.heroku.com/articles/custom-domains",
+    "https://devcenter.heroku.com/articles/github-integration-review-apps"
+   ],
+   "Heroku's words in February 2026": [
+    "https://simonwillison.net/2026/Feb/6/an-update-on-heroku/"
+   ],
+   "Scalingo": [
+    "https://doc.scalingo.com/platform/getting-started/heroku-compatibility",
+    "https://doc.scalingo.com/platform/app/postdeploy-hook",
+    "https://doc.scalingo.com/databases/about/backup-policies",
+    "https://scalingo.com/legal-notice"
+   ],
+   "Dokku": [
+    "https://dokku.com/docs/deployment/builders/herokuish-buildpacks/",
+    "https://dokku.com/docs/advanced-usage/deployment-tasks/",
+    "https://github.com/dokku/dokku-postgres"
+   ],
+   "Render": [
+    "https://render.com/docs/migrate-from-heroku",
+    "https://render.com/docs/deploys",
+    "https://render.com/docs/postgresql-backups"
+   ],
+   "Railway": [
+    "https://docs.railway.com/platform/migrate-from-heroku",
+    "https://docs.railway.com/deployments/pre-deploy-command",
+    "https://docs.railway.com/volumes/point-in-time-recovery"
+   ],
+   "Fly.io": [
+    "https://docs.fly.io/getting-started/migrate-from-heroku",
+    "https://docs.fly.io/reference/configuration",
+    "https://fly.io/docs/mpg/",
+    "https://fly.io/changelog/managed-postgres-point-in-time-restore/"
+   ],
+   "DigitalOcean App Platform": [
+    "https://docs.digitalocean.com/products/app-platform/getting-started/migrate-from-heroku/",
+    "https://docs.digitalocean.com/products/databases/postgresql/details/features/",
+    "https://www.digitalocean.com/pricing/managed-databases"
+   ]
+  },
   "host-n8n-with-postgres": {
    "n8n": [
     "https://docs.n8n.io/deploy/host-n8n/configure-n8n/choose-n8ns-database",
@@ -780,6 +838,32 @@
   "https://docs.ghost.org/config": "20261211062107",
   "https://docs.ghost.org/update": "20261209112543",
   "https://docs.ghost.org/install/docker": "20261201133347",
-  "https://ghost.org/trademark/": "20261223232930"
+  "https://ghost.org/trademark/": "20261223232930",
+  "https://www.heroku.com/blog/an-update-on-heroku/": "20261207000045",
+  "https://help.heroku.com/NQNCQTEJ/heroku-22-end-of-life-faq": "20261212221758",
+  "https://devcenter.heroku.com/changelog-items/3750": "20260818044120",
+  "https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases": "20261028152000",
+  "https://devcenter.heroku.com/articles/heroku-postgres-backups": "20261219033028",
+  "https://devcenter.heroku.com/articles/maintenance-mode": "20261220231631",
+  "https://devcenter.heroku.com/articles/scheduler": "20261118122619",
+  "https://devcenter.heroku.com/articles/connecting-heroku-postgres": "20261026204801",
+  "https://devcenter.heroku.com/articles/connecting-heroku-redis": "20260720072442",
+  "https://devcenter.heroku.com/articles/dynos": "20261209144344",
+  "https://devcenter.heroku.com/articles/dyno-metadata": "20261104180850",
+  "https://devcenter.heroku.com/articles/custom-domains": "20261006001120",
+  "https://devcenter.heroku.com/articles/github-integration-review-apps": "20261223164437",
+  "https://simonwillison.net/2026/Feb/6/an-update-on-heroku/": "20261205123125",
+  "https://doc.scalingo.com/platform/getting-started/heroku-compatibility": "20260722011114",
+  "https://doc.scalingo.com/platform/app/postdeploy-hook": "20260905015149",
+  "https://dokku.com/docs/deployment/builders/herokuish-buildpacks/": "20260808183747",
+  "https://dokku.com/docs/advanced-usage/deployment-tasks/": "20261218202204",
+  "https://github.com/dokku/dokku-postgres": "20260715174050",
+  "https://render.com/docs/migrate-from-heroku": "20261204040838",
+  "https://render.com/docs/deploys": "20261216181150",
+  "https://docs.railway.com/platform/migrate-from-heroku": "20261125040620",
+  "https://docs.railway.com/deployments/pre-deploy-command": "20261223034937",
+  "https://docs.fly.io/getting-started/migrate-from-heroku": "20261217044143",
+  "https://docs.fly.io/reference/configuration": "20261216193043",
+  "https://docs.digitalocean.com/products/databases/postgresql/details/features/": "20261029192028"
  }
 }

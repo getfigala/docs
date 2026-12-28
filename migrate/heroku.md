@@ -1,6 +1,6 @@
 ---
 description: Move a Heroku app to Figala step by step: the Procfile as figala.toml, config vars, Heroku Postgres with a row-count check, Scheduler jobs, the domain, and what is different.
-updated: 2026-12-26
+updated: 2026-12-28
 nav: From Heroku
 ---
 
@@ -10,7 +10,8 @@ A Heroku app moves to Figala as it is: the same code, started with the same comm
 config vars move with two commands, and Figala copies the Postgres database.
 
 The old app keeps serving your users until the last step, so you can stop at any point. This page is written by Figala; what it
-says about Heroku was read in Heroku's own documentation on 24 December 2026 ([sources](#sources)).
+says about Heroku was read in Heroku's own documentation on 24 December 2026 ([sources](#sources)). If you have not decided yet:
+[Leaving Heroku in 2027](../choose/leaving-heroku.md) has the dates, the other platforms, and when to stay.
 
 ## 1. Turn the Procfile into figala.toml
 
@@ -141,8 +142,8 @@ Keep the old app for a few days. To go back, point the record at the old address
 - **Email** is part of the platform: [app email](../email.md) replaces an email add-on for transactional mail.
 - **One region**, Nuremberg in Germany. On Heroku you choose between the United States and Europe.
 - **There is no add-on marketplace.** A service you use through an add-on keeps working with its own address and key.
-- Heroku announced in 2026 that new Enterprise Account contracts are available in limited cases only; for customers who pay by
-  card it announced no price change.
+- Heroku says that new Enterprise Account contracts are available in limited cases only, and that nothing changes for customers who pay
+  by card. The versions that end in 2027 are in [Leaving Heroku in 2027](../choose/leaving-heroku.md#the-dates-in-2027).
 
 ## Let us move it, and two months of credit
 
