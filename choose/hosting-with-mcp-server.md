@@ -1,6 +1,6 @@
 ---
 description: Seventeen hosting platforms with an official MCP server, compared by what an agent can do with it: deploy a local folder, read logs, roll back, create Postgres and restore it to a point in time.
-updated: 2026-12-23
+updated: 2026-12-29
 nav: Hosting with an MCP server
 ---
 
@@ -163,3 +163,4 @@ refuses the step, and nothing changes.
 ### Which clients work?
 
 Any client that supports MCP over HTTP or stdio. We have checked Figala with Claude Code, Codex and claude.ai.
+In Claude it is in the connector directory: [claude.ai/directory/figala](https://claude.ai/directory/figala).

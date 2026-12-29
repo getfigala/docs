@@ -1,6 +1,6 @@
 ---
 description: Connect Claude Code, Codex, Cursor, VS Code, GitHub Copilot, claude.ai or any other agent to Figala, with the MCP server, the CLI or the plugin.
-updated: 2026-12-27
+updated: 2026-12-29
 nav: Connect your agent
 ---
 
@@ -62,6 +62,12 @@ Check it: ask the agent to call `whoami`. A result means the setup works, even i
 
 ## The hosted MCP server
 
+**In Claude,** open [Figala in Claude's directory](https://claude.ai/directory/figala) and connect it. It works on the web, in
+the desktop app and on the phone, and with the same Claude account the connector is in Claude Code too. On Team and
+Enterprise plans an owner adds it for the organization first, then each member signs in.
+
+**Anywhere else,** add the address of the server:
+
 <!-- tabs -->
 
 #### Claude Code
@@ -84,10 +90,10 @@ Cursor uses a client registered in advance; its id is in `https://figala.dev/age
 { "servers": { "figala": { "type": "http", "url": "https://mcp.figala.dev/mcp" } } }
 ```
 
-#### claude.ai
+#### claude.ai by hand
 
 ```text
-Settings → Connectors → Add custom connector → https://mcp.figala.dev/mcp
+Connectors → Add custom connector → https://mcp.figala.dev/mcp
 ```
 
 <!-- /tabs -->

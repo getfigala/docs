@@ -1,6 +1,6 @@
 ---
 description: Deploy your first app on Figala with your AI agent or one command, before you even have an account, then claim it.
-updated: 2026-11-20
+updated: 2026-12-29
 nav: Deploy your first app
 ---
 
@@ -65,8 +65,9 @@ code --add-mcp '{"name":"figala","type":"stdio","command":"figala","args":["mcp"
 https://mcp.figala.dev/mcp
 ```
 
-The hosted server signs in with OAuth in the browser. It cannot see your computer, so it deploys repositories and
-templates.
+In Claude, open [Figala in the connector directory](https://claude.ai/directory/figala) and connect it. In ChatGPT, add a
+connector with this address. The hosted server signs in with OAuth in the browser. It cannot see your computer, so it
+deploys repositories and templates.
 
 <!-- /tabs -->
 
