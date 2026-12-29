@@ -57,6 +57,8 @@ Destinations are stored encrypted; the dashboard and the API show only the host 
 | `project.first_live` | the first app of the organization is live; once per organization, `data.url` is its address | yes |
 | `project.setup_stuck` | nothing is live yet, at least two deployments failed, and 30 minutes passed since the last one; once per organization, `data.failure` has the reason | yes |
 | `project.first_steps` | an hour after sign-up there is no project yet; once per organization | yes |
+| `project.empty` | an hour after the last project was created, nothing was ever added to it; once per organization | yes |
+| `project.next_step` | two days after sign-up no agent is connected, or no app is live; once per organization, `data.state` is `none`, `connected` or `live` | yes |
 | `billing.payment_failed` | a payment failed | always |
 | `database.backup_failed` | continuous backup of a database is failing | yes |
 | `database.restore_test_failed` | the monthly restore test of a database failed | yes |

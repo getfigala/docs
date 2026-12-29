@@ -1,6 +1,6 @@
 ---
 description: Heroku in 2027: what the company says today, the dates that can stop a deploy or a database, whether to stay or leave, which platform takes a Procfile, and the order of a move.
-updated: 2026-12-28
+updated: 2026-12-29
 nav: Leaving Heroku in 2027
 ---
 
@@ -37,6 +37,50 @@ This page is written by Figala, one of the platforms you can move to. What it sa
 | 1 April | on Heroku-22 the first build in every 24 hours fails on purpose | |
 | **1 May** | no new deploys on Heroku-22; running apps keep running, without security updates | |
 | third quarter | Postgres 16 ends; Heroku gives no day yet | `heroku pg:info -a <app>` |
+
+### All your apps in one list
+
+With two apps you can look. With thirty you want a list. This script prints the stack, the Postgres version and the Key-Value Store
+version of every app you can see. It only reads, and it needs `jq` and a signed-in Heroku CLI.
+
+```bash
+#!/usr/bin/env bash
+# heroku-2027.sh: stack, Postgres and Key-Value Store version of every app. Reads only.
+versions() { # $1 = label in the output, the rest = the command
+  local label=$1 out; shift
+  out=$("$@" 2>/dev/null </dev/null) || { echo "could not read"; return; }
+  out=$(sed -n "s/^$label: *//p" <<<"$out" | paste -sd, -)
+  echo "${out:--}"
+}
+
+printf '%-32s %-12s %-16s %s\n' APP STACK POSTGRES KEY-VALUE
+heroku apps --all --json | jq -r '.[] | [.name, .stack.name] | @tsv' |
+while IFS=$'\t' read -r app stack; do
+  pg=$(versions 'PG Version' heroku pg:info -a "$app")
+  kv=$(versions 'Version' heroku redis:info -a "$app")
+  printf '%-32s %-12s %-16s %s\n' "$app" "$stack" "$pg" "$kv"
+done
+```
+
+Run it with `bash heroku-2027.sh`. The output looks like this:
+
+```text
+APP                              STACK        POSTGRES         KEY-VALUE
+queue-worker                     heroku-22    -                7.2.8,9.1.0
+shop-production                  heroku-22    15.13            7.2.8
+shop-staging                     heroku-24    17.6,15.13       -
+team-locked                      heroku-24    could not read   could not read
+```
+
+- **Work to do:** `heroku-22`, a Postgres that starts with `15`, a Key-Value Store that starts with `7`.
+- **Two versions in one cell** are two databases on the same app. A forgotten second one is easy to miss.
+- **`could not read`** means that the command failed, for example because you have no access to that app.
+- **`cnb`** as the stack means Cloud Native Buildpacks: the base image comes from the builder in `project.toml`, so look there.
+- **Databases on the Advanced tier** are not in the list: `heroku data:pg:info -a <app>` shows them.
+
+We ran it with Heroku CLI 11.15.0 against a test copy of the API with five invented apps. We have not run it on a live account.
+
+### If you upgrade and stay
 
 Each of them can be solved on Heroku: a newer stack, a newer Postgres, a newer Valkey. Heroku counts about 10 minutes of downtime for
 the usual Postgres upgrade. If you plan to leave within a few months anyway, move the database once, to the new platform.
