@@ -63,6 +63,7 @@
     {"page": "choose/leaving-heroku", "title": "Leaving Heroku in 2027"},
     {"page": "choose/host-n8n-with-postgres", "title": "Host n8n with Postgres"},
     {"page": "choose/host-umami", "title": "Host Umami"},
+    {"page": "choose/host-metabase", "title": "Host Metabase"},
     {"page": "choose/publishing-platform-hosting", "title": "Hosting for Ghost"},
     {"page": "choose/lovable-app-hosting", "title": "Host a Lovable app"},
     {"page": "choose/sources", "title": "Sources"}

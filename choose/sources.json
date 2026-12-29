@@ -3,7 +3,8 @@
  "read": {
   "host-umami": "2026-12-24",
   "publishing-platform-hosting": "2026-12-25",
-  "leaving-heroku": "2026-12-28"
+  "leaving-heroku": "2026-12-28",
+  "host-metabase": "2026-12-29"
  },
  "pages": {
   "hosting-with-mcp-server": {
@@ -564,6 +565,30 @@
     "https://sliplane.io/pricing"
    ]
   },
+  "host-metabase": {
+   "Metabase": [
+    "https://www.metabase.com/docs/latest/installation-and-operation/configuring-application-database",
+    "https://www.metabase.com/docs/latest/configuring-metabase/environment-variables",
+    "https://www.metabase.com/docs/latest/databases/connections/postgresql",
+    "https://www.metabase.com/docs/latest/databases/encrypting-details-at-rest",
+    "https://www.metabase.com/docs/latest/installation-and-operation/upgrading-metabase",
+    "https://www.metabase.com/docs/latest/installation-and-operation/migrating-from-h2",
+    "https://www.metabase.com/docs/latest/troubleshooting-guide/running",
+    "https://www.metabase.com/docs/latest/ai/mcp",
+    "https://github.com/metabase/metabase/security/advisories",
+    "https://www.metabase.com/license/"
+   ],
+   "Metabase Cloud": [
+    "https://www.metabase.com/pricing/",
+    "https://www.metabase.com/docs/latest/cloud/change-region"
+   ],
+   "PikaPods": [
+    "https://www.pikapods.com/apps"
+   ],
+   "Elestio": [
+    "https://elest.io/open-source/metabase"
+   ]
+  },
   "publishing-platform-hosting": {
    "Ghost": [
     "https://docs.ghost.org/hosting",
@@ -864,6 +889,19 @@
   "https://docs.railway.com/deployments/pre-deploy-command": "20261223034937",
   "https://docs.fly.io/getting-started/migrate-from-heroku": "20261217044143",
   "https://docs.fly.io/reference/configuration": "20261216193043",
-  "https://docs.digitalocean.com/products/databases/postgresql/details/features/": "20261029192028"
+  "https://docs.digitalocean.com/products/databases/postgresql/details/features/": "20261029192028",
+  "https://www.metabase.com/docs/latest/installation-and-operation/configuring-application-database": "20261030205521",
+  "https://www.metabase.com/docs/latest/configuring-metabase/environment-variables": "20261101012841",
+  "https://www.metabase.com/docs/latest/databases/connections/postgresql": "20261021153335",
+  "https://www.metabase.com/docs/latest/databases/encrypting-details-at-rest": "20261030210612",
+  "https://www.metabase.com/docs/latest/installation-and-operation/upgrading-metabase": "20261204004239",
+  "https://www.metabase.com/docs/latest/installation-and-operation/migrating-from-h2": "20261102072647",
+  "https://www.metabase.com/docs/latest/troubleshooting-guide/running": "20260720010759",
+  "https://www.metabase.com/docs/latest/ai/mcp": "20261208035602",
+  "https://github.com/metabase/metabase/security/advisories": "20261001140831",
+  "https://www.metabase.com/license/": "20261207103216",
+  "https://www.metabase.com/pricing/": "20261223124541",
+  "https://www.metabase.com/docs/latest/cloud/change-region": "20260906120801",
+  "https://elest.io/open-source/metabase": "20261203230825"
  }
 }

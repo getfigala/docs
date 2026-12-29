@@ -123,6 +123,9 @@ figala db unshare --with reports --project shop    # asks first
 `reports` gets one variable in production, named after the project that shares: `SHOP_DATABASE_URL`. `--name` gives another
 name. The parts can be referenced too, as `${{shop.PGHOST}}`, `${{shop.PGUSER}}` and so on.
 
+A tool that asks for the database in a form of its own, such as Metabase, needs the login itself: in the dashboard, **Show the login**
+next to `reports` gives the host, the user and the password. The address answers only inside `reports`.
+
 What to know before you share:
 
 - **It reads everything.** The login sees every table of the database, today's and tomorrow's. There is no choice by table.

@@ -5,7 +5,7 @@ description: Every command and option of the figala CLI, with the exit codes and
 
 # CLI reference
 
-The `figala` command, version 0.4.2. It is the same for people and for AI agents: with `--json` (the default
+The `figala` command, version 0.4.3. It is the same for people and for AI agents: with `--json` (the default
 when an agent runs it) the result is JSON on stdout, messages go to stderr, and it never prompts without a person at a
 terminal. `figala help --json` prints this page as JSON.
 
@@ -410,7 +410,7 @@ figala git connect <owner/repo> [--branch <branch>]
 
 ## figala templates
 
-Templates: list, or deploy one (direct templates at once; repository templates as a new GitHub repository).
+Templates: list, or deploy one (direct templates at once; repository templates as a new GitHub repository); without a project it creates one.
 
 ```text
 figala templates [list | deploy <id> [--repo <name> [--owner <account>] [--public]]]
