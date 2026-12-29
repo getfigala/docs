@@ -1,6 +1,6 @@
 ---
 description: Every limit of Figala in one place, honestly: the edge, the sandbox, builds, memory, databases, logs, email, names, and what Figala does not do.
-updated: 2026-12-26
+updated: 2026-12-29
 ---
 
 # Limits
@@ -29,6 +29,8 @@ Apps and builds run under gVisor, a sandbox between your code and the server's k
 - **No Docker inside the app**, no privileged containers, no kernel modules.
 - **Outgoing connections are IPv4 only**, and ports 25, 465 and 587 are closed to the internet: send mail through
   [app email](email.md) or a provider's HTTP API.
+- **No fixed outgoing address.** A connection leaves from the server the app runs on at that moment, and that can change. Do
+  not build an allow list on it. On the free plan only ports 80 and 443 are open to the internet.
 - **Memory is a hard limit.** Above it the app is restarted (`deploy.oom`); the invoice never grows.
 - **Images built for musl (Alpine) are slower** under gVisor than glibc ones (Debian, Ubuntu): prefer a glibc base image.
 
@@ -60,6 +62,9 @@ The dependency cache makes the next build faster; the first build of a project i
   each project has its own plan.
 - **One database per environment** (Postgres; MariaDB and Valkey from the Pro plan). Point-in-time restore is
   Postgres only; MariaDB restores the last daily dump, Valkey the last hourly snapshot.
+- **A database belongs to its project.** Another project can only read it, and only after you
+  [share it](databases.md#share-with-another-project): Postgres, both projects on a paid plan, at most 3 projects per database
+  and 5 connections each. The [public address](databases.md#postgres-only) does not work from inside Figala.
 - **Preview databases** start empty and are not backed up.
 - **Five buckets** per project.
 - **Logs** are kept 30 days; the free plan can search the last day. Above the plan's monthly log volume, one line in ten is kept

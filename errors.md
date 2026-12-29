@@ -354,7 +354,7 @@ The explanation reads the end of the runtime log.
 
 The app ran out of memory and was killed.
 
-- Give the service more memory: size = "1gb" in figala.toml (within the plan limit), then deploy again.
+- Give the service more memory: raise size in figala.toml (for example size = "1gb"), up to the plan limit, then deploy again.
 - Look for a memory leak or a large in-memory cache.
 
 The explanation reads the end of the runtime log.

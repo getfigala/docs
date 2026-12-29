@@ -5,7 +5,7 @@ description: Every command and option of the figala CLI, with the exit codes and
 
 # CLI reference
 
-The `figala` command, version 0.4.1. It is the same for people and for AI agents: with `--json` (the default
+The `figala` command, version 0.4.2. It is the same for people and for AI agents: with `--json` (the default
 when an agent runs it) the result is JSON on stdout, messages go to stderr, and it never prompts without a person at a
 terminal. `figala help --json` prints this page as JSON.
 
@@ -365,10 +365,10 @@ figala domains [list | add <hostname> | status <h> | verify <h> | mode <h> redir
 
 ## figala db
 
-Databases: create, status, query, connect and shell through a tunnel, backups, restore, swap or cancel, CA, pooler, public access, delete.
+Databases: create, status, query, connect and shell through a tunnel, backups, restore, swap or cancel, CA, pooler, public access, share with another project, delete.
 
 ```text
-figala db [list | create | status [name] | query [name] "<sql>" | connect [name] [--port n] | shell [name] [-- client args] | backups | restore [--to <time>] | restores | swap <id> | cancel <id> | ca | pool on|off | public on|off | delete <name>]
+figala db [list | create | status [name] | query [name] "<sql>" | connect [name] [--port n] | shell [name] [-- client args] | backups | restore [--to <time>] | restores | swap <id> | cancel <id> | ca | pool on|off | public on|off | share --with <project> | shares | unshare --with <project> | delete <name>]
 ```
 
 | Option | Description |
@@ -378,7 +378,7 @@ figala db [list | create | status [name] | query [name] "<sql>" | connect [name]
 | `--no-wait` | return without waiting |
 | `--timeout <value>` | seconds to wait (default 900) |
 | `--env <value>` | environment name (default production) |
-| `--name <value>` | create: the name (default db) |
+| `--name <value>` | create: the name (default db); share: the name the other project uses for it (default: this project's) |
 | `--engine <value>` | create: postgres (default), mariadb or valkey |
 | `--version <value>` | create: the major version |
 | `--extension <value>` | create: an extension (repeatable) |
@@ -390,6 +390,7 @@ figala db [list | create | status [name] | query [name] "<sql>" | connect [name]
 | `--backup <value>` | restore: the id of a base backup (figala db backups); on the free plan this or the latest state |
 | `--out <value>` | ca: the file (default <name>-ca.pem) |
 | `--allow <value>` | public on: an allowed CIDR (repeatable) |
+| `--with <value>` | share, unshare: the project that reads it (Postgres, read only; both projects on a paid plan) |
 | `--port <value>` | connect: the local port (default: a free one) |
 | `--show-password` | connect: print the password (always for a person at a terminal) |
 

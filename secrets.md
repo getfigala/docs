@@ -1,6 +1,6 @@
 ---
 description: How Figala stores secrets. Encryption of variables, who can read a value, where it is masked and where it is not, builds, previews, agents, rotation after a leak, export and deletion.
-updated: 2026-12-24
+updated: 2026-12-29
 nav: How secrets are handled
 ---
 
@@ -98,7 +98,7 @@ What can be replaced on Figala:
 | SMTP credential | `figala mail smtp revoke <id>`, then `figala mail smtp create` |
 | Keys of a bucket | `POST /v1/buckets/{id}/keys`, or the bucket's page in the dashboard |
 | A generated secret | `figala env set SESSION_SECRET --stdin` with a new value |
-| Password of a database | Not available yet. Access from the internet is off by default, and `figala db public off` closes it at once; inside the cluster no other project can reach the database |
+| Password of a database | Not available yet. Access from the internet is off by default, and `figala db public off` closes it at once; inside the cluster only a project you [share it](databases.md#share-with-another-project) with can reach the database, with a login of its own that ends with the share |
 
 ## Export and deletion
 

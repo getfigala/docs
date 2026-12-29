@@ -11,7 +11,7 @@ browser) and deploys repositories and templates. How to add either to your agent
 
 The server's instructions to the model:
 
-> Figala is a European app platform: these tools deploy apps with databases, domains and email, read logs and roll back. Start with whoami (locally: if nobody is signed in, deploy still works for a folder before sign-in, or login gives the user a link). Deployments are asynchronous: deploy returns deployment_id, then call deployment_status with wait_seconds 50 until it is live or failed; on failure call explain_failure and fix the code. Results never contain secrets. Money (plans, payment) and deleting are not tools: the result gives the user a link to the panel, deletion is in the CLI or the panel. Errors carry next_step: follow it before asking the user.
+> Figala is a European app platform: these tools deploy apps with databases, domains and email, read logs and roll back. Start with whoami (locally: if nobody is signed in, deploy still works for a folder before sign-in, or login gives the user a link). Deployments are asynchronous: deploy returns deployment_id, then call deployment_status with wait_seconds 50 until it is live or failed; on failure call explain_failure and fix the code. Results never contain secrets. Paying, changing a plan and deleting a project, service or database are not tools: the result gives the user a link to the panel, deletion is in the CLI or the panel. A new project on the Pro plan needs the user's agreement (confirm). Errors carry next_step: follow it before asking the user.
 
 ## Scopes and confirmations
 
@@ -19,7 +19,9 @@ The server's instructions to the model:
   projects and restores data. `admin` includes `deploy`, `deploy` includes `read`; the user chooses the level when
   connecting.
 - **A person confirms** the destructive tools (rollback, scaling to 0, putting a preview to sleep) and approving a fork's
-  preview. Paying, changing the plan and deleting are not tools: the result gives the user a link to the dashboard.
+  preview. Paying, changing the plan and deleting a project, service or database are not tools: the result gives the user a
+  link to the dashboard. `create_project` with the Pro plan asks first: with a live subscription the project goes on the next
+  invoice.
 - **Results never contain secrets**: variable values that are secret come back as `null`.
 
 | Tool | What it does | Scope | Where |
@@ -100,7 +102,7 @@ Scope `read` · local and hosted · read-only, idempotent
 
 ## create_project
 
-A new project with its production environment; the address is <slug>.figala.app. The default plan is free: no card, deploy right away. A paid plan needs a live subscription: without one the project is created on the free plan and the result has payment_required and checkout_url (the checkout moves this project to the requested plan): give that link to the user, money is never handled here.
+A new project with its production environment; the address is <slug>.figala.app. The default plan is free: no card, deploy right away. A paid plan needs a live subscription: without one the project is created on the free plan and the result has payment_required and checkout_url (the checkout moves this project to the requested plan): give that link to the user, no payment is taken here. With a live subscription a new Pro project goes on the next invoice, prorated: call it first without confirm, tell the user, then call again with confirm: true.
 
 Scope `admin` · local and hosted
 
@@ -109,6 +111,7 @@ Scope `admin` · local and hosted
 | `name` (required) | string | Display name |
 | `slug` | string | 3-24 characters [a-z0-9-], starts with a letter, no --; default: derived from the name |
 | `plan` | `free` \| `pro` \| `pool` | Default: free (forever free, on <name>.figala.app), or pool in an organization on the Business plan (its projects share one pool) |
+| `confirm` | boolean | plan pro: true after the user agreed to the paid plan |
 
 ## validate_config
 
@@ -545,13 +548,13 @@ Scope `read` · local and hosted · read-only, idempotent
 
 ## manage_project
 
-What has no tool of its own. Settings: read_config (the live figala.toml, no secret values), apply_config (toml; dry_run true only says what would change). Free project: pause (the app and database stop, the data stays), resume, rename (address; the old one redirects for 30 days). Handover: transfer (an organization's slug or an email gets an offer by email; after they accept, the project is theirs), transfers, cancel_transfer. File storage: files (one folder), file_link (download or upload address, 15 minutes). Notifications of the organization: notifications (channels, events), set_notification, connect_channel (telegram: a link for the user; Slack and Discord addresses are secret, so with the CLI or the panel), test_channel, remove_channel. members lists the people; changing them is for a signed-in person in the panel.
+What has no tool of its own. Settings: read_config (the live figala.toml, no secret values), apply_config (toml; dry_run true only says what would change). Free project: pause (the app and database stop, the data stays), resume, rename (address; the old one redirects for 30 days). Handover: transfer (an organization's slug or an email gets an offer by email; after they accept, the project is theirs), transfers, cancel_transfer. Shared database: share_database (another project of the organization reads this project's Postgres, read only, both on a paid plan), shared_databases (who reads it, and what this project reads), unshare_database. File storage: files (one folder), file_link (download or upload address, 15 minutes). Notifications of the organization: notifications (channels, events), set_notification, connect_channel (telegram: a link for the user; Slack and Discord addresses are secret, so with the CLI or the panel), test_channel, remove_channel. members lists the people; changing them is for a signed-in person in the panel.
 
 Scope `deploy` · local and hosted
 
 | Parameter | Type | Description |
 |---|---|---|
-| `action` (required) | `read_config` \| `apply_config` \| `pause` \| `resume` \| `rename` \| `transfer` \| `transfers` \| `cancel_transfer` \| `files` \| `file_link` \| `notifications` \| `set_notification` \| `connect_channel` \| `test_channel` \| `remove_channel` \| `members` |  |
+| `action` (required) | `read_config` \| `apply_config` \| `pause` \| `resume` \| `rename` \| `transfer` \| `transfers` \| `cancel_transfer` \| `share_database` \| `shared_databases` \| `unshare_database` \| `files` \| `file_link` \| `notifications` \| `set_notification` \| `connect_channel` \| `test_channel` \| `remove_channel` \| `members` |  |
 | `project` | string | Project slug or id (list_projects shows them). Locally it defaults to the project linked to the folder (figala.toml or .figala). |
 | `toml` | string | apply_config: the whole figala.toml |
 | `dry_run` | boolean | apply_config: only say what would change |
@@ -559,6 +562,8 @@ Scope `deploy` · local and hosted
 | `to` | string | transfer: the receiver's organization slug or email |
 | `note` | string | transfer: a short message in the email, without links |
 | `transfer_id` | string | cancel_transfer: the id from transfers |
+| `reader` | string | share_database, unshare_database: the project that reads it (slug or id) |
+| `share_name` | string | share_database: the name it gets there (default: this project's) |
 | `bucket` | string | files, file_link: the storage's name (default: the only one) |
 | `folder` | string | files: the folder; default the root |
 | `key` | string | file_link: the file's path |

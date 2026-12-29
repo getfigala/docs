@@ -1,6 +1,6 @@
 ---
-description: Postgres, MariaDB and Valkey on Figala: creating a database, the variables the app gets, backups, point-in-time restore, tunnels, read-only queries and public access.
-updated: 2026-12-27
+description: Postgres, MariaDB and Valkey on Figala: creating a database, the variables the app gets, backups, point-in-time restore, tunnels, read-only queries, sharing with another project and public access.
+updated: 2026-12-29
 ---
 
 # Databases
@@ -103,6 +103,40 @@ figala db query "select * from orders where id = \$1" --param 42
 A query is read-only unless you pass `--write` (admin, asks first). It returns 200 rows by default, at most 5000
 (`--limit`), and stops after 15 seconds. With MCP it is `query_database`, always read-only. Postgres only.
 
+## Share with another project
+
+A reporting tool or a second app often needs the data of another project. On a paid plan, a project can read the Postgres
+database of another project of the same organization, at no extra cost. Both projects are on Pro or Business, and an owner or
+an admin turns it on:
+
+- in the dashboard: the database, **Connect**, **Share with another project**;
+- with MCP: `manage_project` with the action `share_database`, `shared_databases` or `unshare_database`;
+- with the CLI (0.4.2 or newer), here with `shop` as the project that has the database and `reports` as the one that reads it:
+
+```bash
+figala db share --with reports --project shop      # ready in about a minute
+figala redeploy --project reports                  # its apps get SHOP_DATABASE_URL
+figala db shares --project shop                    # who reads it
+figala db unshare --with reports --project shop    # asks first
+```
+
+`reports` gets one variable in production, named after the project that shares: `SHOP_DATABASE_URL`. `--name` gives another
+name. The parts can be referenced too, as `${{shop.PGHOST}}`, `${{shop.PGUSER}}` and so on.
+
+What to know before you share:
+
+- **It reads everything.** The login sees every table of the database, today's and tomorrow's. There is no choice by table.
+- **It cannot write**, create or drop anything, with two exceptions: it can make temporary tables, and it can call your
+  functions. A function declared `SECURITY DEFINER` runs with the owner's rights, so one that writes would write. Close such a
+  function with `revoke execute on function <name> from public`.
+- **5 connections per project that reads, 3 projects per database.** Set the pool of your tool to 5 or less.
+- **It is the same database.** A heavy query from `reports` slows `shop` down, and a long read can hold up a migration of `shop`.
+- **Stopping** closes the access within a minute. A query that is already running is cut about two minutes later.
+- It ends by itself when either project or the database is deleted, a project moves to another organization, or to the free
+  plan. A [restore](#backups-and-restore) keeps the shares you have now, and does not bring back one you stopped.
+
+Preview databases cannot be shared. The connection is TLS and stays inside the cluster.
+
 ## Postgres only
 
 - **Extensions** (`extensions` in `figala.toml`, or `--extension`): `pgvector`, `postgis`, `postgis_topology`,
@@ -114,3 +148,5 @@ A query is read-only unless you pass `--write` (admin, asks first). It returns 2
 - **Public access:** `figala db public on --allow 203.0.113.0/24` opens `<db>--<project>.db.figala.app` to the
   addresses you list. Connect with full certificate checks: `figala db ca` saves the database's CA
   (`sslmode=verify-full`).
+  The address is for programs outside Figala: an app on Figala cannot use it. To read a database from another project,
+  [share it](#share-with-another-project).
