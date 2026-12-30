@@ -103,7 +103,7 @@ that is not on GitHub. Read the report again any time with `GET /v1/imports/{id}
 
 Paste the `.env` of the old platform onto a service with `POST /v1/imports/{id}/variables`
 (`{"service_id": "…", "env": "KEY=value\n…"}`). Every value is stored as a secret. The old platform's own variables
-are skipped: `VERCEL_*`, `NETLIFY_*`, `RAILWAY_*`, `RENDER_*`, `HEROKU_*`, `KOYEB_*`, `FLY_*`,
+are skipped: `VERCEL_*`, `NETLIFY_*`, `RAILWAY_*`, `RENDER_*`, `HEROKU_*`, `KOYEB_*`, `FLY_*`, `ECTO_IPV6`,
 `COOLIFY_*`, `DENO_DEPLOY`, `DENO_DEPLOYMENT_ID`, `DENO_TIMELINE`, `PORT`, `NODE_ENV`, and `FIGALA_*`. The response lists the keys, never the values. The next deployment starts with them.
 
 ## Database

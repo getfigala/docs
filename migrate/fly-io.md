@@ -67,6 +67,10 @@ figala env push .env
 
 Every value is stored as a secret; with an agent it is `set_env`. Code that reads `FLY_REGION`, `FLY_APP_NAME` or `PRIMARY_REGION` needs a value of your own, or the line can go. Delete the `.env` file when you are done.
 
+**Phoenix:** `fly launch` writes the node name, the cluster and an IPv6 setting of Fly.io into `rel/env.sh.eex`. Figala leaves those lines out of
+the build, and the build log names the file; your repository stays as it is. If `ECTO_IPV6` is among your variables, leave it behind: a
+database on Figala has an IPv4 address.
+
 ## 3. Copy the Postgres database
 
 Fly's Managed Postgres cannot be reached from the internet, so copy it from your own computer. In one terminal:

@@ -1,6 +1,6 @@
 ---
 description: Thirteen app hosting platforms that run in Europe, compared by the company behind them, the owner of the servers, Postgres backups, background jobs and the entry price with a database.
-updated: 2026-12-26
+updated: 2026-12-30
 nav: European app hosting
 ---
 
@@ -56,6 +56,7 @@ test database, a month, net. Except for Figala, Pethost and the one-price rows i
 
 The entry prices hide differences. Sliplane also lets you run your own Postgres container on the server you pay for, at no
 extra cost and without managed backups. Hostim.dev and Nodion are the cheapest for one small app; Pethost for many small ones.
+[Hosting prices](hosting-prices.md) has the app, the database, the traffic and the seats one by one, and is read again every month.
 
 ## What "in the EU" can mean
 

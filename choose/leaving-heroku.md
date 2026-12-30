@@ -1,6 +1,6 @@
 ---
 description: Heroku in 2027: what the company says today, the dates that can stop a deploy or a database, whether to stay or leave, which platform takes a Procfile, and the order of a move.
-updated: 2026-12-29
+updated: 2026-12-30
 nav: Leaving Heroku in 2027
 ---
 
@@ -111,7 +111,8 @@ reason to leave has to be yours, not a headline.
 | **DigitalOcean App Platform** | becomes an app spec | a `PRE_DEPLOY` job | 7 days, from $15 | a company with machines and networks next to the app |
 | **Figala** | becomes [`figala.toml`](../migrate/heroku.md#1-turn-the-procfile-into-figalatoml), by hand or by your agent | `predeploy` | 14 days, in Pro | one fixed price with database, email and domain; EU servers |
 
-What the whole app costs on each, item by item: [What it costs to host a small SaaS](small-saas-hosting-cost.md). There Heroku is about
+What the whole app costs on each, item by item: [What it costs to host a small SaaS](small-saas-hosting-cost.md); the single prices,
+read again every month: [Hosting prices](hosting-prices.md). In the first one Heroku is about
 $64 with a database that has point-in-time restore and about $23 with daily backups; Figala Pro is 12 €<!--ar-->.
 
 ## The order of a move

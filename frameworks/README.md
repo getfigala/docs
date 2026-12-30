@@ -186,8 +186,11 @@ engine = "postgres"
 ### Elixir and Deno
 
 A Phoenix app runs its release with the web server on and `PHX_HOST` set to its Figala address; after you connect your own domain, set
-`PHX_HOST` to that. It needs `SECRET_KEY_BASE`. A Deno app runs the `build` task if there is one, and then the `start` task, unless that one watches
-the files; without a `start` task it runs `main.ts`.
+`PHX_HOST` to that. It needs `SECRET_KEY_BASE`. The lines that `fly launch` writes into `rel/env.sh.eex` stay out of the build, because they
+only work on Fly.io.
+
+A Deno app runs the `build` task if there is one, and then the `start` task, unless that one watches the files; without a `start` task it
+runs `main.ts`.
 
 ## Ports
 

@@ -1,6 +1,6 @@
 ---
 description: App hosting with a fixed monthly price instead of usage-based billing: what is in the price, what happens above the limit, and which "fixed" prices still have a traffic fee.
-updated: 2026-12-26
+updated: 2026-12-30
 nav: Fixed-price app hosting
 ---
 
@@ -44,7 +44,8 @@ $16.99; the database is MySQL.
 2. **What does the app do at the limit?** It can slow down, restart, answer with errors or be suspended. Each of these is
    better known before the busy day.
 3. **What is outside the price?** Add the database, its backups, a second service, email and the custom domain, and
-   compare that sum. [What hosting a small SaaS costs](small-saas-hosting-cost.md) does it for one workload.
+   compare that sum. [What hosting a small SaaS costs](small-saas-hosting-cost.md) does it for one workload, and
+   [Hosting prices](hosting-prices.md) lists each item for 24 platforms.
 
 ## Fixed price and AI agents
 
