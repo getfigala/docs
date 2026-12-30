@@ -32,6 +32,7 @@
     {"page": "migrate/netlify", "title": "Netlify", "literal": true},
     {"page": "migrate/coolify", "title": "Coolify", "literal": true},
     {"page": "migrate/koyeb", "title": "Koyeb", "literal": true},
+    {"page": "migrate/zeabur", "title": "Zeabur", "literal": true},
     {"page": "migrate/deno-deploy", "title": "Deno Deploy", "literal": true},
     {"page": "migrate/val-town", "title": "Val Town", "literal": true}
   ] },

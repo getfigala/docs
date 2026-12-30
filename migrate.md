@@ -1,6 +1,6 @@
 ---
-description: Move an app to Figala from Heroku, Render, Railway, Fly.io, Vercel, Netlify, Coolify, Koyeb, Deno Deploy, Val Town, Lovable or Bolt: a guide per platform, the compatibility report, the variables, the Postgres database with a row-count check, and the domain switch.
-updated: 2026-12-25
+description: Move an app to Figala from Heroku, Render, Railway, Fly.io, Vercel, Netlify, Coolify, Koyeb, Zeabur, Deno Deploy, Val Town, Lovable or Bolt: a guide per platform, the compatibility report, the variables, the Postgres database with a row-count check, and the domain switch.
+updated: 2026-12-30
 nav: Migrate from another platform
 ---
 
@@ -55,6 +55,7 @@ out, and lists what is different or missing on Figala:
 | [Netlify](migrate/netlify.md) | `netlify.toml`, functions, forms, scheduled functions, environment variables |
 | [Coolify](migrate/coolify.md) | applications, Docker Compose resources, databases, scheduled tasks |
 | [Koyeb](migrate/koyeb.md) | services, environment variables, a Database Service |
+| [Zeabur](migrate/zeabur.md) | services, variables, Postgres from the live database or from a downloaded backup, files |
 | [Deno Deploy](migrate/deno-deploy.md) | `Deno.serve` apps, Deno KV, `Deno.cron`, a Prisma Postgres database |
 | [Val Town](migrate/val-town.md) | HTTP and cron vals, `std/sqlite`, `std/blob` |
 | Lovable or Bolt | [Host a Lovable app](choose/lovable-app-hosting.md) |

@@ -1,6 +1,6 @@
 ---
 description: Connect Claude Code, Codex, Cursor, VS Code, GitHub Copilot, claude.ai or any other agent to Figala, with the MCP server, the CLI or the plugin.
-updated: 2026-12-29
+updated: 2026-12-30
 nav: Connect your agent
 ---
 
@@ -127,7 +127,11 @@ WordPress, agency work). It runs nothing on your computer, so it deploys reposit
 | Claude Code | `/plugin install figala --marketplace getfigala/agent` |
 | OpenAI Codex | `codex plugin marketplace add getfigala/agent`, then `codex plugin add figala@figala` |
 | GitHub Copilot CLI | `copilot plugin install getfigala/agent` |
+| DeepSeek Harness (DSH) | `dsh plugin --profile web add github:getfigala/dsh-figala`; in DSH Desktop: **Plugins → Add plugin** |
 | any other agent | `npx skills add https://figala.dev` (skills for the CLI, which also deploys a local folder) |
+
+The [DSH plugin](https://github.com/getfigala/dsh-figala) has the skills for the CLI and the hosted server together, so it
+deploys a local folder too.
 
 The skills for the CLI are listed at `https://figala.dev/.well-known/agent-skills/index.json`.
 
