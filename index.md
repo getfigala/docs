@@ -93,7 +93,7 @@ At the end the agent gives you a claim link. Open it, sign in with GitHub, Googl
 1. **Open the link.** It shows what was deployed: the services, the database, the address.
 2. **Sign in or sign up.** The project moves to your personal organization as a free project, at `<name>.figala.app`.
    No card is needed; your own domain and an app that never sleeps come with Pro.
-3. **Done.** Connect GitHub, and every push deploys.
+3. **Done.** Run `figala git connect owner/name` in the folder, and every push to GitHub deploys.
 
 An app deployed before sign-in waits one hour for you; a claim link works for 15 minutes, and `figala claim` gives a new
 one. More: [Deploy before sign-in](claim.md).

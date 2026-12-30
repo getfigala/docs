@@ -16,8 +16,9 @@ the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom doma
 
 - **From your folder:** `npx figala deploy`. The CLI packs the folder without `.env*`, `.git` and installed packages, builds it and
   waits until the app is live. Without an account it deploys anyway and prints a link to claim the app.
-- **From GitHub:** connect the repository (`figala git connect owner/name`, or `connect_git`); every push to the branch
-  deploys, and with the Pro plan every pull request gets a preview with its own address.
+- **From GitHub:** in the dashboard open **Deploy a repository** and pick it, or run `figala git connect owner/name` (an
+  agent: `connect_git`, then `deploy`). It builds right away, and after that every push to the branch deploys. With the Pro
+  plan every pull request gets a preview with its own address.
 - **With your AI agent:** ask it to put the app online on Figala and give it `https://figala.dev/agents.md`.
 - **From the template:** `figala templates deploy django --repo my-app`.
 
@@ -69,6 +70,7 @@ The health check (`health`) must answer 2xx when the app is ready; until then no
   SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG
   ```
 
+  If you list hosts in `ALLOWED_HOSTS`, keep the `figala.app` address among them: the health check asks for it.
   With a custom domain add it to `CSRF_TRUSTED_ORIGINS`, otherwise the admin's sign-in form answers 403.
 - **The database:** `DATABASE_URL` is a normal `postgresql://` address; `dj-database-url` or a few lines with `urllib.parse` turn it
   into the `DATABASES` entry.

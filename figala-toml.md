@@ -58,8 +58,8 @@ One table per service; the name is 1-20 characters `[a-z0-9-]`, starts with a le
 | `start` | string | start command; optional: the detected one or the image's own |
 | `command` | string | cron: the command to run (instead of start) |
 | `dockerfile` | string | path of the Dockerfile in the repository; without it, a file named Dockerfile in the root directory of the service is used, unless build is set |
-| `port` | integer | (1-65535) |
-| `health` | string | health check path (starts with /); without it, a TCP check on the port |
+| `port` | integer | the port the app listens on, also given to it as PORT; without it, the port the image exposes (EXPOSE in the Dockerfile or in its base image) or 3000, and then the port the app's log names (1-65535) |
+| `health` | string | health check path (starts with /), requested with the figala.app address of the service as the host name; without it, a TCP check on the port |
 | `predeploy` | string | pre-deploy command (migration): runs once before the switch; on failure the old version stays |
 | `size` | `256mb`, `512mb`, `1gb`, `2gb`, `4gb` | memory; the apps of the project together within the plan limit |
 | `replicas` | integer | instances (0 stops the service); without it, one; more instances share the memory and CPU of the plan and run on separate machines (0-10) |
@@ -77,12 +77,16 @@ One table per service; the name is 1-20 characters `[a-z0-9-]`, starts with a le
 
 ### services.\<name\>.env.\<KEY\>
 
-A value is a string, or a table:
+A value is a string, or one of these tables:
 
 | Key | Type | Description |
 |---|---|---|
 | `value` (required) | string | (at most 32768 characters) |
 | `build` | boolean | build-time as well (NEXT_PUBLIC_, VITE_ and similar are by default) |
+
+| Key | Type | Description |
+|---|---|---|
+| `generate` (required) | `"secret"` | a random secret (64 hex characters), generated on the first apply and kept afterwards |
 
 ## [databases.\<name\>]
 

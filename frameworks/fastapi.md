@@ -1,6 +1,6 @@
 ---
 description: Deploy a FastAPI app with PostgreSQL on servers in the EU: the tested figala.toml with uvicorn, migrations before each release, async connections, limits and what to do when it fails.
-updated: 2026-12-26
+updated: 2026-12-30
 ---
 
 # Deploy FastAPI on Figala
@@ -16,8 +16,9 @@ the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom doma
 
 - **From your folder:** `npx figala deploy`. The CLI packs the folder without `.env*`, `.git` and installed packages, builds it and
   waits until the app is live. Without an account it deploys anyway and prints a link to claim the app.
-- **From GitHub:** connect the repository (`figala git connect owner/name`, or `connect_git`); every push to the branch
-  deploys, and with the Pro plan every pull request gets a preview with its own address.
+- **From GitHub:** in the dashboard open **Deploy a repository** and pick it, or run `figala git connect owner/name` (an
+  agent: `connect_git`, then `deploy`). It builds right away, and after that every push to the branch deploys. With the Pro
+  plan every pull request gets a preview with its own address.
 - **With your AI agent:** ask it to put the app online on Figala and give it `https://figala.dev/agents.md`.
 - **From the template:** `figala templates deploy fastapi --repo my-app`.
 
@@ -45,6 +46,7 @@ engine = "postgres"
 ```
 
 - `main:app` is the file and the variable of your app; for a package it is for example `app.main:app`.
+- Without a `start`, Figala [finds the app in the usual files](README.md#python-without-a-start-command) and starts it with uvicorn.
 - `--forwarded-allow-ips '*'` makes uvicorn read the original scheme, so redirects and `request.url` say `https`. Only
   Figala's proxy and the project's own services can reach the app, so trusting them is safe here.
 - `predeploy` runs once per deployment with the new image, before traffic switches; if it fails, the old version keeps

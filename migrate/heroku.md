@@ -18,6 +18,7 @@ says about Heroku was read in Heroku's own documentation on 24 December 2026 ([s
 | On Heroku | On Figala |
 |---|---|
 | `web:` in the `Procfile` | a service with `primary = true` and `start` |
+| `web: heroku-php-apache2 web/`, or the name of a Go program | leave `start` out: the build reads the folder or the program from the `Procfile`, and starts the app with it |
 | `worker:` and other process types | a service with `type = "worker"` (Pro plan and up) |
 | `release:` | `predeploy` on the web service: it runs once before the switch, and if it fails the old version stays |
 | Heroku Scheduler | a service with `type = "cron"`, `schedule` (UTC) and `command` |

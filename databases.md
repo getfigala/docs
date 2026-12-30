@@ -103,6 +103,17 @@ figala db query "select * from orders where id = \$1" --param 42
 A query is read-only unless you pass `--write` (admin, asks first). It returns 200 rows by default, at most 5000
 (`--limit`), and stops after 15 seconds. With MCP it is `query_database`, always read-only. Postgres only.
 
+## A database outside Figala
+
+An app can use a database that runs somewhere else. The rules of [outgoing connections](limits.md#the-sandbox) apply:
+
+- **Free plan and before sign-in:** ports 80 and 443 are open to the internet, so a connection to 5432, 3306, 6379 or 27017
+  times out. A driver that works over HTTPS connects; on the Pro plan the database ports are open.
+- **IPv4 only.** A host name with only an IPv6 address is unreachable. For Supabase, use the connection pooler address.
+- **No fixed outgoing address**, so the database cannot allow the app by its address.
+
+A build opens ports 80 and 443 only, on every plan. Run migrations in the [pre-deploy command](#migrations).
+
 ## Share with another project
 
 A reporting tool or a second app often needs the data of another project. On a paid plan, a project can read the Postgres

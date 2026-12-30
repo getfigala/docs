@@ -1,6 +1,6 @@
 ---
 description: Environment variables on Figala: secrets by default, public prefixes, build-time values, scopes, references to databases and other services, generated secrets, and the automatic variables.
-updated: 2026-12-24
+updated: 2026-12-29
 nav: Variables and secrets
 ---
 
@@ -27,6 +27,20 @@ Names that start with `NEXT_PUBLIC_`, `VITE_`, `PUBLIC_`, `NUXT_PUBLIC_`, `REACT
 are not secret and are also given to the build, because the framework puts them into the code the browser gets.
 Changing one needs a new build (`figala deploy`, or a push). Any other variable can be made available to the build with
 `--build`.
+
+`figala deploy` leaves every `.env` file on your machine. It names the variables with a public prefix that the files have and
+Figala does not, so you can set them before the page is built without them.
+
+### In a Dockerfile
+
+A Dockerfile has to ask for a build-time variable. One with a public prefix arrives as a build argument; every other one is
+a secret mount, so its value does not stay in the image.
+
+```dockerfile
+ARG VITE_API_URL
+RUN npm run build
+RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN,env=SENTRY_AUTH_TOKEN npm run upload-sourcemaps
+```
 
 ## Scopes
 
@@ -74,7 +88,7 @@ Every service gets these; the names are reserved, as is every name that starts w
 
 | Variable | Value |
 |---|---|
-| `PORT` | the port the app must listen on, on `0.0.0.0` |
+| `PORT` | the port the app must listen on, on `0.0.0.0`: the service's `port`, else the port the image exposes (`EXPOSE`), else 3000; when the app's log names another port, [Figala follows it](frameworks/README.md#ports) |
 | `HOSTNAME` | `0.0.0.0` |
 | `FIGALA_ENVIRONMENT` | `production`, or the preview's name (`pr-12`) |
 | `FIGALA_DEPLOYMENT_ID` | the id of the running deployment |

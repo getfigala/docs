@@ -56,7 +56,15 @@ code --add-mcp '{"name":"figala","type":"stdio","command":"figala","args":["mcp"
 The same in a workspace file, `.vscode/mcp.json`:
 `{ "servers": { "figala": { "type": "stdio", "command": "figala", "args": ["mcp"] } } }`.
 
+#### Gemini CLI
+
+```bash
+gemini mcp add -s user figala figala mcp
+```
+
 <!-- /tabs -->
+
+Any other client that starts local (stdio) servers: the command is `figala`, with the argument `mcp`.
 
 Check it: ask the agent to call `whoami`. A result means the setup works, even if nobody is signed in yet.
 
@@ -97,6 +105,13 @@ Connectors → Add custom connector → https://mcp.figala.dev/mcp
 ```
 
 <!-- /tabs -->
+
+The hosted server has no dynamic client registration: a client identifies itself with a client metadata document, or with an
+id registered in advance (Cursor). These clients rely on dynamic registration, so use the local server with them:
+
+- **Gemini CLI** ([its docs](https://geminicli.com/docs/tools/mcp-server/)): `gemini mcp add -s user figala figala mcp`
+- **Cline** ([its changelog, 4.1.7](https://github.com/cline/cline/blob/main/CHANGELOG.md)): the command `figala` with the argument `mcp`
+- **mcp-remote** ([its README](https://github.com/geelen/mcp-remote#readme)): leave it out, and give your client `figala mcp` directly
 
 When the agent connects, the browser asks you to sign in and to choose the organization and the access level: `read`,
 `deploy` or `admin` (`admin` includes `deploy`, `deploy` includes `read`). The token works in that organization only.

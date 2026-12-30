@@ -5,7 +5,7 @@ description: Every command and option of the figala CLI, with the exit codes and
 
 # CLI reference
 
-The `figala` command, version 0.4.3. It is the same for people and for AI agents: with `--json` (the default
+The `figala` command, version 0.4.4. It is the same for people and for AI agents: with `--json` (the default
 when an agent runs it) the result is JSON on stdout, messages go to stderr, and it never prompts without a person at a
 terminal. `figala help --json` prints this page as JSON.
 
@@ -262,7 +262,7 @@ figala deployments [--service <s>]
 
 ## figala redeploy
 
-Deploy the live version again, without a build (new variables take effect).
+Deploy the live version again, without a build (new variables take effect); with nothing live yet, the last attempt.
 
 ```text
 figala redeploy [--service <s>] [--no-wait]
@@ -396,10 +396,10 @@ figala db [list | create | status [name] | query [name] "<sql>" | connect [name]
 
 ## figala git
 
-Connect the service to a GitHub repository: a push deploys.
+Connect a GitHub repository and build it; after that a push deploys. Without a project it creates one.
 
 ```text
-figala git connect <owner/repo> [--branch <branch>]
+figala git connect <owner/repo> [--branch <branch>] [--no-deploy]
 ```
 
 | Option | Description |
@@ -407,6 +407,7 @@ figala git connect <owner/repo> [--branch <branch>]
 | `--project <value>` | project slug or id (default: the linked one) |
 | `--service <value>` | service name (default: the primary one) |
 | `--branch <value>` | the branch (default: the repository's default) |
+| `--no-deploy` | only connect: the next push deploys |
 
 ## figala templates
 

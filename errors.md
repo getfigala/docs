@@ -55,7 +55,8 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `auth.sandbox_not_allowed` | Sign in first: run `figala login` (or set FIGALA_TOKEN); signed-in deployments have no such limit. |
 | `auth.session_required` | This needs the user's own signed-in session: ask the user to do it in the Figala dashboard. |
 | `auth.token_not_allowed` | This needs the user's own signed-in session: ask the user to do it in the Figala dashboard. |
-| `billing.payment_required` | Read reason and hint: usually the user opens the checkout_url (it moves the named project to Pro, or the organization to Business), then retry. The free plan keeps running meanwhile. |
+| `auth.two_factor_required` | The user turns on two-step sign-in on their account page (https://figala.dev/dashboard, account menu); after that the same request works. An organization can require it from every member. |
+| `billing.payment_required` | Read reason and hint: usually the user opens the checkout_url (it moves the named project to Pro, or the organization to Business), then retry. A project on the free plan keeps running meanwhile. |
 | `claim.invalid_code` | Ask the agent for a new claim link (POST /v1/sandbox/deployments/{id}/claim); a link lives 15 minutes. |
 | `config.compose_invalid` | Send the text of a Docker Compose file (docker-compose.yml) with at least one service that runs your app; the message says what could not be read. |
 | `config.invalid` | Fix figala.toml at each details[].path (with line and column for TOML syntax errors), check it with POST /v1/config/validate (the validate_config tool), then apply it again. |
@@ -64,6 +65,7 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `github.not_configured` | GitHub is not available on Figala's side right now: deploy the folder instead, or retry later. |
 | `github.not_linked` | The user signs in with GitHub: give them the github_signin_url, then retry. |
 | `github.token_expired` | The user signs in with GitHub: give them the github_signin_url, then retry. |
+| `github.unavailable` | GitHub did not answer: retry in a minute. Nothing was changed. |
 | `github.user_required` | This needs the user's own signed-in session (the repository is created in their GitHub account): ask the user to do it in the dashboard, or use `figala login`. |
 | `idempotency.in_progress` | Retry the same request with the same Idempotency-Key in a few seconds. |
 | `idempotency.key_reused` | Use a new Idempotency-Key: this one belongs to a different request. |
@@ -72,6 +74,10 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `org.not_selected` | Send the Figala-Org header with the organization id; GET /v1/me lists your organizations. |
 | `org.on_hold` | Wait: new accounts like this one are checked, and the hold ends within two business days at the latest; free projects deploy after it. Nothing to fix in the code. A paid plan is not held; support@figala.dev can look at it sooner. |
 | `preview.changed` | Read the new commit of the pull request (head_sha in GET /v1/projects/{id}), then approve again with that sha. |
+| `project.name_invalid` | Choose another name: `figala deploy --project <name>`, `project` in figala.toml, or the name in the create_project tool. `figala check-name <name>`, or GET /v1/names/check?project=<name>, says whether a name is free. |
+| `project.name_taken` | Choose another name: `figala deploy --project <name>`, `project` in figala.toml, or the name in the create_project tool. `figala check-name <name>`, or GET /v1/names/check?project=<name>, says whether a name is free. |
+| `project.not_empty` | Connect the repository to the existing service (PUT /v1/services/{id}/source), or use an empty project. |
+| `project.plan_mismatch` | Leave out plan: the project then gets the one that fits the organization (free, or the shared pool of a Business organization). |
 | `request.invalid` | Fix the request as the message says; the schema is in GET /v1/openapi.json. |
 | `request.invalid_body` | Fix the request as the message says; the schema is in GET /v1/openapi.json. |
 | `request.invalid_cursor` | Use the next_cursor value of the previous response, or omit cursor to start from the first page. |
@@ -82,10 +88,15 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `sandbox.no_capacity` | Sign in first: run `figala login` (or set FIGALA_TOKEN); signed-in deployments have no such limit. |
 | `sandbox.upload_limit` | Sign in first: run `figala login` (or set FIGALA_TOKEN); signed-in deployments have no such limit. |
 | `service.not_running` | Deploy the service first (the deploy tool, or `figala deploy`), wait until it is live, then retry. |
+| `source.invalid_root_dir` | Give a folder inside the repository, for example apps/web, or omit root_dir for the root. |
 | `source.not_connected` | Connect a GitHub repository to the service first (`figala git connect`, the connect_git tool, or PUT /v1/services/{id}/source), or deploy the folder instead. |
 | `source.ref_not_found` | Use an existing branch of the connected repository, or omit ref to build its default branch. |
+| `source.repo_empty` | Push the first commit to the repository, then retry the same request: the project is still empty. |
 | `source.repo_not_found` | The user installs the Figala Deploy GitHub App on the repository: give them the github_connect_url, then retry. |
+| `source.too_large` | Leave out build output, data and media with .figalaignore (it works like .gitignore), then deploy again. The limit is 100 MB packed and 1 GB unpacked. |
 | `template.invalid_repo_name` | Choose a repository name of letters, digits, dot, hyphen and underscore (at most 100 characters), then call again with that repo_name. |
+| `template.project_in_use` | Nothing changed. Put the template into a new project: `figala templates deploy <template> --project <new name>` creates it; over MCP create_project, then deploy with the template; in the API POST /v1/projects, then this request with its id. |
+| `upload.too_large` | Leave out build output, data and media with .figalaignore (it works like .gitignore), then deploy again. The limit is 100 MB packed and 1 GB unpacked. |
 
 ## Reasons
 
@@ -96,7 +107,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `action_exists` | The same action is already open for this resource. |
 | `already_exists` | It already exists. |
 | `already_granted` | It was already granted. |
-| `asleep` | The preview environment is asleep. |
+| `asleep` | The project is paused, or the environment is asleep. |
 | `billing_not_configured` | Billing is not set up for this organization yet. |
 | `binding_not_allowed` | This binding is not allowed here. |
 | `blocked_by_abuse_action` | An abuse action is active on it; it is lifted after the review (see the statement of reasons, or write to legal@figala.dev). |
@@ -185,6 +196,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `not_configured` | It is not set up on Figala's side. |
 | `not_connected` | No repository is connected. |
 | `not_consumer` | This applies only to a Consumer (a customer who is not acting for a business). |
+| `not_empty` | The project already has a service; this needs an empty one. |
 | `not_failed` | Only a failed deployment can be explained. |
 | `not_found` | It does not exist, or you cannot see it. |
 | `not_hosted` | It is not hosted on Figala. |
@@ -213,6 +225,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `platform_admin_required` | Only Figala's staff can do this. |
 | `postgis_needs_new_cluster` | PostGIS needs a new database (the image differs). |
 | `primary_exists` | The project already has a primary service. |
+| `project_in_use` | The project already runs something else, and the template does not fit next to it. |
 | `provider_error` | An external service did not answer or gave no usable answer. |
 | `public_access_invalid` | The public access setting is not valid. |
 | `ref_not_found` | The branch or commit does not exist. |
@@ -267,8 +280,18 @@ The explanation reads the end of the build log.
 
 The build ran out of memory.
 
-- Lower the memory use of the build, or set NODE_OPTIONS=--max-old-space-size=<MB> as a build-time variable.
-- A concurrent-build add-on does not add memory; a larger plan does.
+- Every build has 2 GB of memory, on every plan. Lower what it needs: turn off source maps, build fewer pages at once, or cap Node.js with NODE_OPTIONS=--max-old-space-size=1536 as a build-time variable.
+- If it still does not fit, build the image outside Figala (in GitHub Actions, for example), push it to a public registry, and deploy that: image in figala.toml.
+
+The explanation reads the end of the build log.
+
+### build.disk_full
+
+The build ran out of disk space.
+
+- Every build has 10 GB of disk, on every plan, for the packages, the caches and the finished image. Leave out what the app does not need: datasets, model files, test browsers, development packages.
+- Load large files when the app runs, into a volume or a bucket.
+- If it still does not fit, build the image outside Figala (in GitHub Actions, for example), push it to a public registry, and deploy that: image in figala.toml.
 
 The explanation reads the end of the build log.
 
@@ -354,7 +377,7 @@ The explanation reads the end of the runtime log.
 
 The app ran out of memory and was killed.
 
-- Give the service more memory: raise size in figala.toml (for example size = "1gb"), up to the plan limit, then deploy again.
+- Give the service more memory with size in figala.toml (for example size = "1gb"), up to the limit of the plan: 512 MB for the apps of a free project, 1 GB on Pro. Before sign-in an app has 256 MB.
 - Look for a memory leak or a large in-memory cache.
 
 The explanation reads the end of the runtime log.
@@ -379,7 +402,7 @@ No server has room for the app right now; the previous version keeps running. Re
 
 The app started but did not become healthy within the time limit.
 
-- Listen on 0.0.0.0 and on the port in the PORT variable (not a fixed port, not localhost).
+- Listen on 0.0.0.0 and on the port in the PORT variable. If the port of the app is fixed, set the same number for the service: port in figala.toml, or Port under Settings.
 - If a health path is set, it must answer 2xx or 3xx; check it with the service's health setting.
 
 The explanation reads the end of the runtime log.
@@ -405,7 +428,8 @@ The explanation reads the end of the runtime log.
 
 The pre-deploy command ran out of memory; the previous version keeps running.
 
-- Lower the memory use of the migration, or give the service more memory.
+- Lower the memory use of the migration, for example by changing the rows in smaller batches.
+- Or give the service more memory: size in figala.toml, up to the limit of the plan.
 
 The explanation reads the end of the runtime log.
 
@@ -441,6 +465,13 @@ The cron service has an invalid or missing schedule or command.
 
 - Set schedule (5 fields, UTC) and command for the cron service in figala.toml.
 
+### deploy.awake_hours_used
+
+The free apps of this account have used this month's 750 awake hours: the database sleeps, so the pre-deploy command cannot run. The previous version is kept.
+
+- Move the project to Pro on the Billing page (POST /v1/orgs/{id}/checkout returns the link): a Pro app never sleeps. Then deploy again.
+- Or deploy again on the 1st, when the hours start over.
+
 ### deploy.deleted
 
 The service or the project was deleted during the deployment.
@@ -450,3 +481,11 @@ The service or the project was deleted during the deployment.
 The build of this deployment failed.
 
 The explanation reads the end of the build log.
+
+## A live app whose address answers with an error
+
+A deployment goes live when the port of the app accepts connections. Right after that Figala checks the status code of its public
+address. If it is 400, 403, 404, 500, 502 or 504, or no answer comes in 10 seconds, the deployment stays live and carries a
+`hint` with the code and what to check: on the deployment's page, in `deployment_status` (MCP) and in `GET /v1/deployments/{id}`.
+Figala reads the status code only, never the page. With a [health path](figala-toml.md) an app that answers with an error does not
+go live at all.

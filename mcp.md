@@ -91,7 +91,7 @@ Scope `read` · local and hosted · read-only, idempotent
 
 ## project_status
 
-One project: its environments and services with their addresses, the live deployment and the last deployment (with the failure code if it failed).
+One project: its environments and services with their addresses, the live deployment and the last deployment (with the failure code if it failed); stopped says why nothing runs when the whole project is paused or stopped.
 
 Scope `read` · local and hosted · read-only, idempotent
 
@@ -139,9 +139,9 @@ Scope `deploy` · local and hosted
 | `folder` | string | Local server only: the folder to deploy, relative to the working folder (default .) |
 | `repo` | boolean | true: build the head of the service's connected GitHub branch |
 | `ref` | string | With repo: another branch |
-| `template` | string | A template id from list_templates: a direct template deploys into the project at once (no repository); a repository template creates a GitHub repository named repo_name |
+| `template` | string | A template id from list_templates: into an existing project (create_project makes one). A direct template deploys at once (no repository); a repository template creates a GitHub repository named repo_name |
 | `repo_name` | string | With a repository template: the new repository's name |
-| `redeploy` | boolean | true: deploy the live version again without a build, so changed variables take effect |
+| `redeploy` | boolean | true: deploy the live version again without a build, so changed variables take effect; with nothing live yet, the last attempt |
 | `environment` | string | The environment of the service (default production; for example pr-12) |
 
 ## list_deployments
@@ -158,7 +158,7 @@ Scope `read` · local and hosted · read-only, idempotent
 
 ## deployment_status
 
-One deployment: queued, building, migrating, starting, live, failed, cancelled, superseded or rolled_back; with failure.code when it failed, and with response_format detailed its transitions. While it is underway, pass wait_seconds 50: the call waits for the outcome, so there is no need to poll quickly.
+One deployment: queued, building, migrating, starting, live, failed, cancelled, superseded or rolled_back; with failure.code when it failed, and with response_format detailed its transitions. While it is underway, pass wait_seconds 50: the call waits for the outcome, so there is no need to poll quickly. When the log shows that the app cannot be reached (it listens on localhost or on another port), hint says so within a minute: fix it and deploy again. When a new live app answers an error on its own address, first_answer has the status and what to fix.
 
 Scope `read` · local and hosted · read-only, idempotent
 

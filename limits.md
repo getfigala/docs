@@ -32,6 +32,8 @@ Apps and builds run under gVisor, a sandbox between your code and the server's k
 - **No fixed outgoing address.** A connection leaves from the server the app runs on at that moment, and that can change. Do
   not build an allow list on it. On the free plan only ports 80 and 443 are open to the internet.
 - **Memory is a hard limit.** Above it the app is restarted (`deploy.oom`); the invoice never grows.
+- **A Dockerfile step cannot rename a symbolic link from an earlier step**, or a folder that has one. For npm, Yarn and pnpm Figala handles it: the
+  build runs once more with a workaround, and the log says so. For `mv`, copy and delete: `cp -a a b && rm -rf a`.
 - **Images built for musl (Alpine) are slower** under gVisor than glibc ones (Debian, Ubuntu): prefer a glibc base image.
 
 ## Builds
@@ -39,12 +41,31 @@ Apps and builds run under gVisor, a sandbox between your code and the server's k
 | What | Limit |
 |---|---|
 | Machine | 2 vCPU and 2 GiB of memory per build; a build that needs more fails with `build.oom` |
+| Disk | 10 GB per build, for the packages, the caches and the finished image (`build.disk_full`) |
 | Time | 15 minutes (`build.timeout`) |
 | Upload (`figala deploy`) | 100 MB packed, 1 GB unpacked, 100,000 files |
 | An upload waits | 24 hours for its build |
+| Repository from GitHub | 100 MB packed, without the files of Git submodules; Git LFS files come only if the repository includes them in its archives (GitHub: **Settings → General → Archives**) |
 | Build minutes and concurrent builds | with the plan |
 
 The dependency cache makes the next build faster; the first build of a project is a cold one.
+
+**Yarn 4 in your own Dockerfile** repacks the packages in several workers at once, and with Next.js that needs 3 GB. Above the install, add
+`ENV YARN_TASK_POOL_MODE=async YARN_TASK_POOL_CONCURRENCY=1`: half the memory, in the same time. Builds without a Dockerfile have this set.
+
+**PyTorch** comes from PyPI with its CUDA libraries, more than 7 GB of code for a GPU, and the servers have none. With a
+`requirements.txt`, the build takes the CPU version, unless the file names an index of its own. With uv, add this to
+`pyproject.toml` and run `uv lock`:
+
+```text
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+```
 
 ## Services
 

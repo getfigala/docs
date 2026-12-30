@@ -53,8 +53,8 @@ There are smaller services too, among them OpenPouch (static sites and some Node
 
 ```bash
 cd my-app
-npx figala deploy     # packs the folder, builds it, waits until it runs, prints the address
-npx figala claim      # a link that makes the app yours; it works for 15 minutes
+npx figala deploy     # packs the folder, builds it, waits until it runs, prints the address and the claim link
+npx figala claim      # a new claim link; each works for 15 minutes
 ```
 
 - **What is packed:** the folder without `.env*`, `.git` and `node_modules`, up to 100 MB.

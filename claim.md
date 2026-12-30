@@ -1,6 +1,6 @@
 ---
 description: Deploy a folder before you have a Figala account, then take the app over with a claim link; the limits of a deployment before sign-in.
-updated: 2026-12-23
+updated: 2026-12-29
 nav: Deploy before sign-in
 ---
 
@@ -10,11 +10,12 @@ You can deploy a folder before you have an account. The app builds and runs at o
 can open it. This is how an agent shows you a live app first and asks you to sign up after.
 
 ```bash
-npx figala deploy        # nobody signed in: deploys anyway
-npx figala claim         # the link for you to take the app over
+npx figala deploy        # nobody signed in: deploys anyway, and ends with the link to take the app over
+npx figala claim         # a new link, when that one has expired
 ```
 
-The local MCP server's `deploy` tool returns the claim link (`claim_url`) directly.
+From CLI 0.4.4 the claim link is the last line of `figala deploy`, and `claim_url` in its JSON; with earlier versions run
+`figala claim`. The local MCP server's `deploy` and `deployment_status` tools return `claim_url` too.
 
 ## What you can do before sign-in
 
@@ -30,25 +31,30 @@ variables. What waits until you sign in (further services, volumes, file storage
 `config.warnings` in the result names each part. The CLI does this from 0.3.0; earlier versions ignore the file before
 sign-in.
 
-The app's address works from the start, but everyone except the claimer sees a neutral page until it is claimed.
+The app's address works from the start, but nobody can open the app until it is claimed. The page there says when the app is
+deleted, and has one line to copy for your agent: it asks for the claim link. A request without a browser gets `403` with the
+same facts, so a `403` at the address is normal before the claim.
 
 ## The rules
 
-- **One hour.** An app that nobody claims is deleted after one hour.
-- **A claim link works for 15 minutes.** Asking for a new one (`figala claim`) cancels the previous one, so an agent
-  creates it when you are ready to open it.
+- **One hour.** An app that nobody claims is deleted after one hour. Opening the claim link keeps the app and the link for
+  another hour, so there is time to sign up and confirm your email. Three hours after the deploy is the limit.
+- **A claim link works for 15 minutes** until someone opens it. The CLI asks for it when the app is live, and a second `figala deploy` gives the
+  same link while it works. `figala claim` makes a new one and cancels the previous one. If the link has expired, its page
+  has a line to copy for your agent.
 - **Whoever accepts the link gets the app.** Do not forward it; an agent gives it to you unchanged and never opens it
   itself.
 - **After the claim** the app is a free project in your personal organization, at the address you choose
   (`<name>.figala.app`); after a short content check anyone can open it. No card is needed. The agent's temporary
-  access ends: to continue, it signs in (`figala login`).
+  access ends: to continue, it signs in (`figala login`), and the next `figala deploy` in the folder updates the same project.
 - **A daily limit** applies per network address, and the platform may refuse deployments before sign-in when it is
   busy (`sandbox.daily_limit`, `sandbox.no_capacity`). Signed-in deployments have no such limit.
 
 ## For an agent
 
 ```bash
-figala deploy --json           # result: url, claim_url (or run figala claim --json)
+figala deploy --json           # result: url, claim_url, claim_expires_at, next_step
+figala claim --json            # a new claim_url; the previous one stops working
 figala claim --wait --json     # waits until the user claimed it (--timeout, default 900 s)
 figala claim --status --json   # active, claimed or expired
 ```

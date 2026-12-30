@@ -79,7 +79,7 @@ curl -X POST https://api.figala.dev/v1/orgs/$ORG/cancellations -H "authorization
 |---|---|
 | `provider` | switch to another provider: the notice period (the rest of the paid cycle, at most two months, also for annual billing), then the transition you chose (0-30 days) at the usual fee |
 | `on_premises` | move to your own infrastructure: the same as `provider` |
-| `erase` | leave without switching: the contract ends at the end of the notice period, and the data is erased right after it (it can be restored on request for 7 days); `keep_data: true` keeps it downloadable for 76 days instead |
+| `erase` | leave without switching: the contract ends at the end of the notice period, and the data is erased right after it (it can be restored on request for 7 days); with `scope: subscription` this is the data of every paid project of the organization, also of one that is already stopped; `keep_data: true` keeps it downloadable for 76 days instead |
 
 During the switch:
 

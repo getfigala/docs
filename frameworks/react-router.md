@@ -12,8 +12,9 @@ domains and email. This guide was checked with React Router 8.5 on 2026-11-19.
 
 - **From your folder:** `npx figala deploy` (the CLI packs the folder without `.env*`, `.git` and `node_modules`, builds
   and waits until the app is live). Without an account it deploys anyway and prints a link to claim the app.
-- **From GitHub:** connect the repository (`figala git connect owner/name`, or `connect_git`); every push to the branch
-  deploys, and with the Pro plan every pull request gets a preview with its own address.
+- **From GitHub:** in the dashboard open **Deploy a repository** and pick it, or run `figala git connect owner/name` (an
+  agent: `connect_git`, then `deploy`). It builds right away, and after that every push to the branch deploys. With the Pro
+  plan every pull request gets a preview with its own address.
 - **With your AI agent:** ask it to put the app online on Figala and give it `https://figala.dev/agents.md`.
 - **From the template:** `figala templates deploy react-router --repo my-app`.
 

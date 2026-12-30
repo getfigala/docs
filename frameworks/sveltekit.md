@@ -1,6 +1,6 @@
 ---
 description: Deploy a SvelteKit app with server rendering on servers in the EU: adapter-node, the tested figala.toml, form actions behind the proxy, a PostgreSQL database, limits and what to do when it fails.
-updated: 2026-12-26
+updated: 2026-12-30
 ---
 
 # Deploy SvelteKit on Figala
@@ -16,8 +16,9 @@ the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom doma
 
 - **From your folder:** `npx figala deploy`. The CLI packs the folder without `.env*`, `.git` and installed packages, builds it and
   waits until the app is live. Without an account it deploys anyway and prints a link to claim the app.
-- **From GitHub:** connect the repository (`figala git connect owner/name`, or `connect_git`); every push to the branch
-  deploys, and with the Pro plan every pull request gets a preview with its own address.
+- **From GitHub:** in the dashboard open **Deploy a repository** and pick it, or run `figala git connect owner/name` (an
+  agent: `connect_git`, then `deploy`). It builds right away, and after that every push to the branch deploys. With the Pro
+  plan every pull request gets a preview with its own address.
 - **With your AI agent:** ask it to put the app online on Figala and give it `https://figala.dev/agents.md`.
 - **From the template:** `figala templates deploy sveltekit --repo my-app`.
 
@@ -51,7 +52,7 @@ The health check (`health`) must answer 2xx when the app is ready; until then no
   export default defineConfig({ plugins: [sveltekit({ adapter: adapter() })] });
   ```
 
-  `adapter-auto` does not produce a server for Figala, so the build finishes without anything to start.
+  A new project comes with `adapter-auto`: Figala builds it with adapter-node, so it runs without a change.
 - **Port and address:** the built server reads `PORT` and listens on `0.0.0.0` by default; nothing to set.
 - **Form actions:** adapter-node takes the address from the `host` header and assumes `https`, which is right behind Figala's
   proxy. If you see "Cross-site POST form submissions are forbidden", set `ORIGIN` to the full address of the app.
@@ -59,7 +60,7 @@ The health check (`health`) must answer 2xx when the app is ready; until then no
   `export const GET = () => new Response("ok");`.
 - **A database:** add `[databases.db]` with `engine = "postgres"`, set `DATABASE_URL = "${{db.DATABASE_URL}}"` under
   `[services.web.env]`, and read it on the server. Migrations go into `predeploy`.
-- **A static site** (adapter-static) needs no server: deploy it as a [static service](../figala-toml.md).
+- **A static site** (adapter-static) needs no server: Figala finds the built folder and serves it, with your `fallback` page if there is one.
 
 ## Environment variables
 
@@ -75,6 +76,6 @@ The template went live from a folder in under 5 minutes on a cold build (287 sec
 ## When it fails
 
 - `figala deploy --json` returns the cause and a fix; an agent calls `explain_failure`.
-- The most common causes: the adapter is still `adapter-auto`, the `start` command is missing, or the health path does not exist.
+- The most common causes: the adapter is for another platform (`adapter-vercel`, `adapter-cloudflare`), or the health path does not exist.
 - Logs: `figala logs --since 1h` (the app) and `figala logs --build` (the last build).
 - The numbers every app has to fit (request size, build memory, the sandbox): [Limits](../limits.md).
