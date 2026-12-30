@@ -68,6 +68,9 @@ platform comes out better.
 - **A second environment.** A staging copy doubles the web, the worker and the database on most platforms.
 - **People.** Some platforms charge per seat.
 
+The single prices behind such a bill, at 24 platforms, are under [Hosting prices](hosting-prices.md); that table is also a CSV
+file you can reuse.
+
 ## Postgres with point-in-time restore: the smallest plans
 
 A daily backup gives back last night. Point-in-time restore gives back the minute before the wrong `DELETE`. These are the

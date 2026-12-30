@@ -4,7 +4,8 @@
   "host-umami": "2026-12-24",
   "publishing-platform-hosting": "2026-12-25",
   "leaving-heroku": "2026-12-28",
-  "host-metabase": "2026-12-29"
+  "host-metabase": "2026-12-29",
+  "hosting-prices": "2026-12-30"
  },
  "pages": {
   "hosting-with-mcp-server": {
@@ -620,6 +621,110 @@
     "https://docs.lovable.dev/tips-tricks/external-deployment-hosting",
     "https://docs.lovable.dev/integrations/github"
    ]
+  },
+  "hosting-prices": {
+   "Aiven": [
+    "https://aiven.io/pricing/postgresql",
+    "https://aiven.io/docs/products/postgresql/concepts/pg-backups"
+   ],
+   "Clever Cloud": [
+    "https://api.clever-cloud.com/v4/billing/price-system?zone_id=par",
+    "https://api.clever-cloud.com/v2/products/addonproviders",
+    "https://www.clever.cloud/developers/doc/deploy/databases/postgresql/"
+   ],
+   "Crunchy Bridge": [
+    "https://docs.crunchybridge.com/concepts/plans-pricing",
+    "https://docs.crunchybridge.com/concepts/backups"
+   ],
+   "Deploio": [
+    "https://www.deplo.io/en/pricing/",
+    "https://docs.nine.ch/docs/on-demand-services/postgresql/economy.md"
+   ],
+   "DigitalOcean": [
+    "https://docs.digitalocean.com/products/app-platform/details/pricing/",
+    "https://www.digitalocean.com/pricing/managed-databases",
+    "https://docs.digitalocean.com/products/databases/postgresql/details/pricing/",
+    "https://docs.digitalocean.com/platform/teams/index.html.md"
+   ],
+   "Fly.io": [
+    "https://docs.fly.io/about/pricing",
+    "https://docs.fly.io/postgres/developer-plan.md",
+    "https://fly.io/pricing.md"
+   ],
+   "Heroku": [
+    "https://www.heroku.com/pricing/",
+    "https://devcenter.heroku.com/articles/heroku-postgres-backups",
+    "https://devcenter.heroku.com/articles/limits"
+   ],
+   "Hostim.dev": [
+    "https://hostim.dev/pricing",
+    "https://hostim.dev/docs/billing/pricing-model/",
+    "https://hostim.dev/docs/faq/"
+   ],
+   "Neon": [
+    "https://neon.com/docs/introduction/plans"
+   ],
+   "Nodion": [
+    "https://www.nodion.com/en/pricing/",
+    "https://www.nodion.com/en/platform/managed-databases/"
+   ],
+   "Northflank": [
+    "https://northflank.com/pricing",
+    "https://northflank.com/docs/v1/application/billing/resource-plans-and-quotas.md"
+   ],
+   "Pethost": [
+    "https://pethost.dev/",
+    "https://pethost.dev/terms/"
+   ],
+   "PlanetScale": [
+    "https://planetscale.com/pricing.md?region=eu-central",
+    "https://planetscale.com/docs/postgres/backups"
+   ],
+   "Ploi Cloud": [
+    "https://ploi.cloud/pricing",
+    "https://ploi.cloud/pricing/databases",
+    "https://ploi.cloud/documentation/managed-databases/backups"
+   ],
+   "Railway": [
+    "https://docs.railway.com/pricing/plans",
+    "https://docs.railway.com/volumes/backups",
+    "https://docs.railway.com/volumes/point-in-time-recovery",
+    "https://railway.com/pricing"
+   ],
+   "Render": [
+    "https://render.com/pricing",
+    "https://render.com/docs/postgresql-backups"
+   ],
+   "Scaleway": [
+    "https://www.scaleway.com/en/pricing/serverless/",
+    "https://www.scaleway.com/en/pricing/managed-databases/",
+    "https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/manage-backups/"
+   ],
+   "Scalingo": [
+    "https://scalingo.com/pricing",
+    "https://doc.scalingo.com/databases/about/backup-policies",
+    "https://doc.scalingo.com/platform/networking/public/egress"
+   ],
+   "Sliplane": [
+    "https://sliplane.io/pricing",
+    "https://docs.sliplane.io/databases/backups",
+    "https://sliplane.io/fair-use"
+   ],
+   "Supabase": [
+    "https://supabase.com/pricing",
+    "https://supabase.com/docs/guides/platform/manage-your-usage/point-in-time-recovery"
+   ],
+   "Ubicloud": [
+    "https://www.ubicloud.com/use-cases/postgresql"
+   ],
+   "Upsun": [
+    "https://upsun.com/pricing/",
+    "https://developer.upsun.com/docs/manage-resources/adjust-resources.md"
+   ],
+   "Zerops": [
+    "https://docs.zerops.io/billing/pricing",
+    "https://docs.zerops.io/features/backup"
+   ]
   }
  },
  "archive": {
@@ -902,6 +1007,27 @@
   "https://www.metabase.com/license/": "20261207103216",
   "https://www.metabase.com/pricing/": "20261223124541",
   "https://www.metabase.com/docs/latest/cloud/change-region": "20260906120801",
-  "https://elest.io/open-source/metabase": "20261203230825"
+  "https://elest.io/open-source/metabase": "20261203230825",
+  "https://www.clever.cloud/developers/doc/deploy/databases/postgresql/": "20261230173421",
+  "https://docs.crunchybridge.com/concepts/plans-pricing": "20261230173505",
+  "https://www.deplo.io/en/pricing/": "20261230173604",
+  "https://www.digitalocean.com/pricing/managed-databases": "20261216211013",
+  "https://docs.digitalocean.com/platform/teams/index.html.md": "20261230173650",
+  "https://fly.io/pricing.md": "20261220002347",
+  "https://hostim.dev/pricing": "20261114105537",
+  "https://hostim.dev/docs/faq/": "20261222021147",
+  "https://neon.com/docs/introduction/plans": "20261219182103",
+  "https://www.nodion.com/en/platform/managed-databases/": "20261230173730",
+  "https://planetscale.com/pricing.md?region=eu-central": "20261230173838",
+  "https://planetscale.com/docs/postgres/backups": "20261107154552",
+  "https://ploi.cloud/pricing/databases": "20261230173953",
+  "https://docs.railway.com/pricing/plans": "20261219151707",
+  "https://docs.railway.com/volumes/backups": "20261222210623",
+  "https://www.scaleway.com/en/docs/managed-databases-for-postgresql-and-mysql/how-to/manage-backups/": "20261230174158",
+  "https://doc.scalingo.com/platform/networking/public/egress": "20261230174307",
+  "https://supabase.com/docs/guides/platform/manage-your-usage/point-in-time-recovery": "20261229164509",
+  "https://www.ubicloud.com/use-cases/postgresql": "20261108235132",
+  "https://developer.upsun.com/docs/manage-resources/adjust-resources.md": "20261230174545",
+  "https://docs.zerops.io/features/backup": "20261230174612"
  }
 }

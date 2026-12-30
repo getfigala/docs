@@ -58,6 +58,7 @@
     {"page": "choose/deploy-without-an-account", "title": "Deploy without an account"},
     {"page": "choose/european-app-hosting", "title": "European app hosting"},
     {"page": "choose/fixed-price-app-hosting", "title": "Fixed-price app hosting"},
+    {"page": "choose/hosting-prices", "title": "Hosting prices"},
     {"page": "choose/small-saas-hosting-cost", "title": "What a small SaaS costs"},
     {"page": "choose/app-hosting-with-email", "title": "Hosting that sends email"},
     {"page": "choose/leaving-heroku", "title": "Leaving Heroku in 2027"},
