@@ -297,10 +297,11 @@ The explanation reads the end of the build log.
 
 ### build.timeout
 
-The build did not finish within the time limit.
+The build did not finish within 30 minutes, the time limit on every plan.
 
 - Look for a step that hangs (a watch mode, an interactive prompt, a dev server started in the build).
 - Avoid downloading large files during the build; the dependency cache speeds up the next build.
+- If it needs more time, build the image outside Figala (in GitHub Actions, for example), push it to a public registry, and deploy that: image in figala.toml.
 
 The explanation reads the end of the build log.
 

@@ -42,7 +42,7 @@ Apps and builds run under gVisor, a sandbox between your code and the server's k
 |---|---|
 | Machine | 2 vCPU and 2 GiB of memory per build; a build that needs more fails with `build.oom` |
 | Disk | 10 GB per build, for the packages, the caches and the finished image (`build.disk_full`) |
-| Time | 15 minutes (`build.timeout`) |
+| Time | 30 minutes, on every plan (`build.timeout`) |
 | Upload (`figala deploy`) | 100 MB packed, 1 GB unpacked, 100,000 files |
 | An upload waits | 24 hours for its build |
 | Repository from GitHub | 100 MB packed, without the files of Git submodules; Git LFS files come only if the repository includes them in its archives (GitHub: **Settings → General → Archives**) |
