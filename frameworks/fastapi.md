@@ -9,7 +9,7 @@ Figala runs your FastAPI app as a server in the EU, with a managed PostgreSQL da
 guide was checked with FastAPI 0.168, uvicorn 0.58 and asyncpg 0.32 on Python 3.13 on 2026-12-24.
 
 The free plan runs one app with its own PostgreSQL without a card; the app sleeps after 15 minutes without requests and wakes on
-the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom domain, restore to any second of the last 14 days
+the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom domain, restore to any minute of the last 14 days
 ([pricing](https://figala.dev/pricing.md)).
 
 ## Deploy

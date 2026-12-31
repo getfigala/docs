@@ -9,7 +9,7 @@ Figala runs your Django app with gunicorn on servers in the EU, with a managed P
 email. This guide was checked with Django 6.1, gunicorn 27 and psycopg 3.3 on Python 3.13 on 2026-11-19.
 
 The free plan runs one app with its own PostgreSQL without a card; the app sleeps after 15 minutes without requests and wakes on
-the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom domain, restore to any second of the last 14 days
+the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom domain, restore to any minute of the last 14 days
 ([pricing](https://figala.dev/pricing.md)).
 
 ## Deploy

@@ -32,7 +32,7 @@ under [Sources](sources.md#what-a-small-saas-costs). We read them again every mo
 
 | Platform | Total | In the provider's currency | The largest item | Restore window | Email |
 |---|---|---|---|---|---|
-| **Figala** Pro | **12 €<!--ar-->** | <!--netto-->12 €<!--/netto--><!--de: 12 € net--> | the plan; everything is in it | any second of 14 days | included, 2,500 |
+| **Figala** Pro | **12 €<!--ar-->** | <!--netto-->12 €<!--/netto--><!--de: 12 € net--> | the plan; everything is in it | any minute of 14 days | included, 2,500 |
 | **Coolify Cloud** with a Hetzner server | **14.67 €** | $5 + 9.99 € | the server; updates, backups and incidents are your work | scheduled dumps only | extra |
 | **Railway** Pro | **20.02 to 31.38 €** | $21.40 to $33.54 | web and database; depends on how busy the processor is | about 4 weeks | extra |
 | **Fly.io** | **42.78 €** | $45.73 | Managed Postgres, $38, with a standby machine | 10 days | extra |
