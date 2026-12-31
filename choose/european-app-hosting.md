@@ -40,7 +40,7 @@ test database, a month, net. Except for Figala, Pethost and the one-price rows i
 
 | Platform | Postgres backups | Worker and cron | Email from the app | App and Postgres |
 |---|---|---|---|---|
-| **Figala** Pro | to any minute of the last 14 days, included | yes, both | 2,500 a month included | 12 €<!--ar-->, with a custom domain |
+| **Figala** Pro | to any second of the last 14 days, included | yes, both | 2,500 a month included | 12 €<!--ar-->, with a custom domain |
 | **Scalingo** | daily, and to a point in time (7 days on Starter), included | yes; the scheduler's containers are billed | not included | 21.60 € |
 | **Clever Cloud** | daily, kept 7 days; point in time through support | yes; no workers in Docker apps | paid add-on (MailPace) | about 10.90 € |
 | **Sliplane** | to a point in time, 7 days, included | workers as services; cron not documented | not documented | 28 € |

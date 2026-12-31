@@ -34,7 +34,7 @@ A month, net, for one Umami and its database<!--de:; Figala's price includes {af
 | Where | Price | What to know |
 |---|---|---|
 | **Figala** Free | 0 € | sleeps without visitors ([what that means](#what-the-free-plan-does-with-it)); 500 MB database, a daily backup kept 3 days |
-| **Figala** Pro | 12 €<!--ar--> | never sleeps, your own domain; Postgres goes back to any minute of the last 14 days |
+| **Figala** Pro | 12 €<!--ar--> | never sleeps, your own domain; Postgres goes back to any second of the last 14 days |
 | **Umami Cloud** Hobby | $0 | 1 website, 100,000 events a month, data kept 6 months |
 | **Umami Cloud** Pro | $20 | 20 websites, 1 million events a month, data kept 2 years |
 | **PikaPods** | from $2.75 | updates included; nightly backups go to an S3 storage that you bring |
