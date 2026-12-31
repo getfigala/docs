@@ -5,7 +5,7 @@ description: Every command and option of the figala CLI, with the exit codes and
 
 # CLI reference
 
-The `figala` command, version 0.4.4. It is the same for people and for AI agents: with `--json` (the default
+The `figala` command, version 0.4.5. It is the same for people and for AI agents: with `--json` (the default
 when an agent runs it) the result is JSON on stdout, messages go to stderr, and it never prompts without a person at a
 terminal. `figala help --json` prints this page as JSON.
 
@@ -156,7 +156,7 @@ figala link [<project slug or id>]
 The project's services and their deployments (before sign-in: the sandbox).
 
 ```text
-figala status [--project <p>]
+figala status [<project>]
 ```
 
 | Option | Description |
@@ -219,7 +219,7 @@ figala logs [--service <s>] [--since 1h] [-q <text>] [--level <l>] [--limit <n>]
 Open the app in the browser (agents and --print: only print the address).
 
 ```text
-figala open [--project <p>] [--print]
+figala open [<project>] [--print]
 ```
 
 | Option | Description |
@@ -369,7 +369,7 @@ figala domains [list | add <hostname> | status <h> | verify <h> | mode <h> redir
 Databases: create, status, query, connect and shell through a tunnel, backups, restore, swap or cancel, CA, pooler, public access, share with another project, delete.
 
 ```text
-figala db [list | create | status [name] | query [name] "<sql>" | connect [name] [--port n] | shell [name] [-- client args] | backups | restore [--to <time>] | restores | swap <id> | cancel <id> | ca | pool on|off | public on|off | share --with <project> | shares | unshare --with <project> | delete <name>]
+figala db [list | create [name] | status [name] | query [name] "<sql>" | connect [name] [--port n] | shell [name] [-- client args] | backups | restore [--to <time>] | restores | swap <id> | cancel <id> | ca | pool on|off | public on|off | share --with <project> | shares | unshare --with <project> | delete <name>]
 ```
 
 | Option | Description |
@@ -665,7 +665,7 @@ figala members
 Pause a free project (asks first): the app and its database stop, the data stays, and one of the three free places is open again.
 
 ```text
-figala pause [--project <p>] --yes
+figala pause [<project>] --yes
 ```
 
 | Option | Description |
@@ -677,7 +677,7 @@ figala pause [--project <p>] --yes
 Resume a paused free project (7 days without real traffic pause it): it runs again, and the command waits until its address answers.
 
 ```text
-figala resume [--project <p>] [--no-wait]
+figala resume [<project>] [--no-wait]
 ```
 
 | Option | Description |
