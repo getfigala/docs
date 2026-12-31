@@ -59,7 +59,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-Then `npx figala deploy`. On Deno Deploy the runtime has a fixed set of flags; here the command is yours, so grant what the app needs
+Then `npx figala@latest deploy`. On Deno Deploy the runtime has a fixed set of flags; here the command is yours, so grant what the app needs
 (`--allow-read` for files, for example) and nothing else.
 
 ## 2. Move the variables

@@ -40,7 +40,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `PATCH` | `/v1/projects/{id}` | The plan of the project (plan: free to paid immediately on a live subscription, prorated on the next invoice, without one 402 billing.payment_required with the checkout_url for this project; between paid plans up immediately, down at the end of the paid cycle; paid to free at the end of the paid cycle if it fits the free plan; owner, admin or billing), its display name (name: the slug and the addresses stay; developer and up) and a free project's address (address: <address>.figala.app, the old one redirects for 30 days, once every 30 days: 429 address.too_soon with retry_after; 409 address.name_taken, address.free_only; 422 address.invalid_name with reason format, brand or offensive) |
 | `DELETE` | `/v1/projects/{id}` | Delete a project (restorable for 7 days; the name stays taken until then). In a subscription the project runs until the end of the paid cycle (billing_ends_at), the confirmation goes to the billing address; before deleting the last paid project, cancel the subscription (409 billing.last_project) |
 | `POST` | `/v1/projects/{id}/services` | Create a service. The primary one gets the project's address, <project>.figala.app; the others get <service>--<project>.figala.app. Without primary, the project's first web, static or image service is the primary one |
-| `POST` | `/v1/projects/{id}/repository` | Deploy an existing GitHub repository into an empty project, in one step: the services of its figala.toml (or one web service without the file), the variables of a pasted .env, a Postgres database on request, and the first build from the head of the branch; later pushes to the branch deploy by themselves. The repository must be in GET /v1/orgs/{id}/repositories; if it is not, the error carries github_connect_url for the user. After an error the project is still empty, and the same request can be repeated. Idempotency-Key recommended |
+| `POST` | `/v1/projects/{id}/repository` | Deploy an existing GitHub repository into an empty project, in one step: the services of its figala.toml (or one web service without the file), the variables of a pasted .env, the Postgres database and the migration command the code asks for (or what database and predeploy say), and the first build from the head of the branch; later pushes to the branch deploy by themselves. The repository must be in GET /v1/orgs/{id}/repositories; if it is not, the error carries github_connect_url for the user. After an error the project is still empty, and the same request can be repeated. Idempotency-Key recommended |
 | `GET` | `/v1/projects/{id}/variables` | The variables of a scope; secret values do not come out (null). Scope: organization < project < environment < service, the narrower wins |
 | `PUT` | `/v1/projects/{id}/variables` | Set variables with merging (null deletes, keys not listed stay). References: ${{<service>.<KEY>}}, ${{<service>.PUBLIC_URL}}, ${{<service>.PRIVATE_URL}}; resolved at deployment. requires says what is needed for the change to take effect |
 | `GET` | `/v1/projects/{id}/environments` | The environments of the project (databases and environment variables belong to them) |
@@ -86,6 +86,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 |---|---|---|
 | `GET` | `/v1/orgs/{id}/transfers` | Incoming and outgoing project transfers of the organization (the latest 50); incoming also includes offers to the signed-in user's verified email that have no organization yet |
 | `GET` | `/v1/orgs/{id}/repositories` | The GitHub repositories the organization can deploy from (those the Figala Deploy app can see, the most recently pushed first), the installations with the link to change their selection on GitHub, and the link that connects another account. Needs the deploy scope: the list holds the names of private repositories, and a token limited to projects does not get it |
+| `GET` | `/v1/orgs/{id}/repositories/detect` | What a repository asks for before its first deployment, without deploying it: a Postgres database, the migration command, the health path. POST /v1/projects/{id}/repository uses the same answer |
 | `GET` | `/v1/orgs/{id}/variables` | The variables of a scope; secret values do not come out (null). Scope: organization < project < environment < service, the narrower wins |
 | `PUT` | `/v1/orgs/{id}/variables` | Set variables with merging (null deletes, keys not listed stay). References: ${{<service>.<KEY>}}, ${{<service>.PUBLIC_URL}}, ${{<service>.PRIVATE_URL}}; resolved at deployment. requires says what is needed for the change to take effect |
 | `GET` | `/v1/orgs/{id}/branding` | The client view of an agency (white label): the display name and the logo that members with the viewer role see in the dashboard header instead of Figala's. available is false if the organization is not an agency |
@@ -162,6 +163,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `POST` | `/v1/services/{id}/builds` | Build from the uploaded source (upload_id), or from the head of the connected GitHub branch now (source: git, optional ref); with deploy: true the build is deployed when it succeeds (deployment_id in the response). An older queued or running build of the service is cancelled. Status: GET /v1/builds/{id} |
 | `DELETE` | `/v1/services/{id}/build-cache` | Clear the build cache of the service: the next build starts cold, with an empty cache |
 | `PUT` | `/v1/services/{id}/source` | Connect the service to a GitHub repository: the repository must be in a live Figala Deploy installation of the organization; from then on a push to the watched branch starts a build. If it is not, the error carries github_connect_url for the user |
+| `GET` | `/v1/services/{id}/detect` | What the code of the service's connected repository asks for (a Postgres database, the migration command, the health path), next to what is set already. A setting that is missing here is the usual reason why a new app answers 500 |
 | `GET` | `/v1/services/{id}/deployments` | The deployments of the service, newest first (at most 50), with the source of the build (commit, message, upload) and who started it |
 | `POST` | `/v1/services/{id}/deployments` | Deploy from a finished (successful) build (build_id), or from a ready image in a public registry (image; the tag is resolved to a digest, internal registries are not allowed). The old version keeps receiving traffic until the new one is healthy; if it never is, the old one stays and the deployment carries the cause. Idempotency-Key recommended |
 | `GET` | `/v1/services/{id}/variables` | The variables of a scope; secret values do not come out (null). Scope: organization < project < environment < service, the narrower wins |
@@ -174,8 +176,8 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `GET` | `/v1/services/{id}/domains` | The domains of the service |
 | `GET` | `/v1/services/{id}/domains/check` | Before attaching a custom domain (and before paying for it): can this hostname be attached to the service, where its DNS is, and which records it will need. It changes nothing and answers for a project on the free plan too. The values of the records are created when the domain is added; do not change the DNS before that |
 | `POST` | `/v1/services/{id}/restart` | Restart with the same version: rolling replacement, the old pods stop after the new ones are ready. A sleeping environment wakes up; 409 for cron and for a paused project |
-| `GET` | `/v1/services/{id}/logs` | The service log, newest line first. Filtered to the service's pods; q is a case-insensitive search text (not LogsQL), level is one level. The free plan can search back 1 day, previews 7 days, other plans 30; ?format=text: plain text |
-| `GET` | `/v1/services/{id}/logs/stream` | Live tail of the service log with SSE: a line event per line (time, pod, container, message), a heartbeat every 25 s, at most 30 minutes. history (s, at most 900) also brings the lines before the tail |
+| `GET` | `/v1/services/{id}/logs` | The service log, newest line first. A line with container figala is from the platform: the process stopped (out of memory, an exit code) and was started again, or a scheduled run failed. Filtered to the service's pods; q is a case-insensitive search text (not LogsQL), level is one level. The free plan can search back 1 day, previews 7 days, other plans 30; ?format=text: plain text |
+| `GET` | `/v1/services/{id}/logs/stream` | Live tail of the service log with SSE: a line event per line (time, pod, container, message), the platform's own lines (container figala) up to a minute after the stop, a heartbeat every 25 s, at most 30 minutes. history (s, at most 900) also brings the lines before the tail |
 | `GET` | `/v1/services/{id}/requests` | The requests of the service from the request log, newest first: time, method, host, path (without query), status code, response time (ms), response size (bytes). The visitor's address is not in the log. status is a response class; the free plan can search back 1 day, previews 7 days, other plans 30 |
 | `GET` | `/v1/services/{id}/metrics` | The metrics of the service: cpu (cores) and memory (bytes) of its pods, requests and errors (requests/s; errors are the 5xx), latency_p95 (s) and served_bytes (response bodies, bytes/s) from Traefik summed over its routes; the units are in units, the period totals (number of requests, bytes served) in totals. The range is 1h, 6h, 24h, 7d or 30d, within the plan's look-back |
 | `GET` | `/v1/services/{id}/volumes` | The volume of the service (at most one per service, the list has 0 or 1 items): path, size, node, backup schedule |
@@ -190,7 +192,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 
 | Method | Path | What it does |
 |---|---|---|
-| `GET` | `/v1/templates` | The templates |
+| `GET` | `/v1/templates` | The templates (no sign-in needed) |
 | `POST` | `/v1/templates/{id}/deploy` | Deploy a template into a project. A direct template (deploy: direct) applies its figala.toml to the project (services, database, volume, generated secrets) and deploys its ready images: no repository, works with an API token too. A repository template: the Figala Deploy App creates a new repository from the template in your GitHub account (on your behalf, so it needs a signed-in session and a linked GitHub account, not an organization API token), the service's source becomes this repository, and the first build starts from its head. Idempotency-Key recommended |
 
 ## Deployments
@@ -200,7 +202,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `GET` | `/v1/deployments/{id}` | The deployment status with its transitions: queued → building → migrating → starting → live, or failed (with failure.code and reason), cancelled, superseded, rolled_back |
 | `POST` | `/v1/deployments/{id}/rollback` | Roll back to this earlier live deployment: image, settings and variables together, without rebuild or migration. The database does not roll back: if a migration ran in between, migration_between: true |
 | `POST` | `/v1/deployments/{id}/cancel` | Cancel while queued, building or migrating (the build and the migration stop too); a starting deployment cannot be cancelled |
-| `GET` | `/v1/deployments/{id}/explanation` | Why a deployment failed and how to fix it (rule-based): the failure code from the reason, the end of the build log and the runtime log around the deployment; the cause found, up to 5 evidence lines, the fix steps. explanation is null when the deployment did not fail |
+| `GET` | `/v1/deployments/{id}/explanation` | Why a deployment failed and how to fix it (rule-based): the failure code from the reason, the end of the build log and the runtime log around the deployment; the cause found, up to 5 evidence lines, the fix steps. a live deployment with a hint (its address answers with an error) is explained the same way, with failure null; explanation is null for every other one |
 | `GET` | `/v1/deployments/{id}/ai-explanation` | The stored AI explanation of a failed deployment (if one was requested), the organization's monthly AI explanations (used, limit, resets_at) and whether the feature is available. For agents the rule-based explanation (explainFailure) is the one to use |
 | `POST` | `/v1/deployments/{id}/ai-explanation` | Ask the AI assistant why a deployment failed (dashboard only: a signed-in session with deploy rights). The language model (Anthropic) gets the rule-based diagnosis and the last 100 lines of the build and runtime log with the project's secrets redacted. Once per deployment: a second request returns the stored answer (200); a new one is 201. Counts against the organization's monthly limit (10 without a subscription, 50 with one) |
 | `POST` | `/v1/deployments/{id}/ai-explanation/feedback` | Tell whether the AI explanation of a deployment helped (signed-in session) |
@@ -262,7 +264,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 
 | Method | Path | What it does |
 |---|---|---|
-| `POST` | `/v1/config/validate` | Validate figala.toml without a project and without sign-in (the body is the raw TOML); every error at once, with its key path, and line and column for TOML errors. The schema: https://figala.dev/schema/figala.json |
+| `POST` | `/v1/config/validate` | Validate figala.toml without a project and without sign-in (the body is the raw TOML); every error at once, with its key path, line and column. warnings names what is valid but probably not meant, for example a reference to a service that does not exist. The schema: https://figala.dev/schema/figala.json |
 
 ## Compose
 
@@ -283,7 +285,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | `POST` | `/v1/databases/{id}/restore-tests` | Manual restore test now: a temporary cluster from the backup, tables and rows counted, deleted at the end. The scheduled test runs once a month by itself |
 | `GET` | `/v1/restores/{id}` | The restore status: restoring → ready → swapping → swapped; failed, cancelled |
 | `DELETE` | `/v1/restores/{id}` | Cancel: the restored cluster is deleted, the old one stays |
-| `POST` | `/v1/restores/{id}/swap` | Swap: the finished restore becomes the database; the internal address and DATABASE_URL do not change, the old cluster is deleted (its backup is kept for the retention period) |
+| `POST` | `/v1/restores/{id}/swap` | Swap: the finished restore becomes the database; the internal address and DATABASE_URL do not change, the services that connect to it restart by themselves, and the old cluster is deleted after they moved over (its backup is kept for the retention period) |
 | `PATCH` | `/v1/databases/{id}/public-access` | Public access on/off: <name>--<project>.db.figala.app:5432, production environment only, with an IP list (when on, at least one CIDR; everyone: 0.0.0.0/0). sslmode=require is enough for every client; verify-full with the CA from GET /v1/databases/{id}/ca |
 | `GET` | `/v1/databases/{id}/shares` | The projects that read this database |
 | `POST` | `/v1/databases/{id}/shares` | Let another project of the organization read this Postgres database (production environments, at most 3 projects per database). Owners and admins only. Both projects need a paid plan: 402 billing.payment_required for the one on the free plan. 202: the role and the network path open within about a minute (ready); a deployment that uses the reference waits for it |
@@ -304,6 +306,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | Method | Path | What it does |
 |---|---|---|
 | `GET` | `/v1/exports/{id}` | The export status with its parts; when ready, a one-hour signed download link for every finished part (each request gives a new one and is recorded in the audit log) |
+| `GET` | `/v1/exports/{id}/file` | One file of a finished export, as a stream; the address is the `download_url` of GET /v1/exports/{id}, its signature is the authorization (no token needed), and `Range` requests resume a broken download |
 
 ## File storage
 
@@ -324,7 +327,7 @@ deployment is asynchronous: `POST` returns at once, then read `GET /v1/deploymen
 | Method | Path | What it does |
 |---|---|---|
 | `GET` | `/v1/builds/{id}` | The build status, with the scan summary |
-| `GET` | `/v1/builds/{id}/logs` | The build log. SSE by default: line (id: container:line, data: container, n, t), status (status, cold_start) and end events, a heartbeat every 25 s; resumes after Last-Event-ID or ?after=. ?follow=false: only the existing lines; ?format=text: plain text. The free plan can search back 1 day, other plans 30 |
+| `GET` | `/v1/builds/{id}/logs` | The build log. SSE by default: line (id: container:line, data: container, n, t, time), status (status, cold_start) and end events, a heartbeat every 25 s; resumes after Last-Event-ID or ?after=. ?follow=false: only the existing lines; ?format=text: plain text, with the time in front of each line on &timestamps=true. The free plan can search back 1 day, other plans 30 |
 | `GET` | `/v1/builds/{id}/scan` | The full scan report (gitleaks, osv-scanner, .env); without secret values |
 
 ## API tokens

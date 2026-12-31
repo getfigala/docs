@@ -20,7 +20,8 @@ You give the card on Stripe's page; we never see its number. The plan renews fro
 ## If an agent works for you
 
 An agent cannot pay. When something needs a paid plan, such as your own domain, it gets a link (`checkout_url`) and passes it to you. Open it, sign in, fill in
-the billing details, and give the card on the next page. The project switches to the paid plan when the payment goes through; there is nothing to deploy again.
+the billing details, and give the card on the next page. The project switches to the paid plan when the payment goes through; there is nothing to deploy again. The app and
+its database restart once at that moment to get the resources of the new plan, so the app can be away for some seconds.
 
 ## Countries
 

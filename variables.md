@@ -90,7 +90,7 @@ Every service gets these; the names are reserved, as is every name that starts w
 |---|---|
 | `PORT` | the port the app must listen on, on `0.0.0.0`: the service's `port`, else the port the image exposes (`EXPOSE`), else 3000; when the app's log names another port, [Figala follows it](frameworks/README.md#ports) |
 | `HOSTNAME` | `0.0.0.0` |
-| `FIGALA_ENVIRONMENT` | `production`, or the preview's name (`pr-12`) |
+| `FIGALA_ENVIRONMENT` | `prod` in production, or the preview's name (`pr-12`) |
 | `FIGALA_DEPLOYMENT_ID` | the id of the running deployment |
 | `FIGALA_PUBLIC_URL` | the service's public address, if it has one |
 

@@ -84,8 +84,9 @@ project lives, and arrive in the agency's organization.
 | `agency.client_payment_failed` | the payment of a connected client failed | yes |
 
 `service.crashed`, `service.oom` and `service.errors` come at most once an hour per service, and each of them at most once a
-day for the same deployment; they stay silent while the service deploys, sleeps or is stopped. A crash during a deploy comes as
-`deployment.failed`.
+day for the same deployment; they stay silent while the service sleeps or is stopped. While the service deploys, only
+`service.oom` of the running version is sent: a crash of the new version comes as `deployment.failed`. Every single restart is in
+`figala status` and, as a line from Figala, in the [log](cli.md#figala-logs).
 
 The uptime check is one `GET /` a minute from a machine in Helsinki, outside the platform. An app with a live custom domain is
 checked on that domain (`domain.down`, `domain.recovered`), every other app of a paid project on its `figala.app` address. Any
@@ -112,11 +113,15 @@ Figala-Signature: t=1763812345,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56
 
 {"id":"evt_01JD7Q2X5V3M9K8T4R6W1Y0ZAB","type":"deployment.failed","created_at":"2026-11-22T10:12:25.000Z",
  "org":{"id":"…","slug":"acme"},"project":{"id":"…","name":"shop"},
- "data":{"deployment":{"id":"…","status":"failed","trigger":"build","reason":"build.step_failed: …"},
+ "data":{"deployment":{"id":"…","status":"failed","trigger":"build","reason":"deploy.predeploy_failed: …",
+                       "cause":"The app needs a variable it did not get: DATABASE_URL.",
+                       "fix":"Create a database for the project: figala db create. …"},
          "service":{"id":"…","name":"web"},"environment":{"id":"…","name":"production","kind":"production"}}}
 ```
 
 - `id` is the same on every retry of the same event: process each `id` once.
+- `deployment.cause` and `deployment.fix` say what the log shows and the first step; both are null when the cause is not known. The
+  e-mail says the same.
 - `ping` is the test event (from **Send test** on the page, or `POST /v1/webhooks/{id}/test`).
 - Answer with any `2xx` within 10 seconds. Redirects are not followed.
 

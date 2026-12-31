@@ -1,6 +1,6 @@
 ---
 description: Connect your own domain to a Figala app: the DNS records, setting them at your DNS provider, the apex domain, moving a live domain without downtime, and the steps per DNS provider (Cloudflare, INWX, Rackhost and others).
-updated: 2026-12-26
+updated: 2026-12-31
 nav: Custom domains
 ---
 
@@ -24,10 +24,11 @@ The output names your DNS provider and links to its DNS page. With MCP: `add_dom
 | `TXT` | `_figala.www.example.com` | `figala-verify=…` (from the output) | proves the domain is yours |
 | `CNAME` | `www.example.com` | `p….cname.figala.app` (the project's target, from the output) | sends the traffic to Figala |
 
-Figala checks the records every minute with three public resolvers, then less often. When both are right, the
-certificate is issued and the domain goes live; with a DNS provider that publishes quickly it took 3 minutes from the
-CNAME to HTTPS (2026-11-06). If something is wrong, `figala domains status` says which record and what DNS shows
-instead.
+Figala asks the name servers of your domain directly, every minute at first and less often later, so a record counts as
+soon as your DNS provider publishes it and an older answer in a cache does not hold it back. When both records are
+right, the certificate is issued and the domain goes live; with a DNS provider that publishes quickly it took 3 minutes
+from the CNAME to HTTPS (2026-11-06). If something is wrong, `figala domains status` says which record it is and what
+DNS answers now.
 
 - Remove an old `A` or `AAAA` record on the same name. A `CAA` record must allow one of `letsencrypt.org`,
   `pki.goog`, `ssl.com` or `digicert.com`; otherwise no certificate can be issued, and the status says so.
@@ -53,8 +54,8 @@ cannot change anything in it later. The link is signed, and the provider checks 
 Figala's own DNS.
 
 > [!NOTE]
-> Figala's templates are ready and not yet live at any provider (24 December 2026): each provider reviews them first.
-> Until a provider has them, the link to its DNS page and the records appear instead. Figala asks the provider each time,
+> Live at Cloudflare since 29 December 2026; GoDaddy and IONOS are still reviewing Figala's templates. Until a provider
+> has them, the link to its DNS page and the records appear instead. Figala asks the provider each time,
 > so the button shows up by itself once the template is live there.
 
 One click is for subdomains, `www` included. The apex domain and a move with `--migration` need the steps below.
@@ -86,7 +87,12 @@ from the first request.
 
 ```bash
 figala domains add www.example.com --migration
+figala domains status www.example.com            # says when the certificate is ready and the CNAME can be changed
 ```
+
+This works from every DNS provider, a zone at Cloudflare included. Measured on 2026-12-31 with a Cloudflare zone: the
+certificate was ready 2 minutes after the TXT record, before the switch, and 36 seconds after the CNAME was changed
+Figala answered with it.
 
 ## Per DNS provider
 

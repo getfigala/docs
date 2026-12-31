@@ -77,7 +77,7 @@ An app with sign-in and file uploads takes longer, and you have to test it.
 
 1. In Lovable, connect the project to GitHub and clone the repository.
 2. Run it on your computer: `npm ci`, `npm run build`. If this fails, it fails on every host.
-3. Deploy the folder: `npx figala deploy`. We tried both kinds on 23 December 2026 without any configuration: the Vite app was
+3. Deploy the folder: `npx figala@latest deploy`. We tried both kinds on 23 December 2026 without any configuration: the Vite app was
    built and served as a static site, the new TanStack Start app ran on its own Node server.
 4. Set the variables that the build needs, `figala env set VITE_SUPABASE_URL=…`, and deploy again: a `VITE_` variable is
    written into the files at build time.

@@ -78,7 +78,7 @@ With Prisma, `predeploy` is `npx prisma migrate deploy`. No `output: "standalone
 that were open during a release keep working.
 
 ```bash
-npx figala deploy     # from the project folder, also before you have an account
+npx figala@latest deploy     # from the project folder, also before you have an account
 ```
 
 The free plan runs the app with its own Postgres; it sleeps after 15 minutes without a visitor. Pro keeps it awake, adds your domain and restores the

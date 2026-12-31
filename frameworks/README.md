@@ -200,7 +200,7 @@ image, so `FROM nginx` needs no line of its own), then from the app's own log: w
 
 ## Deploy
 
-Deploy an app from its folder with `npx figala deploy`, or start from the template with
+Deploy an app from its folder with `npx figala@latest deploy`, or start from the template with
 `figala templates deploy <template> --repo <name>`: it creates a repository in your GitHub account and deploys it.
 
 An AI agent with nothing but `https://figala.dev/agents.md` deployed a Next.js, a Nuxt, a React Router, a Nitro and an Astro app in 4 to 9

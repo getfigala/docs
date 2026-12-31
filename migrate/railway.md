@@ -57,7 +57,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-Then `npx figala deploy`. As on Railway, the app listens on `PORT`. A worker needs the Pro plan; the free plan runs one web
+Then `npx figala@latest deploy`. As on Railway, the app listens on `PORT`. A worker needs the Pro plan; the free plan runs one web
 service and one cron job.
 
 ## 2. Move the variables

@@ -15,7 +15,7 @@ the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom doma
 
 ## Deploy
 
-- **From your folder:** `npx figala deploy`. The CLI packs the folder without `.env*`, `.git` and installed packages, builds it and
+- **From your folder:** `npx figala@latest deploy`. The CLI packs the folder without `.env*`, `.git` and installed packages, builds it and
   waits until the app is live. Without an account it deploys anyway and prints a link to claim the app.
 - **From GitHub:** in the dashboard open **Deploy a repository** and pick it, or run `figala git connect owner/name` (an
   agent: `connect_git`, then `deploy`). It builds right away, and after that every push to the branch deploys. With the Pro

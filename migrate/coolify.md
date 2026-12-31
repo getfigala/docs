@@ -53,7 +53,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-Then `npx figala deploy`. One Figala project is one app with its services and one database; make a project for each app on the server.
+Then `npx figala@latest deploy`. One Figala project is one app with its services and one database; make a project for each app on the server.
 
 ## 2. Move the variables
 
@@ -86,7 +86,35 @@ The copy is a snapshot: rows written to the old database after it do not come ov
 for the final copy, or copy once to test and again right before the switch, into a fresh database. If the old database uses extensions
 (`pgvector`, `postgis`), list them in `figala.toml` first ([Databases](../databases.md#postgres-only)).
 
-## 4. Check, then switch the domain
+## 4. Copy the files
+
+Uploads in a MinIO of your Coolify server (or in any S3 bucket) go into a Figala bucket. Add it to `figala.toml` and deploy, so that the
+app gets the `S3_…` variables ([File storage](../storage.md#the-variables)):
+
+```toml
+[buckets.files]
+public = false
+```
+
+Then copy with [rclone](https://rclone.org/downloads/) from your computer. The old keys stand in the variables of the MinIO resource; `figala run`
+gives the new ones to the command, so nothing has to be written down:
+
+```bash
+export RCLONE_CONFIG_OLD_TYPE=s3 RCLONE_CONFIG_OLD_PROVIDER=Minio RCLONE_CONFIG_OLD_ENDPOINT=https://minio.example.com
+export RCLONE_CONFIG_OLD_ACCESS_KEY_ID=<old key> RCLONE_CONFIG_OLD_SECRET_ACCESS_KEY=<old secret>
+
+figala run --no-tunnel -- sh -c '
+  export RCLONE_CONFIG_NEW_TYPE=s3 RCLONE_CONFIG_NEW_PROVIDER=Cloudflare RCLONE_CONFIG_NEW_NO_CHECK_BUCKET=true
+  export RCLONE_CONFIG_NEW_ENDPOINT="$S3_ENDPOINT" RCLONE_CONFIG_NEW_ACCESS_KEY_ID="$S3_ACCESS_KEY_ID"
+  export RCLONE_CONFIG_NEW_SECRET_ACCESS_KEY="$S3_SECRET_ACCESS_KEY"
+  rclone copy --progress "old:<old bucket>" "new:$S3_BUCKET"'
+```
+
+The names and the content types stay the same. Run it again right before the switch: it copies only what is new. If your database stores full
+addresses of the old bucket, replace them there. Files on a persistent volume: put them in a bucket the same way, from the volume's folder
+on the server (`rclone copy /data/uploads "new:…"`).
+
+## 5. Check, then switch the domain
 
 The app runs at `<project>.figala.app` first. When everything works there:
 

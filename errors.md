@@ -59,9 +59,11 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `billing.payment_required` | Read reason and hint: usually the user opens the checkout_url (it moves the named project to Pro, or the organization to Business), then retry. A project on the free plan keeps running meanwhile. |
 | `claim.invalid_code` | Ask the agent for a new claim link (POST /v1/sandbox/deployments/{id}/claim); a link lives 15 minutes. |
 | `config.compose_invalid` | Send the text of a Docker Compose file (docker-compose.yml) with at least one service that runs your app; the message says what could not be read. |
-| `config.invalid` | Fix figala.toml at each details[].path (with line and column for TOML syntax errors), check it with POST /v1/config/validate (the validate_config tool), then apply it again. |
+| `config.invalid` | Fix figala.toml at each details[].path (line and column say where), check it with POST /v1/config/validate (the validate_config tool), then apply it again. |
 | `deployment.not_failed` | Only a failed deployment can be explained; check its status with GET /v1/deployments/{id}. |
 | `domain.edge_ips` | Attach the www address instead (`figala domains add www.<domain>`, or add_domain with it), and forward the bare domain to it at the DNS provider if they offer that. Or move the DNS to Cloudflare (free), then attach the bare domain. |
+| `export.invalid_link` | Get new download links: `figala export status <id>`, GET /v1/exports/{id}, or the export in the panel. |
+| `export.link_expired` | Get new download links: `figala export status <id>`, GET /v1/exports/{id}, or the export in the panel. |
 | `github.not_configured` | GitHub is not available on Figala's side right now: deploy the folder instead, or retry later. |
 | `github.not_linked` | The user signs in with GitHub: give them the github_signin_url, then retry. |
 | `github.token_expired` | The user signs in with GitHub: give them the github_signin_url, then retry. |
@@ -78,12 +80,14 @@ Every error of the API has the same shape, and the CLI (`--json`) and the MCP to
 | `project.name_taken` | Choose another name: `figala deploy --project <name>`, `project` in figala.toml, or the name in the create_project tool. `figala check-name <name>`, or GET /v1/names/check?project=<name>, says whether a name is free. |
 | `project.not_empty` | Connect the repository to the existing service (PUT /v1/services/{id}/source), or use an empty project. |
 | `project.plan_mismatch` | Leave out plan: the project then gets the one that fits the organization (free, or the shared pool of a Business organization). |
+| `query.sql_error` | Fix the statement as the message says; position is the character in the SQL where the database stopped. |
+| `query.timeout` | The same query will time out again: ask for less (WHERE, LIMIT, an index; `explain` shows the plan), or give it more time with timeout_seconds (at most 60). Longer work runs as a one-off job: `figala job run`, or the run_job tool. |
 | `request.invalid` | Fix the request as the message says; the schema is in GET /v1/openapi.json. |
 | `request.invalid_body` | Fix the request as the message says; the schema is in GET /v1/openapi.json. |
 | `request.invalid_cursor` | Use the next_cursor value of the previous response, or omit cursor to start from the first page. |
 | `request.invalid_form` | Fix the request as the message says; the schema is in GET /v1/openapi.json. |
 | `request.invalid_json` | Fix the request as the message says; the schema is in GET /v1/openapi.json. |
-| `sandbox.daily_limit` | Sign in first: run `figala login` (or set FIGALA_TOKEN); signed-in deployments have no such limit. |
+| `sandbox.daily_limit` | Sign in: run `figala login` (or set FIGALA_TOKEN); signed-in deployments have no such limit. The folder's own app can still be deployed again. Without sign-in a new app is possible after retry_after. |
 | `sandbox.expired` | Deploy again; an unclaimed deployment lives 1 hour. |
 | `sandbox.no_capacity` | Sign in first: run `figala login` (or set FIGALA_TOKEN); signed-in deployments have no such limit. |
 | `sandbox.upload_limit` | Sign in first: run `figala login` (or set FIGALA_TOKEN); signed-in deployments have no such limit. |
@@ -157,6 +161,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `invalid_invoice` | The invoice is not valid. |
 | `invalid_json` | The request body is not valid JSON. |
 | `invalid_key` | The key is not valid. |
+| `invalid_link` | The link is not one of ours, or part of it is missing. |
 | `invalid_name` | The name is not valid: 1-24 characters [a-z0-9-] depending on the resource, starting with a letter, without --. |
 | `invalid_path` | The path is not valid. |
 | `invalid_price` | The price is not valid for this item. |
@@ -178,6 +183,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `key_taken` | The name is already used. |
 | `last_project` | This is the last paid project of the subscription. |
 | `limit_exceeded` | A limit of the plan or the platform is reached. |
+| `link_expired` | The download link has expired; links live for one hour. |
 | `link_not_allowed` | Links are not allowed here. |
 | `linked_elsewhere` | The organization is already connected with another agency. |
 | `monthly_limit` | The monthly limit of the organization for this feature is used up; it resets on the 1st of the month (UTC). |
@@ -410,6 +416,13 @@ The app started but did not become healthy within the time limit.
 
 The explanation reads the end of the runtime log.
 
+### deploy.release_held
+
+The pre-deploy command (migration) of this commit did not run, so none of its services moved to the new version; the previous version keeps running.
+
+- Fix the deployment of the service that has the pre-deploy command: figala explain on that deployment says why it failed.
+- Then nothing else is to be done: when its pre-deploy command has run, this service follows with the image that is already built.
+
 ### deploy.predeploy_failed
 
 The pre-deploy command (migration) failed; the previous version keeps running.
@@ -489,6 +502,18 @@ The explanation reads the end of the build log.
 
 A deployment goes live when the port of the app accepts connections. Right after that Figala checks the status code of its public
 address. If it is 400, 403, 404, 500, 502 or 504, or no answer comes in 10 seconds, the deployment stays live and carries a
-`hint` with the code and what to check: on the deployment's page, in `deployment_status` (MCP) and in `GET /v1/deployments/{id}`.
-Figala reads the status code only, never the page. With a [health path](figala-toml.md) an app that answers with an error does not
-go live at all.
+`hint` with a code and what to do:
+
+| Code | Meaning |
+|---|---|
+| `live.address` | the address answers with this status, or not at all; `status` has the number |
+| `app.tables_missing` | the address answers with a server error, and the runtime log says that a database table is missing: the [migrations](databases.md#migrations) did not run |
+
+The hint is on the project's page and the deployment's page in the dashboard, in `figala status`, `figala projects` and `figala deployments`,
+in `project_status`, `list_projects`, `list_deployments` and `deployment_status` (MCP), and in the API. `explain_failure` adds the
+lines of the runtime log that show the reason. If the address answers with a server error, the [status of the
+commit](fix-failed-deploys.md#the-status-on-the-commit) on GitHub turns red.
+
+Figala reads the status code only, never the page. It checks again every ten minutes, and after a one-off job succeeds, and removes the hint
+when the address is fine; an app that sleeps is left asleep. With a [health path](figala-toml.md) an app that answers with an error
+does not go live at all.

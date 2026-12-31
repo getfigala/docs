@@ -41,7 +41,9 @@ always the current one. The other keys can be referenced the same way:
 | Valkey | `REDIS_URL`, `VALKEY_URL`, `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD` |
 
 All of them are [secrets](secrets.md): listing the variables does not show their values, and no MCP tool returns them. The
-address is inside the project's network; the connection is TLS.
+address is inside the project's network, and the traffic between our machines is encrypted (WireGuard). The database speaks TLS too: `psql`,
+Python, PHP, Ruby and Go clients built on libpq or `pgx` use it on their own, while `pg` and `postgres` in Node.js connect without TLS unless
+you ask for it. To add it there, pass `ssl: { rejectUnauthorized: false }`: the certificate is signed by the database's own authority.
 
 ```toml
 [services.web.env]
@@ -57,6 +59,30 @@ version keeps running.
 [services.web]
 predeploy = "npx drizzle-kit migrate"
 ```
+
+**Without a `figala.toml`** Figala reads the code at the first deployment, of a folder and of a GitHub repository. If the app uses
+a Postgres driver, it gets a database and `DATABASE_URL`. If the code has a migration (a `db:migrate` script, Prisma, Drizzle,
+Django, Alembic, Rails, or the release command of another platform), that becomes the pre-deploy command, unless the app
+migrates at its start. The dashboard shows both before you deploy. With your own `Dockerfile` the command is only set when the
+image contains what it needs; otherwise Figala names it, and you decide.
+
+To set or change the command later:
+
+```bash
+figala redeploy --predeploy "npm run db:migrate"    # saves it, runs it, then switches; none takes it away
+```
+
+In the dashboard it is in the service's settings, and an agent passes `predeploy` to the `deploy` tool. With a `figala.toml`,
+write it into the file: every push applies the file.
+
+An app that is live and answers 500 with `relation "…" does not exist` in its log has a database without its tables: its
+migration did not run.
+
+**Several services from one repository.** The migration of a push runs once, and the other services of the same commit (a
+worker, a cron job) wait for it: the new code never runs against the old tables. If the migration fails, all of them stay on the
+previous version, and they follow by themselves once it has run. `figala deploy` does the same for the services of a folder's
+`figala.toml`. A worker or a cron job with the same code and build settings as the web service is not built again: it uses the
+same image.
 
 ## Backups and restore
 
@@ -76,6 +102,10 @@ figala db query "select count(*) from users" --restore <restore id>    # look at
 figala db swap <restore id>                    # asks first; the address and DATABASE_URL stay the same
 figala db cancel <restore id>                  # or drop the copy; the running database does not change
 ```
+
+The swap keeps the address. The services that connect to the database restart by themselves, one instance after another, so
+their new connections go to the restored copy; the old database is removed after they moved over. You do not have to
+restart or redeploy anything.
 
 Rows written to the old database after the restored time are not in the copy. The backups of the old database are kept
 after the swap, so within the plan's window you can still go back to any minute before it.
@@ -149,7 +179,7 @@ What to know before you share:
 - It ends by itself when either project or the database is deleted, a project moves to another organization, or to the free
   plan. A [restore](#backups-and-restore) keeps the shares you have now, and does not bring back one you stopped.
 
-Preview databases cannot be shared. The connection is TLS and stays inside the cluster.
+Preview databases cannot be shared. The connection stays inside the cluster, encrypted between machines.
 
 ## Postgres only
 

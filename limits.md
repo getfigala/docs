@@ -48,7 +48,10 @@ Apps and builds run under gVisor, a sandbox between your code and the server's k
 | Repository from GitHub | 100 MB packed, without the files of Git submodules; Git LFS files come only if the repository includes them in its archives (GitHub: **Settings → General → Archives**) |
 | Build minutes and concurrent builds | with the plan |
 
-The dependency cache makes the next build faster; the first build of a project is a cold one.
+The dependency cache makes the next build faster; the first build of a project is a cold one. `figala deploy` says which part
+runs (source, checks, build, image upload) and at the end where the time went, and every line of `figala logs --build --json`
+has its time. A Dockerfile on Alpine Linux builds and runs slower in our sandbox than the same one on Debian: `node:22-slim` in
+place of `node:22-alpine`.
 
 **Yarn 4 in your own Dockerfile** repacks the packages in several workers at once, and with Next.js that needs 3 GB. Above the install, add
 `ENV YARN_TASK_POOL_MODE=async YARN_TASK_POOL_CONCURRENCY=1`: half the memory, in the same time. Builds without a Dockerfile have this set.
@@ -89,7 +92,8 @@ torch = { index = "pytorch-cpu" }
 - **Preview databases** start empty and are not backed up.
 - **Five buckets** per project.
 - **Logs** are kept 30 days; the free plan can search the last day. Above the plan's monthly log volume, one line in ten is kept
-  until the end of the month; the app keeps running.
+  until the end of the month; the app keeps running. When a process stops or runs out of memory, Figala writes a line into the log
+  at that moment, and `figala status` shows the last one.
 
 ## Email
 

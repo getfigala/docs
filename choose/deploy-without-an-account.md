@@ -18,7 +18,7 @@ under [Sources](sources.md#deploy-without-an-account).
 
 | Platform | Command | What you can deploy |
 |---|---|---|
-| **Figala** | `npx figala deploy` | a folder with a web app in any language Railpack or your Dockerfile builds |
+| **Figala** | `npx figala@latest deploy` | a folder with a web app in any language Railpack or your Dockerfile builds |
 | **Cloudflare** | `npx wrangler deploy --temporary` | a Worker with static files, KV, D1, Durable Objects, Hyperdrive, Queues; static sites in the browser |
 | **Vercel** | `vercel deploy --temporary` | static and framework projects, built on your computer; static sites in the browser |
 | **Netlify** | `netlify deploy --allow-anonymous` | a site from the CLI; in the browser the files as they are, without a build |
@@ -53,8 +53,8 @@ There are smaller services too, among them OpenPouch (static sites and some Node
 
 ```bash
 cd my-app
-npx figala deploy     # packs the folder, builds it, waits until it runs, prints the address and the claim link
-npx figala claim      # a new claim link; each works for 15 minutes
+npx figala@latest deploy     # packs the folder, builds it, waits until it runs, prints the address and the claim link
+npx figala@latest claim      # a new claim link; each works for 15 minutes
 ```
 
 - **What is packed:** the folder without `.env*`, `.git` and `node_modules`, up to 100 MB.

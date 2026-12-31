@@ -103,7 +103,7 @@ one. More: [Deploy before sign-in](claim.md).
 From the app's folder, without installing anything:
 
 ```bash
-npx figala deploy
+npx figala@latest deploy
 ```
 
 The CLI packs the folder (without `.git`, `node_modules`, `.env*` and what `.gitignore` excludes), builds it, waits

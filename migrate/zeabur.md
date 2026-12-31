@@ -83,7 +83,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-Then `npx figala deploy` in the folder. It works before you sign up; you [claim the app](../claim.md) with a link. As on Zeabur, the app listens on
+Then `npx figala@latest deploy` in the folder. It works before you sign up; you [claim the app](../claim.md) with a link. As on Zeabur, the app listens on
 `PORT`.
 
 ## 4. Set the variables

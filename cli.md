@@ -174,11 +174,11 @@ figala deploy [<folder>] [--project <p>] [--service <s>] [--env <environment>] [
 | Option | Description |
 |---|---|
 | `--project <value>` | project slug or id (created when missing) |
-| `--service <value>` | service name (default: the primary one) |
+| `--service <value>` | only this service (default: every service of figala.toml that is built from the folder) |
 | `--plan <value>` | plan of a new project (default free; pool in an organization on the Business plan) |
 | `--env <value>` | the environment (default production; for example pr-12) |
 | `--no-wait` | return once the deployment is queued |
-| `--timeout <value>` | seconds to wait (default 900) |
+| `--timeout <value>` | seconds to wait (default 2400) |
 
 ## figala claim
 
@@ -265,15 +265,16 @@ figala deployments [--service <s>]
 Deploy the live version again, without a build (new variables take effect); with nothing live yet, the last attempt.
 
 ```text
-figala redeploy [--service <s>] [--no-wait]
+figala redeploy [--service <s>] [--predeploy "<command>"] [--no-wait]
 ```
 
 | Option | Description |
 |---|---|
 | `--project <value>` | project slug or id (default: the linked one) |
 | `--service <value>` | service name (default: the primary one) |
+| `--predeploy <value>` | set the command that runs before each new version goes live, for example the migration (none: take it away) |
 | `--no-wait` | return without waiting |
-| `--timeout <value>` | seconds to wait (default 900) |
+| `--timeout <value>` | seconds to wait (default 2400) |
 
 ## figala rollback
 
@@ -288,7 +289,7 @@ figala rollback [<deployment id>] [--yes] [--no-wait]
 | `--project <value>` | project slug or id (default: the linked one) |
 | `--service <value>` | service name (default: the primary one) |
 | `--no-wait` | return without waiting |
-| `--timeout <value>` | seconds to wait (default 900) |
+| `--timeout <value>` | seconds to wait (default 2400) |
 
 ## figala restart
 
@@ -329,7 +330,7 @@ figala wp [--service <s>] [--timeout <s>] [--yes] -- <WP-CLI arguments>
 | `--project <value>` | project slug or id (default: the linked one) |
 | `--service <value>` | service name (default: the primary one) |
 | `--no-wait` | return without waiting |
-| `--timeout <value>` | seconds to wait (default 900) |
+| `--timeout <value>` | seconds to wait (default 2400) |
 | `--yes` | confirm installing a plugin from a URL or ZIP |
 
 ## figala job
@@ -345,7 +346,7 @@ figala job run [--timeout <s>] [--no-wait] -- <command…> | figala job list | f
 | `--project <value>` | project slug or id (default: the linked one) |
 | `--service <value>` | service name (default: the primary one) |
 | `--no-wait` | return without waiting |
-| `--timeout <value>` | seconds to wait (default 900) |
+| `--timeout <value>` | seconds to wait (default 2400) |
 | `--follow` (`-f`) | logs: follow until the job ends |
 
 ## figala domains
@@ -376,7 +377,7 @@ figala db [list | create | status [name] | query [name] "<sql>" | connect [name]
 | `--project <value>` | project slug or id (default: the linked one) |
 | `--service <value>` | service name (default: the primary one) |
 | `--no-wait` | return without waiting |
-| `--timeout <value>` | seconds to wait (default 900) |
+| `--timeout <value>` | seconds to wait (default 2400) |
 | `--env <value>` | environment name (default production) |
 | `--name <value>` | create: the name (default db); share: the name the other project uses for it (default: this project's) |
 | `--engine <value>` | create: postgres (default), mariadb or valkey |
@@ -399,7 +400,7 @@ figala db [list | create | status [name] | query [name] "<sql>" | connect [name]
 Connect a GitHub repository and build it; after that a push deploys. Without a project it creates one.
 
 ```text
-figala git connect <owner/repo> [--branch <branch>] [--no-deploy]
+figala git connect <owner/repo> [--branch <branch>] [--predeploy "<command>"] [--database | --no-database] [--no-deploy]
 ```
 
 | Option | Description |
@@ -407,6 +408,9 @@ figala git connect <owner/repo> [--branch <branch>] [--no-deploy]
 | `--project <value>` | project slug or id (default: the linked one) |
 | `--service <value>` | service name (default: the primary one) |
 | `--branch <value>` | the branch (default: the repository's default) |
+| `--predeploy <value>` | the command that runs before each new version goes live, for example the migration (default for a new service: what the code shows; none: no command) |
+| `--database` | create a Postgres database for it (default for a new service: when the code asks for one) |
+| `--no-database` | no database, whatever the code shows |
 | `--no-deploy` | only connect: the next push deploys |
 
 ## figala templates
@@ -632,6 +636,22 @@ figala notifications [list | connect slack|discord --stdin | connect telegram [-
 | `--stdin` | connect: the webhook address from stdin |
 | `--group` | connect telegram: a group instead of a private chat |
 
+## figala usage
+
+This month's build minutes, traffic, logs and app email against the limits, and the free plan's awake hours.
+
+```text
+figala usage
+```
+
+## figala billing
+
+What the organization pays for, when it renews or ends, an unpaid invoice, and the page to pay, change or cancel (read only).
+
+```text
+figala billing
+```
+
 ## figala members
 
 Who is in the organization with which role, and the open invitations (changing them: in the dashboard).
@@ -654,15 +674,16 @@ figala pause [--project <p>] --yes
 
 ## figala resume
 
-Resume a paused free project (7 days without real traffic pause it): it runs again and wakes now.
+Resume a paused free project (7 days without real traffic pause it): it runs again, and the command waits until its address answers.
 
 ```text
-figala resume [--project <p>]
+figala resume [--project <p>] [--no-wait]
 ```
 
 | Option | Description |
 |---|---|
 | `--project <value>` | project slug or id (default: the linked one) |
+| `--no-wait` | return at once, while the app is still starting |
 
 ## figala rename
 
@@ -696,7 +717,7 @@ figala export [--download <dir>] [--no-wait] | figala export status <id> [--down
 |---|---|
 | `--project <value>` | project slug or id (default: the linked one) |
 | `--no-wait` | return without waiting |
-| `--timeout <value>` | seconds to wait (default 900) |
+| `--timeout <value>` | seconds to wait (default 2400) |
 | `--download <value>` | save the parts into this folder |
 
 ## figala mcp

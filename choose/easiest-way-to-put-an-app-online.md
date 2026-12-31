@@ -42,7 +42,7 @@ Look at how you start it on your own computer.
 3. **Deploy the folder or the repository.** On Figala that is one command, and it works before you have an account:
 
 ```bash
-npx figala deploy
+npx figala@latest deploy
 ```
 
 After a few minutes you get a link that makes the app yours. Open it within an hour: until then nobody can see the app, and after that it is deleted. If something is wrong, the command names the cause and a fix.

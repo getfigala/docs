@@ -63,7 +63,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-Then `npx figala deploy`. Remove the framework's Netlify adapter (`@netlify/plugin-nextjs`, `@astrojs/netlify` and the like), and use its Node
+Then `npx figala@latest deploy`. Remove the framework's Netlify adapter (`@netlify/plugin-nextjs`, `@astrojs/netlify` and the like), and use its Node
 adapter; the [framework guides](../frameworks/README.md) show it.
 
 ## 2. Move the variables

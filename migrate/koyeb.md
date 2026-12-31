@@ -48,7 +48,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-Then `npx figala deploy`. Koyeb's documentation describes no pre-deploy command and no cron; on Figala they are `predeploy`, and a service with
+Then `npx figala@latest deploy`. Koyeb's documentation describes no pre-deploy command and no cron; on Figala they are `predeploy`, and a service with
 `type = "cron"`.
 
 ## 2. Move the variables

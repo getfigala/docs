@@ -117,12 +117,13 @@ version = "17"
 ```bash
 figala deploy
 figala env set STRIPE_API_KEY --service web --stdin
-figala deploy --service worker
+figala redeploy --service web
 ```
 
 `figala deploy` applies `figala.toml`: it creates the services and the database, starts the services that run from an
-image, then builds the main one. Every other service that is built from the folder is deployed with `--service`. A
-variable takes effect with the next deployment.
+image, and builds and deploys every service that is built from the folder: here `web` and `worker`, from one upload.
+Services with the same code and build settings share one image. With `--service` it deploys only that one. A variable takes
+effect with the next deployment, so the last line starts `web` again with its key.
 
 This project needs the Pro plan: the free plan has one web service and one cron service per project, and Pro has room
 for three services next to the database.

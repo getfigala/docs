@@ -57,7 +57,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-Then `npx figala deploy`. Render expects port 10000 unless you say otherwise; Figala sets `PORT`, so read that instead of a fixed
+Then `npx figala@latest deploy`. Render expects port 10000 unless you say otherwise; Figala sets `PORT`, so read that instead of a fixed
 number, and bind to `0.0.0.0`.
 
 ## 2. Move the variables

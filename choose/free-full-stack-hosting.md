@@ -90,7 +90,7 @@ you want to keep, one place for both is easier to look after.
 You can try it before you have an account:
 
 ```bash
-npx figala deploy
+npx figala@latest deploy
 ```
 
 The app runs for an hour, and nobody can open it until you accept the link the command prints, which makes it yours. If you have chosen Figala, an agent does the same from this sentence:

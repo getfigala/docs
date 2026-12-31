@@ -55,7 +55,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-Then `npx figala deploy`. The [Next.js guide](../frameworks/nextjs.md) has the details: images, caching, standalone output.
+Then `npx figala@latest deploy`. The [Next.js guide](../frameworks/nextjs.md) has the details: images, caching, standalone output.
 
 ## 2. Move the variables
 

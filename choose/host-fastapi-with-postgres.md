@@ -90,7 +90,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-`npx figala deploy` puts the folder online, also before you have an account. The first build took 5 minutes 47 seconds in our test, the next one 2 minutes. The free plan has
+`npx figala@latest deploy` puts the folder online, also before you have an account. The first build took 5 minutes 47 seconds in our test, the next one 2 minutes. The free plan has
 512 MB, a cron job and a Postgres, and sleeps after 15 minutes without a request. `pgvector` is one line. There is no GPU, and PyTorch is installed in its CPU version.
 Everything else is in [Deploy FastAPI on Figala](../frameworks/fastapi.md).
 

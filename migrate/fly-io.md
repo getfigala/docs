@@ -48,7 +48,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-Then `npx figala deploy`.
+Then `npx figala@latest deploy`.
 
 ## 2. Move the variables
 

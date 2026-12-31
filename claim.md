@@ -10,8 +10,8 @@ You can deploy a folder before you have an account. The app builds and runs at o
 can open it. This is how an agent shows you a live app first and asks you to sign up after.
 
 ```bash
-npx figala deploy        # nobody signed in: deploys anyway, and ends with the link to take the app over
-npx figala claim         # a new link, when that one has expired
+npx figala@latest deploy        # nobody signed in: deploys anyway, and ends with the link to take the app over
+npx figala@latest claim         # a new link, when that one has expired
 ```
 
 From CLI 0.4.4 the claim link is the last line of `figala deploy`, and `claim_url` in its JSON; with earlier versions run
@@ -22,12 +22,13 @@ From CLI 0.4.4 the claim link is the last line of `figala deploy`, and `claim_ur
 | Yes | No |
 |---|---|
 | deploy the folder, again and again | a custom domain |
-| set variables | app email |
+| set variables, in `figala.toml` | app email |
 | a database | a volume |
 | read the logs | making the app public |
 
 A `figala.toml` in the folder applies here too, within these limits: the settings of one service, one Postgres and the
-variables. What waits until you sign in (further services, volumes, file storage, email, custom domains) is left out, and
+variables. It is also the only way to set a variable before sign-in: `figala env set` needs an account. Write plain values, and
+`{ generate = "secret" }` for a session secret; the key of another provider waits until you sign in. What waits until you sign in (further services, volumes, file storage, email, custom domains) is left out, and
 `config.warnings` in the result names each part. The CLI does this from 0.3.0; earlier versions ignore the file before
 sign-in.
 
@@ -47,8 +48,10 @@ same facts, so a `403` at the address is normal before the claim.
 - **After the claim** the app is a free project in your personal organization, at the address you choose
   (`<name>.figala.app`); after a short content check anyone can open it. No card is needed. The agent's temporary
   access ends: to continue, it signs in (`figala login`), and the next `figala deploy` in the folder updates the same project.
-- **A daily limit** applies per network address, and the platform may refuse deployments before sign-in when it is
-  busy (`sandbox.daily_limit`, `sandbox.no_capacity`). Signed-in deployments have no such limit.
+- **Three new apps in 24 hours** from one network address (`sandbox.daily_limit`; with IPv6, one `/64` network). Everybody behind the
+  same address counts together, for example an office. Deploying the same folder again does not count. The answer says when the next one
+  is possible (`retry_after`), and signing in works at once: signed-in deployments have no such limit.
+- **When the platform is busy** it may refuse deployments before sign-in (`sandbox.no_capacity`). Sign in, or try again later.
 
 ## For an agent
 

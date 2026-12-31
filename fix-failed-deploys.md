@@ -21,7 +21,7 @@ With a [connected repository](cli.md#figala-git), Figala writes one commit statu
 |---|---|
 | pending | building, running the pre-deploy command or starting |
 | success | the deployment went live |
-| failure | the build, the pre-deploy command or the start failed; the reason's [code](errors.md) is in the text |
+| failure | the build, the pre-deploy command or the start failed; the reason's [code](errors.md) is in the text. Also when the app is live and [its address answers with a server error](errors.md#a-live-app-whose-address-answers-with-an-error); this one turns to success when the address works again |
 | error | not deployed: cancelled, or replaced by a newer deployment |
 
 An invalid `figala.toml` stops the deploy before it starts; that is a failed status named `Figala`, with the error in the

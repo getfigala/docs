@@ -1,6 +1,6 @@
 ---
 description: Pull request previews on Figala: an environment with its own address and database for every pull request, protection, forks, sleeping and the limits.
-updated: 2026-12-26
+updated: 2026-12-31
 nav: Previews
 ---
 
@@ -20,6 +20,26 @@ request is closed, the preview and its database are deleted. Previews are in Pro
 
 The pull request gets one comment that is updated with the address and the state, a check, and a GitHub deployment.
 
+On the Free plan there is no preview: the first pull request of the project gets one comment that says so. After you
+change the project to Pro or Business, the five most recently updated open pull requests get their previews without a new
+commit; the others get theirs with their next commit.
+
+## The pull request's own `figala.toml`
+
+The preview is built with the `figala.toml` at the head of the pull request, so a change to the file is visible before
+the merge:
+
+- A new service in the file runs in the preview; production does not change until the merge.
+- Settings such as `start`, `predeploy`, `health` and `port` come from the file.
+- The first database of the project is created in the preview too.
+- If production would refuse the file after the merge (an unknown key, a second database, more than the plan allows), the
+  preview is not built, and the comment shows the reason with the line. Fix the file and push again.
+- The comment lists what the merge changes in production.
+
+These parts stay out of a preview, and the comment names them: file storage (a preview has no access to the files of
+production), services that run from a ready image, volumes, databases shared from another project, app email that is not
+turned on in production, and every variable that refers to one of these.
+
 ## Configuration
 
 ```toml
@@ -37,19 +57,22 @@ protection = "figala-login"
 
 ## Variables
 
-A preview gets the variables of the organization, the project and its own environment, never those of production.
-Set preview-only values with `--scope environment --env pr-12`, or at project scope for every preview.
+A preview gets the variables of the organization, the project and its own environment, never those of production. It also
+gets the values written in the pull request's `figala.toml`; a `{ generate = "secret" }` gets its own value, different from
+production, and keeps it for the life of the preview. Set preview-only values with `--scope environment --env pr-12`, or
+at project scope for every preview.
 
 ## Pull requests from forks
 
 Nothing from a fork builds until an owner or admin approves it: `figala previews approve <pr>`, the `approve_preview`
 tool (a person confirms), or a `/figala approve` comment from a GitHub account linked to such a user. Every new commit
-needs a new approval. A fork's preview gets no secrets of the organization or the project.
+needs a new approval. A fork's preview gets no secrets of the
+organization or the project, and no key to its file storage.
 
 ## Commands
 
 ```bash
-figala previews                 # the previews and their state
+figala previews                 # the previews, their state, and why one was not built
 figala previews sleep 12        # asks first
 figala previews wake 12
 ```

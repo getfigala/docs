@@ -61,7 +61,7 @@ out, and lists what is different or missing on Figala:
 | Lovable or Bolt | [Host a Lovable app](choose/lovable-app-hosting.md) |
 | a Docker Compose file on any server | [Deploy from a Docker Compose file](/docs/docker-compose) |
 
-From a platform that is not listed the same three commands work: `npx figala deploy` in the folder, `figala env push .env` for the
+From a platform that is not listed the same three commands work: `npx figala@latest deploy` in the folder, `figala env push .env` for the
 variables, and `figala db shell -- -f dump.sql` for a Postgres dump.
 
 ## The compatibility report

@@ -68,7 +68,7 @@ DATABASE_URL = "${{db.DATABASE_URL}}"
 engine = "postgres"
 ```
 
-Then `npx figala deploy`. As on Heroku, the app listens on `PORT`; bind it to `0.0.0.0`.
+Then `npx figala@latest deploy`. As on Heroku, the app listens on `PORT`; bind it to `0.0.0.0`.
 
 ## 2. Move the variables
 

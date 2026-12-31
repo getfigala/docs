@@ -69,9 +69,13 @@ The server's instructions to the model:
 
 ## whoami
 
-The signed-in account, the organization and the scopes. Call it first: if nobody is signed in, the local server says so and login gives the user a link.
+The signed-in account, the organization and the scopes. Call it first: if nobody is signed in, the local server says so and login gives the user a link. With include it also answers what this month has used up (build minutes, traffic, logs, email, awake hours, against the limits) and what the organization pays for, when that renews or ends, and where to cancel.
 
 Scope `read` · local and hosted · read-only, idempotent
+
+| Parameter | Type | Description |
+|---|---|---|
+| `include` | array of `usage` \| `billing` | usage: this month against the plan's limits; billing: the subscription, read only (owner, admin or billing role) |
 
 ## login
 
@@ -81,7 +85,7 @@ Scope `read` · local server only · idempotent
 
 ## list_projects
 
-The organization's projects with their address, plan and status.
+The organization's projects with their address, plan and status; hint is there when a live app answers with an error on its address.
 
 Scope `read` · local and hosted · read-only, idempotent
 
@@ -91,7 +95,7 @@ Scope `read` · local and hosted · read-only, idempotent
 
 ## project_status
 
-One project: its environments and services with their addresses, the live deployment and the last deployment (with the failure code if it failed); stopped says why nothing runs when the whole project is paused or stopped.
+One project: its environments and services with their addresses, the live deployment and the last deployment (with the failure code if it failed); stopped says why nothing runs when the whole project is paused or stopped. A live service whose address answers with an error has hint (what fails and the fix); last_restart says when and why the process stopped by itself (out of memory, an exit code) and how often in 24 hours; last_run is the last scheduled run of a cron service; security lists what the build scan found in the code.
 
 Scope `read` · local and hosted · read-only, idempotent
 
@@ -128,7 +132,7 @@ Scope `read` · local and hosted · read-only, idempotent
 
 ## deploy
 
-Start a deployment and return at once with deployment_id; then poll deployment_status until live or failed (on failure, explain_failure). Sources: folder (local server only: the folder is packed without .env*, .git, node_modules and what .gitignore excludes), repo (the connected GitHub branch, built now; connect_git first), or template (from list_templates: a direct template deploys at once; a repository template creates a new GitHub repository). Locally without sign-in the folder deploys before sign-in: only the user can see it, and the result has claim_url for them.
+Start a deployment and return at once with deployment_id; then poll deployment_status until live or failed (on failure, explain_failure). Sources: folder (local server only: the folder is packed without .env*, .git, node_modules and what .gitignore excludes; without service, every service that its figala.toml builds goes with it, listed in also), repo (the connected GitHub branch, built now; connect_git first), or template (from list_templates: a direct template deploys at once; a repository template creates a new GitHub repository). Locally without sign-in the folder deploys before sign-in: only the user can see it, and the result has claim_url for them.
 
 Scope `deploy` · local and hosted
 
@@ -142,11 +146,12 @@ Scope `deploy` · local and hosted
 | `template` | string | A template id from list_templates: into an existing project (create_project makes one). A direct template deploys at once (no repository); a repository template creates a GitHub repository named repo_name |
 | `repo_name` | string | With a repository template: the new repository's name |
 | `redeploy` | boolean | true: deploy the live version again without a build, so changed variables take effect; with nothing live yet, the last attempt |
+| `predeploy` | string | With redeploy or repo: set the command that runs before each new version goes live, for example the migration that makes the tables (none: take it away). For a folder it goes into figala.toml |
 | `environment` | string | The environment of the service (default production; for example pr-12) |
 
 ## list_deployments
 
-The service's deployments, newest first, with status, trigger and failure code; live marks the one serving now.
+The service's deployments, newest first, with status, trigger and failure code; live marks the one serving now, with hint when its address answers with an error.
 
 Scope `read` · local and hosted · read-only, idempotent
 
@@ -187,7 +192,7 @@ Scope `read` · local and hosted · read-only, idempotent
 
 ## explain_failure
 
-Why a deployment failed and how to fix it: the failure code, the cause found in the build or runtime log, up to five evidence lines, and the fix steps.
+Why a deployment failed, or why a live one answers with an error (it has a hint), and how to fix it: the code, the cause found in the build or runtime log, up to five evidence lines, and the fix steps.
 
 Scope `read` · local and hosted · read-only, idempotent
 
@@ -248,7 +253,7 @@ Scope `deploy` · local and hosted · destructive, idempotent, a person confirms
 
 ## wake_environment
 
-Wake a sleeping preview or free production environment, as its first request would. A paused free project (7 days without real traffic) is resumed by this too. A free app cannot stay awake: always_awake true gets the checkout link of the Pro plan (402); so does waking after the account's 750 awake hours of the month are used up.
+Wake a sleeping preview or free production environment, as its first request would. A paused free project (7 days without real traffic) is resumed by this too. A free app cannot stay awake: always_awake true gets the checkout link of the Pro plan (402); so does waking after the account's 750 awake hours of the month are used up. The app needs some seconds to start; answers says whether its address already responds.
 
 Scope `deploy` · local and hosted · idempotent
 
@@ -415,7 +420,7 @@ Scope `read` · local and hosted · read-only, idempotent
 
 ## connect_git
 
-Connect a service to a GitHub repository: a push to the branch deploys. If the Figala Deploy app cannot see the repository, the result has github_connect_url: the user installs the app there, then call again.
+Connect a GitHub repository: from then on a push to the branch deploys. In a project without a service it creates the service with the Postgres database and the migration command the code asks for, and starts the first build (deployment_id): no add_service before it. A service that never ran gets the same (then deploy with repo true); one that ran keeps its settings, and missing says what its code asks for and it does not have. If the Figala Deploy app cannot see the repository, the result has github_connect_url: the user installs the app there, then call again.
 
 Scope `deploy` · local and hosted · idempotent
 
@@ -425,6 +430,8 @@ Scope `deploy` · local and hosted · idempotent
 | `service` | string | Service name in the project, for example web (default: the primary service) |
 | `repo` (required) | string | owner/name |
 | `branch` | string |  |
+| `predeploy` | string | The command that runs before each new version goes live, for example the migration (default for a new service: what the code shows; none: no command) |
+| `database` | boolean | true: create a Postgres database, false: none (default for a new service: when the code asks for one) |
 
 ## list_previews
 

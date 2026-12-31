@@ -6,7 +6,8 @@ description: The figala.toml reference: services, databases, buckets, app email 
 # figala.toml reference
 
 `figala.toml` in the repository root (or in the folder you deploy) describes the project as code: its services,
-databases, file storage, app email and previews. It is optional: without it Figala detects one web service. The
+databases, file storage, app email and previews. It is optional: without it Figala detects one web service,
+and at the first deployment the [database and the migration](databases.md#migrations) its code asks for. The
 JSON Schema is at `https://figala.dev/schema/figala.json`; with the first line below, editors with a TOML language
 server (Taplo, Even Better TOML) complete and check the keys. Check a file without deploying with `validate_config`
 (MCP) or `figala deploy`, which stops with every error at once, with the key path, line and column.

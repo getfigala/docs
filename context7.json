@@ -5,7 +5,7 @@
   "excludeFolders": ["i18n"],
   "excludeFiles": ["README.md"],
   "rules": [
-    "Deploy the current folder with `npx figala deploy`; every CLI command accepts `--json`.",
+    "Deploy the current folder with `npx figala@latest deploy`; every CLI command accepts `--json`.",
     "Figala sets the PORT variable; the app must listen on 0.0.0.0:$PORT.",
     "Reference a database from a service with `${{db.DATABASE_URL}}` in figala.toml.",
     "Put database migrations in `predeploy`; they run once per deployment, before traffic switches."
