@@ -32,12 +32,32 @@ Individuals and businesses can order from these countries and regions:
 - **Americas:** Argentina, Canada, Colombia, Ecuador, United States
 - **Africa and Oceania:** Australia, New Zealand, South Africa
 
+Only registered businesses can order from the next eight countries. The checkout asks for the tax number of the business, and the number stands on the invoices:
+
+| Country | Tax number in the order | Format |
+|---|---|---|
+| Bangladesh | Business Identification Number (BIN) | `123456789-0123` |
+| Chile | Company RUT | `76.123.456-0` |
+| India | GSTIN | `29ABCDE1234F1ZW` |
+| Saudi Arabia | VAT number | `300123456700003` |
+| Serbia | PIB | `101234569` |
+| South Korea | Business registration number | `123-45-67891` |
+| Türkiye | Tax number (VKN) | `1234567890` |
+| United Arab Emirates | Tax Registration Number (TRN) | `100123456700003` |
+
+An individual there can use the free plan.
+
 Is your country not on the list? Write to **support@figala.dev**. We open a country once we know its tax rules.
 
 ## UnionPay
 
 Type in the number of your UnionPay card on Stripe's page, and approve the payment in the window of your bank if it asks. The card has to allow online payments
 in US dollars. A UnionPay card inside Apple Pay cannot be saved for the next month, so it does not work for a plan: enter the card number instead.
+
+## Cards from India
+
+Banks in India ask the cardholder to approve every charge from a company abroad, so a plan cannot renew there on its own. You approve the first payment right after the order.
+At each renewal we email you a link: open it and approve the payment in the window of your bank within 14 days, and your app keeps running. With yearly billing this comes up once a year.
 
 ## Tax
 

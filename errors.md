@@ -112,6 +112,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `binding_not_allowed` | This binding is not allowed here. |
 | `blocked_by_abuse_action` | An abuse action is active on it; it is lifted after the review (see the statement of reasons, or write to legal@figala.dev). |
 | `budget_exhausted` | The platform-wide monthly budget for this feature is used up; it resumes on the 1st of next month (UTC). |
+| `business_only` | In this country Figala sells only to registered companies. The free plan works for everyone. |
 | `busy` | It is busy. |
 | `ca_not_ready` | The certificate authority of the database is still being created. |
 | `certificate` | The certificate is not ready or not valid. |
@@ -241,6 +242,7 @@ The second part of a code says what happened, whatever the resource is (`domain.
 | `session_required` | This needs the user's own signed-in session. |
 | `sql_error` | The database returned an error for the query. |
 | `taken` | It is already taken. |
+| `tax_id_required` | In this country Figala sells only to registered companies, so the order needs the company's local tax number. |
 | `terms_outdated` | The terms were updated and have to be accepted again. |
 | `timeout` | It did not finish in time. |
 | `token_expired` | The GitHub sign-in has expired. |
