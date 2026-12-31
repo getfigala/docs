@@ -1,6 +1,6 @@
 ---
 description: Connect Claude Code, Codex, Cursor, VS Code, GitHub Copilot, claude.ai or any other agent to Figala, with the MCP server, the CLI or the plugin.
-updated: 2026-12-30
+updated: 2026-12-31
 nav: Connect your agent
 ---
 
@@ -172,12 +172,23 @@ Deleting a project and changing the plan are in the dashboard or the CLI, never 
 
 Create an API token in the dashboard (`fgl_…`, one organization, scope `read`, `deploy` or `admin`, at most one year)
 and set it as `FIGALA_TOKEN`. The CLI and the local MCP server read it; it is never stored. It does not work on the
-hosted MCP server.
+hosted MCP server. For a workflow, `deploy` on the one project is enough.
+
+On GitHub, the [Deploy to Figala action](https://github.com/getfigala/deploy-action) uploads the folder, waits until the
+new version is live, and gives its address to the next step:
 
 ```yaml .github/workflows/deploy.yml
-- run: npx figala@latest deploy --project my-app --json
-  env:
-    FIGALA_TOKEN: ${{ secrets.FIGALA_TOKEN }}
+- uses: actions/checkout@v7
+- uses: getfigala/deploy-action@v1
+  with:
+    token: ${{ secrets.FIGALA_TOKEN }}
+    project: my-app
+```
+
+Anywhere else, run the CLI:
+
+```bash
+FIGALA_TOKEN=… npx figala@latest deploy --project my-app --json
 ```
 
 With a connected repository you do not need this: every push to the branch deploys.
