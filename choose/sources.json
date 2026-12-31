@@ -5,7 +5,16 @@
   "publishing-platform-hosting": "2026-12-25",
   "leaving-heroku": "2026-12-28",
   "host-metabase": "2026-12-29",
-  "hosting-prices": "2026-12-30"
+  "hosting-prices": "2026-12-30",
+  "easiest-way-to-put-an-app-online": "2026-12-31",
+  "free-full-stack-hosting": "2026-12-31",
+  "vercel-alternative-with-database": "2026-12-31",
+  "host-nextjs-with-postgres": "2026-12-31",
+  "host-fastapi-with-postgres": "2026-12-31",
+  "zeabur-alternatives": "2026-12-31",
+  "hosting-for-ai-agents": "2026-12-31",
+  "hosting-for-solo-developers": "2026-12-31",
+  "hosting-for-users-in-europe": "2026-12-31"
  },
  "pages": {
   "hosting-with-mcp-server": {
@@ -689,7 +698,8 @@
     "https://docs.railway.com/pricing/plans",
     "https://docs.railway.com/volumes/backups",
     "https://docs.railway.com/volumes/point-in-time-recovery",
-    "https://railway.com/pricing"
+    "https://railway.com/pricing",
+    "https://docs.railway.com/ai/agent-database-tools"
    ],
    "Render": [
     "https://render.com/pricing",
@@ -724,6 +734,681 @@
    "Zerops": [
     "https://docs.zerops.io/billing/pricing",
     "https://docs.zerops.io/features/backup"
+   ]
+  },
+  "easiest-way-to-put-an-app-online": {
+   "Netlify": [
+    "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli#anonymous-deploys",
+    "https://cli.netlify.com/commands/deploy/",
+    "https://cli.netlify.com/commands/claim/",
+    "https://docs.netlify.com/deploy/create-deploys",
+    "https://www.netlify.com/blog/thirteen-years-of-netlify-drop"
+   ],
+   "Vercel": [
+    "https://vercel.com/docs/deployments/deploy-without-logging-in",
+    "https://vercel.com/changelog/deploy-without-an-account-using-vercel-cli",
+    "https://vercel.com/docs/drop",
+    "https://vercel.com/docs/deployments/claim-deployments",
+    "https://vercel.com/legal/terms"
+   ],
+   "Cloudflare": [
+    "https://developers.cloudflare.com/workers/platform/claim-deployments/",
+    "https://www.cloudflare.com/drop/"
+   ],
+   "GitHub Pages": [
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages",
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+   ],
+   "Railway": [
+    "https://docs.railway.com/builds/dockerfiles.md",
+    "https://docs.railway.com/pricing/free-plan"
+   ],
+   "Render": [
+    "https://render.com/docs/free.md"
+   ],
+   "Coolify": [
+    "https://coolify.io/docs/applications/builds/docker-compose"
+   ],
+   "WordPress.com": [
+    "https://wordpress.com/pricing/"
+   ]
+  },
+  "free-full-stack-hosting": {
+   "Render": [
+    "https://render.com/docs/free.md"
+   ],
+   "Vercel": [
+    "https://vercel.com/docs/plans/hobby.md",
+    "https://vercel.com/docs/functions/runtimes.md",
+    "https://vercel.com/docs/functions/limitations.md",
+    "https://vercel.com/docs/postgres.md",
+    "https://vercel.com/legal/terms",
+    "https://vercel.com/docs/limits/fair-use-guidelines.md"
+   ],
+   "Netlify": [
+    "https://www.netlify.com/pricing/",
+    "https://docs.netlify.com/build/server/limits",
+    "https://docs.netlify.com/build/data-and-storage/netlify-database/configure-sleep-on-inactivity",
+    "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans",
+    "https://docs.netlify.com/build/functions/configuration",
+    "https://docs.netlify.com/build/data-and-storage/netlify-database/billing-and-usage",
+    "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/billing-faq-for-credit-based-plans"
+   ],
+   "Cloudflare": [
+    "https://developers.cloudflare.com/workers/platform/pricing/index.md",
+    "https://workers.cloudflare.com/",
+    "https://www.cloudflare.com/plans/developer-platform/",
+    "https://developers.cloudflare.com/workers/platform/limits/index.md",
+    "https://developers.cloudflare.com/d1/platform/limits/index.md",
+    "https://developers.cloudflare.com/d1/reference/time-travel/index.md",
+    "https://developers.cloudflare.com/d1/platform/pricing/index.md"
+   ],
+   "Railway": [
+    "https://docs.railway.com/pricing/free-plan",
+    "https://docs.railway.com/deployments/serverless.md",
+    "https://docs.railway.com/volumes/backups.md",
+    "https://docs.railway.com/ai/agent-database-tools"
+   ],
+   "Fly.io": [
+    "https://docs.fly.io/about/free-plan.md",
+    "https://docs.fly.io/launch/autostop-autostart",
+    "https://docs.fly.io/about/pricing",
+    "https://docs.fly.io/postgres/developer-plan.md"
+   ],
+   "Koyeb": [
+    "https://www.koyeb.com/blog/koyeb-is-joining-mistral-ai-to-build-the-future-of-ai-infrastructure",
+    "https://www.koyeb.com/docs/run-and-scale/scale-to-zero",
+    "https://www.koyeb.com/docs/reference/instances",
+    "https://www.koyeb.com/docs/faqs/pricing",
+    "https://www.koyeb.com/docs/databases"
+   ],
+   "Northflank": [
+    "https://northflank.com/docs/v1/application/billing/pricing-on-northflank",
+    "https://northflank.com/pricing",
+    "https://northflank.com/legal/terms"
+   ],
+   "Heroku": [
+    "https://help.heroku.com/RSBRUH58/removal-of-heroku-free-product-plans-faq",
+    "https://devcenter.heroku.com/articles/account-verification",
+    "https://devcenter.heroku.com/articles/eco-dyno-hours",
+    "https://www.heroku.com/pricing"
+   ],
+   "Google Cloud": [
+    "https://docs.cloud.google.com/free/docs/free-cloud-features",
+    "https://docs.cloud.google.com/run/docs/about-instance-autoscaling",
+    "https://cloud.google.com/run/pricing",
+    "https://docs.cloud.google.com/run/docs/configuring/services/memory-limits",
+    "https://docs.cloud.google.com/docs/starter-tier",
+    "https://ai.google.dev/gemini-api/docs/aistudio-deploying.md.txt",
+    "https://docs.cloud.google.com/sql/docs/postgres/ai-assisted-coding-and-cloud-sql",
+    "https://cloud.google.com/terms/starter-tier-additional-terms-of-service"
+   ],
+   "Supabase": [
+    "https://supabase.com/docs/guides/platform/billing-on-supabase.md",
+    "https://supabase.com/docs/guides/platform/free-project-pausing.md",
+    "https://supabase.com/pricing",
+    "https://supabase.com/docs/guides/functions/limits",
+    "https://supabase.com/docs/guides/platform/billing-faq.md"
+   ],
+   "Neon": [
+    "https://neon.com/pricing",
+    "https://neon.com/docs/introduction/scale-to-zero.md",
+    "https://neon.com/docs/introduction/plans.md"
+   ],
+   "Prisma": [
+    "https://www.prisma.io/pricing",
+    "https://www.prisma.io/docs/compute/faq"
+   ],
+   "Zerops": [
+    "https://docs.zerops.io/billing/pricing",
+    "https://zerops.io/",
+    "https://docs.zerops.io/billing/overview"
+   ],
+   "Hostim.dev": [
+    "https://hostim.dev/docs/legal/terms/",
+    "https://hostim.dev/pricing",
+    "https://hostim.dev/docs/billing/pricing-model/",
+    "https://hostim.dev/"
+   ],
+   "DigitalOcean App Platform": [
+    "https://docs.digitalocean.com/products/app-platform/details/pricing/",
+    "https://www.digitalocean.com/pricing/app-platform"
+   ]
+  },
+  "vercel-alternative-with-database": {
+   "Vercel": [
+    "https://vercel.com/docs/postgres.md",
+    "https://vercel.com/docs/marketplace-storage.md",
+    "https://vercel.com/docs/git.md",
+    "https://neon.com/docs/guides/vercel-managed-integration",
+    "https://neon.com/docs/postgres/backup-restore/history-window.md",
+    "https://vercel.com/legal/terms",
+    "https://vercel.com/pricing.md",
+    "https://vercel.com/marketplace/neon",
+    "https://vercel.com/docs/spend-management.md",
+    "https://vercel.com/docs/regions.md",
+    "https://vercel.com/docs/daemons.md"
+   ],
+   "Netlify": [
+    "https://docs.netlify.com/build/data-and-storage/netlify-database/",
+    "https://docs.netlify.com/build/data-and-storage/netlify-database/tooling",
+    "https://docs.netlify.com/deploy/deploy-types/deploy-previews",
+    "https://docs.netlify.com/build/data-and-storage/netlify-database/billing-and-usage",
+    "https://docs.netlify.com/build/data-and-storage/netlify-database/backup-and-recovery",
+    "https://www.netlify.com/pricing/",
+    "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans",
+    "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work",
+    "https://docs.netlify.com/build/functions/configuration",
+    "https://docs.netlify.com/build/data-and-storage/netlify-database/api",
+    "https://docs.netlify.com/build/server"
+   ],
+   "Railway": [
+    "https://docs.railway.com/databases/postgresql.md",
+    "https://docs.railway.com/databases.md",
+    "https://railway.com/guides/nextjs",
+    "https://docs.railway.com/deployments/github-autodeploys.md",
+    "https://docs.railway.com/environments.md",
+    "https://docs.railway.com/volumes/point-in-time-recovery",
+    "https://docs.railway.com/pricing/plans.md",
+    "https://docs.railway.com/pricing/cost-control.md",
+    "https://docs.railway.com/deployments/regions.md",
+    "https://docs.railway.com/ai/agent-database-tools"
+   ],
+   "Render": [
+    "https://render.com/docs/postgresql-backups.md",
+    "https://render.com/docs/postgresql-creating-connecting.md",
+    "https://render.com/docs/blueprint-spec.md",
+    "https://render.com/docs/deploys.md",
+    "https://render.com/docs/preview-environments.md",
+    "https://render.com/pricing",
+    "https://render.com/docs/free.md",
+    "https://render.com/docs/outbound-bandwidth.md",
+    "https://render.com/docs/build-pipeline.md",
+    "https://render.com/docs/regions.md"
+   ],
+   "Fly.io": [
+    "https://docs.fly.io/postgres",
+    "https://docs.fly.io/postgres/create-and-connect",
+    "https://docs.fly.io/launch/continuous-deployment-with-github-actions",
+    "https://docs.fly.io/blueprints/review-apps-guide",
+    "https://fly.io/pricing.md",
+    "https://docs.fly.io/postgres/developer-plan.md",
+    "https://docs.fly.io/about/billing.md",
+    "https://docs.fly.io/reference/regions"
+   ],
+   "DigitalOcean App Platform": [
+    "https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/",
+    "https://docs.digitalocean.com/products/app-platform/details/pricing/",
+    "https://docs.digitalocean.com/products/app-platform/how-to/deploy-from-monorepo/",
+    "https://raw.githubusercontent.com/digitalocean/app_action/main/README.md",
+    "https://docs.digitalocean.com/products/databases/postgresql/details/pricing/",
+    "https://docs.digitalocean.com/support/how-do-i-back-up-my-dev-database-on-app-platform/",
+    "https://www.digitalocean.com/pricing/managed-databases",
+    "https://docs.digitalocean.com/products/app-platform/details/availability/index.html.md"
+   ],
+   "Northflank": [
+    "https://northflank.com/docs/v1/application/databases-and-persistence/deploy-databases-on-northflank/deploy-postgresql-on-northflank.md",
+    "https://northflank.com/pricing",
+    "https://northflank.com/docs/v1/application/databases-and-persistence/connect-database-secrets-to-workloads",
+    "https://northflank.com/docs/v1/application/release/manage-ci-cd",
+    "https://northflank.com/docs/v1/application/release/pipeline/set-up-a-preview-environment.md",
+    "https://northflank.com/docs/v1/application/databases-and-persistence/backup-restore-and-import-data.md",
+    "https://northflank.com/docs/v1/application/billing/monitor-spending",
+    "https://northflank.com/docs/v1/application/billing/billing-thresholds.md",
+    "https://northflank.com/docs/v1/application/run/deploy-to-a-region.md"
+   ],
+   "Sevalla": [
+    "https://docs.sevalla.com/databases/overview.md",
+    "https://docs.sevalla.com/billing/pricing",
+    "https://docs.sevalla.com/databases/connect",
+    "https://docs.sevalla.com/applications/deployments.md",
+    "https://docs.sevalla.com/pipelines/preview-apps",
+    "https://docs.sevalla.com/databases/backups.md",
+    "https://sevalla.com/pricing/",
+    "https://docs.sevalla.com/billing/usage.md",
+    "https://docs.sevalla.com/platform/locations"
+   ],
+   "Prisma Compute": [
+    "https://www.prisma.io/docs/compute.md",
+    "https://www.prisma.io/docs/compute/pricing",
+    "https://www.prisma.io/docs/compute/environment-variables.md",
+    "https://www.prisma.io/docs/compute/deploy-on-push.md",
+    "https://www.prisma.io/docs/compute/limitations",
+    "https://www.prisma.io/docs/postgres/database/backups.md",
+    "https://www.prisma.io/pricing"
+   ],
+   "Cloudflare Workers": [
+    "https://developers.cloudflare.com/hyperdrive/planetscale/index.md",
+    "https://developers.cloudflare.com/changelog/post/2026-06-18-planetscale-databases-cloudflare-billing/index.md",
+    "https://developers.cloudflare.com/hyperdrive/index.md",
+    "https://developers.cloudflare.com/workers/previews/resources/index.md",
+    "https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/index.md",
+    "https://developers.cloudflare.com/workers/previews/index.md",
+    "https://planetscale.com/docs/postgres/backups.md",
+    "https://developers.cloudflare.com/workers/platform/pricing/index.md",
+    "https://planetscale.com/docs/postgres/pricing.md",
+    "https://developers.cloudflare.com/billing/manage/budget-alerts/index.md",
+    "https://developers.cloudflare.com/workers/configuration/placement/index.md"
+   ],
+   "Heroku": [
+    "https://devcenter.heroku.com/articles/heroku-postgresql",
+    "https://devcenter.heroku.com/articles/usage-and-billing",
+    "https://devcenter.heroku.com/articles/provisioning-heroku-postgres",
+    "https://devcenter.heroku.com/articles/github-integration.md",
+    "https://devcenter.heroku.com/articles/github-integration-review-apps.md",
+    "https://devcenter.heroku.com/articles/heroku-postgres-data-safety-and-continuous-protection",
+    "https://devcenter.heroku.com/articles/heroku-postgres-plans",
+    "https://www.heroku.com/pricing",
+    "https://www.heroku.com/blog/an-update-on-heroku/",
+    "https://devcenter.heroku.com/articles/regions"
+   ]
+  },
+  "host-nextjs-with-postgres": {
+   "Vercel": [
+    "https://vercel.com/docs/frameworks/full-stack/nextjs.md",
+    "https://vercel.com/docs/functions/runtimes/edge.md",
+    "https://vercel.com/docs/functions/limitations.md",
+    "https://neon.com/docs/guides/vercel-managed-integration",
+    "https://vercel.com/legal/terms",
+    "https://vercel.com/pricing.md",
+    "https://vercel.com/marketplace/neon"
+   ],
+   "Netlify": [
+    "https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview",
+    "https://docs.netlify.com/build/functions/configuration",
+    "https://docs.netlify.com/build/data-and-storage/netlify-database/migrations",
+    "https://www.netlify.com/pricing/",
+    "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans"
+   ],
+   "Railway": [
+    "https://railway.com/guides/nextjs",
+    "https://docs.railway.com/deployments/pre-deploy-command.md",
+    "https://docs.railway.com/pricing/plans.md"
+   ],
+   "Render": [
+    "https://render.com/docs/deploy-nextjs-app.md",
+    "https://render.com/docs/deploys.md",
+    "https://render.com/pricing",
+    "https://render.com/docs/free.md"
+   ],
+   "Fly.io": [
+    "https://docs.fly.io/js/frameworks/nextjs",
+    "https://docs.fly.io/reference/configuration",
+    "https://fly.io/pricing.md"
+   ],
+   "DigitalOcean App Platform": [
+    "https://docs.digitalocean.com/products/app-platform/reference/buildpacks/nodejs/",
+    "https://docs.digitalocean.com/products/app-platform/details/limits/",
+    "https://docs.digitalocean.com/products/app-platform/how-to/manage-jobs/",
+    "https://docs.digitalocean.com/products/app-platform/details/pricing/",
+    "https://docs.digitalocean.com/products/databases/postgresql/details/pricing/"
+   ],
+   "Prisma Compute": [
+    "https://www.prisma.io/docs/compute/limitations",
+    "https://www.prisma.io/docs/compute/pricing",
+    "https://www.prisma.io/pricing"
+   ],
+   "Cloudflare Workers": [
+    "https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/index.md",
+    "https://opennext.js.org/cloudflare",
+    "https://developers.cloudflare.com/workers/platform/limits/index.md",
+    "https://developers.cloudflare.com/workers/ci-cd/builds/configuration/index.md",
+    "https://developers.cloudflare.com/workers/platform/pricing/index.md",
+    "https://planetscale.com/docs/postgres/pricing.md"
+   ],
+   "Heroku": [
+    "https://devcenter.heroku.com/articles/request-timeout.md",
+    "https://devcenter.heroku.com/articles/slug-compiler.md",
+    "https://devcenter.heroku.com/articles/release-phase.md",
+    "https://www.heroku.com/pricing"
+   ],
+   "Next.js": [
+    "https://nextjs.org/docs/app/getting-started/deploying.md",
+    "https://nextjs.org/docs/app/guides/self-hosting",
+    "https://registry.npmjs.org/next/latest",
+    "https://nextjs.org/support-policy"
+   ],
+   "Cloudflare": [
+    "https://developers.cloudflare.com/workers/platform/limits/"
+   ]
+  },
+  "host-fastapi-with-postgres": {
+   "FastAPI": [
+    "https://fastapi.tiangolo.com/release-notes/",
+    "https://fastapi.tiangolo.com/deployment/server-workers/",
+    "https://fastapi.tiangolo.com/deployment/docker/",
+    "https://fastapi.tiangolo.com/advanced/behind-a-proxy/"
+   ],
+   "Render": [
+    "https://render.com/docs/deploy-fastapi.md",
+    "https://render.com/docs/web-services.md",
+    "https://render.com/docs/websocket.md",
+    "https://render.com/docs/deploys.md",
+    "https://render.com/docs/postgresql.md",
+    "https://render.com/docs/postgresql-backups.md",
+    "https://render.com/docs/free.md",
+    "https://render.com/docs/background-workers.md",
+    "https://render.com/docs/cronjobs.md",
+    "https://render.com/pricing",
+    "https://render.com/docs/render-vs-heroku-comparison"
+   ],
+   "Railway": [
+    "https://railway.com/guides/fastapi.md",
+    "https://docs.railway.com/services.md",
+    "https://docs.railway.com/networking/public-networking/specs-and-limits.md",
+    "https://docs.railway.com/deployments/pre-deploy-command.md",
+    "https://docs.railway.com/databases.md",
+    "https://docs.railway.com/volumes/point-in-time-recovery",
+    "https://docs.railway.com/volumes/backups.md",
+    "https://docs.railway.com/cron-jobs.md",
+    "https://docs.railway.com/pricing/plans.md",
+    "https://docs.railway.com/ai/agent-database-tools"
+   ],
+   "Fly.io": [
+    "https://docs.fly.io/python/frameworks/fastapi",
+    "https://docs.fly.io/networking/websockets",
+    "https://docs.fly.io/launch/autostop-autostart",
+    "https://docs.fly.io/reference/configuration",
+    "https://docs.fly.io/mpg",
+    "https://docs.fly.io/postgres/developer-plan.md",
+    "https://docs.fly.io/launch/processes",
+    "https://docs.fly.io/blueprints/task-scheduling",
+    "https://docs.fly.io/about/pricing"
+   ],
+   "Vercel": [
+    "https://vercel.com/docs/frameworks/backend/fastapi.md",
+    "https://vercel.com/docs/functions/limitations.md",
+    "https://vercel.com/docs/functions/websockets.md",
+    "https://vercel.com/docs/daemons.md",
+    "https://vercel.com/docs/queues.md",
+    "https://vercel.com/docs/functions/container-images",
+    "https://vercel.com/kb/guide/migrate-a-python-api-from-render-to-vercel",
+    "https://vercel.com/docs/postgres.md",
+    "https://neon.com/docs/introduction/restore-window.md",
+    "https://vercel.com/docs/cron-jobs.md",
+    "https://vercel.com/docs/cron-jobs/usage-and-pricing.md",
+    "https://vercel.com/pricing"
+   ],
+   "Google Cloud Run": [
+    "https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-fastapi-service",
+    "https://docs.cloud.google.com/docs/buildpacks/python",
+    "https://docs.cloud.google.com/run/docs/configuring/request-timeout",
+    "https://docs.cloud.google.com/run/docs/triggering/websockets",
+    "https://docs.cloud.google.com/run/docs/configuring/billing-settings",
+    "https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run",
+    "https://docs.cloud.google.com/sql/docs/postgres/editions-intro.md.txt",
+    "https://docs.cloud.google.com/run/docs/deploy-worker-pools",
+    "https://docs.cloud.google.com/run/docs/execute/jobs-on-schedule",
+    "https://cloud.google.com/run/pricing",
+    "https://cloud.google.com/sql/pricing"
+   ],
+   "DigitalOcean App Platform": [
+    "https://docs.digitalocean.com/products/app-platform/reference/buildpacks/python/",
+    "https://docs.digitalocean.com/products/app-platform/details/limits/",
+    "https://docs.digitalocean.com/products/app-platform/how-to/manage-jobs/",
+    "https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/",
+    "https://docs.digitalocean.com/products/databases/postgresql/details/limits/",
+    "https://docs.digitalocean.com/products/app-platform/llms.txt",
+    "https://docs.digitalocean.com/products/app-platform/details/pricing/",
+    "https://docs.digitalocean.com/products/databases/postgresql/details/pricing/"
+   ],
+   "Heroku": [
+    "https://devcenter.heroku.com/articles/python-support",
+    "https://devcenter.heroku.com/articles/request-timeout",
+    "https://devcenter.heroku.com/articles/websockets",
+    "https://devcenter.heroku.com/articles/slug-compiler",
+    "https://devcenter.heroku.com/articles/release-phase",
+    "https://devcenter.heroku.com/articles/heroku-postgres-plans",
+    "https://devcenter.heroku.com/articles/heroku-postgres-data-safety-and-continuous-protection",
+    "https://devcenter.heroku.com/articles/background-jobs-queueing",
+    "https://devcenter.heroku.com/articles/scheduler",
+    "https://www.heroku.com/pricing",
+    "https://www.heroku.com/blog/an-update-on-heroku/"
+   ],
+   "Koyeb": [
+    "https://www.koyeb.com/docs/deploy/fastapi",
+    "https://www.koyeb.com/docs/reference/services",
+    "https://www.koyeb.com/docs/databases",
+    "https://www.koyeb.com/tutorials/deploy-a-cron-job-with-supercronic-twilio-and-openai-gpt-oss-20b",
+    "https://www.koyeb.com/docs/reference/instances",
+    "https://www.koyeb.com/blog/koyeb-is-joining-mistral-ai-to-build-the-future-of-ai-infrastructure",
+    "https://www.koyeb.com/pricing",
+    "https://www.koyeb.com/docs/reference/organizations",
+    "https://www.koyeb.com/docs/faqs/pricing"
+   ]
+  },
+  "zeabur-alternatives": {
+   "Zeabur": [
+    "https://zeabur.com/blogs/migration-refunds-and-security-claims",
+    "https://zeabur.com/blogs/zeabur-is-shutting-down",
+    "https://zeabur.com/blogs/migrate-to-zeabur-oss",
+    "https://zeabur.com/blogs/migrate-from-zeabur",
+    "https://zeabur.com/blogs/october-2026-security-incident-follow-up",
+    "https://zeabur.com/pricing"
+   ],
+   "Railway": [
+    "https://docs.railway.com/deployments/regions.md",
+    "https://docs.railway.com/templates/deploy.md",
+    "https://docs.railway.com/builds/dockerfiles.md",
+    "https://railway.com/guides/docker-compose.md",
+    "https://docs.railway.com/databases.md",
+    "https://docs.railway.com/pricing/plans.md"
+   ],
+   "Render": [
+    "https://render.com/docs/regions.md",
+    "https://render.com/docs/deploy-to-render.md",
+    "https://render.com/docs/key-value.md",
+    "https://render.com/docs/llms.txt",
+    "https://render.com/pricing"
+   ],
+   "Fly.io": [
+    "https://docs.fly.io/reference/regions",
+    "https://docs.fly.io/machines/guides-examples/multi-container-machines",
+    "https://docs.fly.io/mpg",
+    "https://docs.fly.io/upstash/redis",
+    "https://docs.fly.io/app-guides/mysql-on-fly",
+    "https://docs.fly.io/about/pricing"
+   ],
+   "Northflank": [
+    "https://northflank.com/docs/v1/application/run/deploy-to-a-region",
+    "https://northflank.com/stacks",
+    "https://northflank.com/docs/v1/application/databases-and-persistence/stateful-workloads-on-northflank",
+    "https://northflank.com/pricing"
+   ],
+   "Koyeb": [
+    "https://www.koyeb.com/docs/reference/regions",
+    "https://www.koyeb.com/deploy",
+    "https://www.koyeb.com/tutorials/deploy-apps-using-docker-compose-on-koyeb",
+    "https://www.koyeb.com/docs/databases",
+    "https://www.koyeb.com/pricing"
+   ],
+   "Sevalla": [
+    "https://docs.sevalla.com/platform/locations",
+    "https://docs.sevalla.com/databases/overview.md",
+    "https://docs.sevalla.com/billing/pricing",
+    "https://docs.sevalla.com/ai-agents/overview"
+   ],
+   "DigitalOcean App Platform": [
+    "https://docs.digitalocean.com/products/app-platform/details/availability/index.html.md",
+    "https://docs.digitalocean.com/platform/regional-availability/index.html.md",
+    "https://docs.digitalocean.com/products/app-platform/how-to/add-deploy-do-button/",
+    "https://docs.digitalocean.com/products/databases/",
+    "https://docs.digitalocean.com/products/app-platform/details/pricing/"
+   ],
+   "Coolify": [
+    "https://coolify.io/pricing",
+    "https://coolify.io/docs/llms.txt",
+    "https://coolify.io/docs/applications/builds/docker-compose"
+   ],
+   "Dokploy": [
+    "https://dokploy.com/pricing",
+    "https://dokploy.com/",
+    "https://dokploy.com/llms.txt",
+    "https://docs.dokploy.com/docs/core/docker-compose",
+    "https://docs.dokploy.com/docs/core/databases"
+   ]
+  },
+  "hosting-for-ai-agents": {
+   "Vercel": [
+    "https://vercel.com/docs/agent-resources/vercel-mcp",
+    "https://vercel.com/changelog/vercels-mcp",
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools/deployments",
+    "https://vercel.com/changelog/vercel-mcp-can-now-deploy-code",
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools/observability",
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools/rolling-releases",
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools/environment-variables",
+    "https://vercel.com/docs/agent-resources/vercel-mcp/tools/projects",
+    "https://vercel.com/docs/deployments/deploy-without-logging-in",
+    "https://vercel.com/changelog/deploy-without-an-account-using-vercel-cli",
+    "https://vercel.com/docs/drop",
+    "https://vercel.com/docs/deployments/claim-deployments",
+    "https://vercel.com/docs/spend-management.md"
+   ],
+   "Netlify": [
+    "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/#mcp-server-support",
+    "https://github.com/netlify/netlify-mcp",
+    "https://github.com/netlify/netlify-mcp/blob/main/src/tools/deploy-tools/deploy-site.ts",
+    "https://github.com/netlify/netlify-mcp/blob/main/src/tools/observability-tools/index.ts",
+    "https://github.com/netlify/netlify-mcp/blob/main/src/tools/extension-tools/initialize-database.ts",
+    "https://github.com/netlify/netlify-mcp/blob/main/src/tools/project-tools/manage-project-env-vars.ts",
+    "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli#anonymous-deploys",
+    "https://cli.netlify.com/commands/deploy/",
+    "https://cli.netlify.com/commands/claim/",
+    "https://docs.netlify.com/deploy/create-deploys",
+    "https://www.netlify.com/blog/thirteen-years-of-netlify-drop",
+    "https://cli.netlify.com/commands/logs/"
+   ],
+   "Railway": [
+    "https://docs.railway.com/ai/mcp-server",
+    "https://railway.com/changelog/2026-04-17-remote-mcp",
+    "https://github.com/railwayapp/cli/blob/master/src/commands/mcp/handler.rs",
+    "https://docs.railway.com/observability/railql",
+    "https://docs.railway.com/ai/railway-agent",
+    "https://docs.railway.com/ai/agent-database-tools",
+    "https://docs.railway.com/pricing/free-plan",
+    "https://railway.com/free-vm",
+    "https://blog.railway.com/p/deploy-without-account",
+    "https://railway.com/changelog/2026-08-20-railway-anon",
+    "https://docs.railway.com/pricing/cost-control.md"
+   ],
+   "Cloudflare": [
+    "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+    "https://github.com/cloudflare/mcp",
+    "https://github.com/cloudflare/api-schemas/blob/main/openapi.json",
+    "https://developers.cloudflare.com/workers/platform/claim-deployments/",
+    "https://www.cloudflare.com/drop/",
+    "https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/"
+   ],
+   "Render": [
+    "https://render.com/changelog/render-mcp-server-is-now-generally-available",
+    "https://render.com/docs/mcp-server",
+    "https://github.com/render-oss/render-mcp-server",
+    "https://github.com/render-oss/render-mcp-server/blob/main/pkg/logs/tools.go",
+    "https://render.com/docs/llms-full.txt",
+    "https://render.com/docs/rollbacks"
+   ],
+   "Fly.io": [
+    "https://mcp.fly.io/guide.md",
+    "https://fly.io/agents.md"
+   ],
+   "Heroku": [
+    "https://devcenter.heroku.com/articles/heroku-remote-mcp-server",
+    "https://devcenter.heroku.com/changelog-items/3302",
+    "https://devcenter.heroku.com/articles/heroku-mcp-server",
+    "https://github.com/heroku/heroku-mcp-server",
+    "https://github.com/heroku/heroku-mcp-server/blob/main/src/tools/deploy-to-heroku.ts",
+    "https://devcenter.heroku.com/articles/getting-started-with-nodejs",
+    "https://devcenter.heroku.com/articles/releases"
+   ]
+  },
+  "hosting-for-solo-developers": {
+   "Render": [
+    "https://render.com/pricing",
+    "https://render.com/docs/postgresql-backups.md",
+    "https://render.com/docs/outbound-bandwidth.md",
+    "https://render.com/docs/free.md"
+   ],
+   "Heroku": [
+    "https://www.heroku.com/pricing",
+    "https://devcenter.heroku.com/articles/heroku-postgres-plans",
+    "https://devcenter.heroku.com/articles/usage-and-billing"
+   ],
+   "DigitalOcean App Platform": [
+    "https://docs.digitalocean.com/products/app-platform/details/pricing/",
+    "https://docs.digitalocean.com/products/databases/postgresql/details/pricing/"
+   ],
+   "Railway": [
+    "https://docs.railway.com/pricing/plans.md",
+    "https://docs.railway.com/pricing/cost-control.md",
+    "https://docs.railway.com/volumes/point-in-time-recovery",
+    "https://docs.railway.com/ai/agent-database-tools"
+   ],
+   "Vercel": [
+    "https://vercel.com/legal/terms"
+   ],
+   "Sliplane": [
+    "https://sliplane.io/pricing"
+   ],
+   "Pethost": [
+    "https://pethost.dev/"
+   ],
+   "Coolify": [
+    "https://coolify.io/pricing"
+   ],
+   "Nodion": [
+    "https://www.nodion.com/en/pricing/"
+   ]
+  },
+  "hosting-for-users-in-europe": {
+   "Vercel": [
+    "https://vercel.com/docs/regions.md",
+    "https://vercel.com/docs/functions/configuring-functions/region.md",
+    "https://vercel.com/docs/marketplace-storage.md"
+   ],
+   "Railway": [
+    "https://docs.railway.com/deployments/regions.md"
+   ],
+   "Render": [
+    "https://render.com/docs/regions.md",
+    "https://render.com/docs/blueprint-spec.md",
+    "https://render.com/docs/postgresql-backups.md"
+   ],
+   "Fly.io": [
+    "https://docs.fly.io/reference/regions",
+    "https://docs.fly.io/python/frameworks/fastapi"
+   ],
+   "DigitalOcean": [
+    "https://docs.digitalocean.com/platform/regional-availability/index.html.md",
+    "https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/"
+   ],
+   "Cloudflare": [
+    "https://developers.cloudflare.com/d1/configuration/data-location/index.md",
+    "https://developers.cloudflare.com/workers/configuration/placement/index.md",
+    "https://developers.cloudflare.com/data-localization/how-to/workers/index.md",
+    "https://developers.cloudflare.com/d1/reference/time-travel/index.md"
+   ],
+   "AWS": [
+    "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.md",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.md",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.md"
+   ],
+   "Google Cloud": [
+    "https://docs.cloud.google.com/run/docs/locations",
+    "https://docs.cloud.google.com/sql/docs/postgres/region-availability-overview",
+    "https://docs.cloud.google.com/sql/docs/postgres/backup-recovery/backup-options.md.txt"
+   ],
+   "Supabase": [
+    "https://supabase.com/docs/guides/platform/regions",
+    "https://supabase.com/docs/guides/platform/backups"
+   ],
+   "Neon": [
+    "https://neon.com/docs/introduction/regions.md"
+   ],
+   "EU law": [
+    "https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_3_2018_territorial_scope_after_public_consultation_en_1.pdf",
+    "https://www.edpb.europa.eu/sme-data-protection-guide/data-controller-data-processor_en",
+    "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en",
+    "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/eu-us-data-transfers_en"
    ]
   }
  },
@@ -1028,6 +1713,282 @@
   "https://supabase.com/docs/guides/platform/manage-your-usage/point-in-time-recovery": "20261229164509",
   "https://www.ubicloud.com/use-cases/postgresql": "20261108235132",
   "https://developer.upsun.com/docs/manage-resources/adjust-resources.md": "20261230174545",
-  "https://docs.zerops.io/features/backup": "20261230174612"
+  "https://docs.zerops.io/features/backup": "20261230174612",
+  "https://cloud.google.com/run/pricing": "20261223203006",
+  "https://cloud.google.com/sql/pricing": "20261223114902",
+  "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/eu-us-data-transfers_en": "20261222034109",
+  "https://coolify.io/docs/applications/builds/docker-compose": "20261211105726",
+  "https://coolify.io/docs/llms.txt": "20260608044526",
+  "https://coolify.io/pricing": "20261222215416",
+  "https://cloud.google.com/terms/starter-tier-additional-terms-of-service": "20261219103625",
+  "https://ai.google.dev/gemini-api/docs/aistudio-deploying.md.txt": "20260617085845",
+  "https://devcenter.heroku.com/articles/eco-dyno-hours": "20261222211007",
+  "https://devcenter.heroku.com/articles/account-verification": "20260824000030",
+  "https://devcenter.heroku.com/articles/background-jobs-queueing": "20261211145535",
+  "https://devcenter.heroku.com/articles/heroku-postgres-data-safety-and-continuous-protection": "20260708053727",
+  "https://devcenter.heroku.com/articles/github-integration-review-apps.md": "20261231125232",
+  "https://devcenter.heroku.com/articles/heroku-postgres-version-support": "20260517083904",
+  "https://devcenter.heroku.com/articles/github-integration.md": "20261231125232",
+  "https://devcenter.heroku.com/articles/python-support": "20260924134756",
+  "https://devcenter.heroku.com/articles/release-phase": "20261209014526",
+  "https://devcenter.heroku.com/articles/request-timeout": "20261221192009",
+  "https://devcenter.heroku.com/articles/slug-compiler": "20261104111344",
+  "https://devcenter.heroku.com/articles/stack": "20261125095632",
+  "https://devcenter.heroku.com/articles/release-phase.md": "20261231125324",
+  "https://devcenter.heroku.com/articles/websockets": "20260615015303",
+  "https://devcenter.heroku.com/articles/request-timeout.md": "20261231125325",
+  "https://devcenter.heroku.com/articles/slug-compiler.md": "20261231125325",
+  "https://developers.cloudflare.com/billing/manage/budget-alerts/index.md": "20261016043139",
+  "https://developers.cloudflare.com/changelog/post/2026-06-18-planetscale-databases-cloudflare-billing/index.md": "20261006074945",
+  "https://developers.cloudflare.com/d1/platform/limits/index.md": "20261108053052",
+  "https://developers.cloudflare.com/d1/configuration/data-location/index.md": "20261006010545",
+  "https://developers.cloudflare.com/d1/platform/pricing/index.md": "20261108055255",
+  "https://developers.cloudflare.com/d1/reference/time-travel/index.md": "20261006012723",
+  "https://developers.cloudflare.com/data-localization/how-to/workers/index.md": "20261006074716",
+  "https://developers.cloudflare.com/hyperdrive/index.md": "20261224070237",
+  "https://developers.cloudflare.com/hyperdrive/planetscale/index.md": "20261207084725",
+  "https://developers.cloudflare.com/workers/ci-cd/builds/configuration/index.md": "20261006013426",
+  "https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/index.md": "20261006013342",
+  "https://developers.cloudflare.com/workers/configuration/placement/index.md": "20261006013619",
+  "https://developers.cloudflare.com/workers/platform/limits/index.md": "20261126031441",
+  "https://developers.cloudflare.com/workers/platform/pricing/index.md": "20261006013414",
+  "https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/index.md": "20261006013710",
+  "https://developers.cloudflare.com/workers/previews/index.md": "20261006010657",
+  "https://developers.cloudflare.com/workers/previews/resources/index.md": "20261006013412",
+  "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.md": "20260705135341",
+  "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.md": "20260705140422",
+  "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.md": "20261014075801",
+  "https://docs.cloud.google.com/docs/starter-tier": "20261120212830",
+  "https://docs.cloud.google.com/free/docs/free-cloud-features": "20261224034753",
+  "https://docs.cloud.google.com/run/docs/about-instance-autoscaling": "20261208185132",
+  "https://docs.cloud.google.com/run/docs/configuring/billing-settings": "20261205030840",
+  "https://docs.cloud.google.com/run/docs/configuring/request-timeout": "20261205131050",
+  "https://docs.cloud.google.com/run/docs/configuring/services/memory-limits": "20261209075950",
+  "https://docs.cloud.google.com/run/docs/deploy-worker-pools": "20261119105820",
+  "https://docs.cloud.google.com/run/docs/execute/jobs-on-schedule": "20261221150447",
+  "https://docs.cloud.google.com/run/docs/locations": "20261113204534",
+  "https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-fastapi-service": "20261112061747",
+  "https://docs.cloud.google.com/run/docs/triggering/websockets": "20261221150447",
+  "https://docs.cloud.google.com/sql/docs/postgres/ai-assisted-coding-and-cloud-sql": "20261204112227",
+  "https://docs.cloud.google.com/sql/docs/postgres/backup-recovery/backup-options.md.txt": "20261231125422",
+  "https://docs.cloud.google.com/sql/docs/postgres/region-availability-overview": "20261117164834",
+  "https://docs.digitalocean.com/platform/regional-availability/index.html.md": "20261028164847",
+  "https://docs.cloud.google.com/sql/docs/postgres/editions-intro.md.txt": "20261231125424",
+  "https://docs.digitalocean.com/products/app-platform/getting-started/migrate-from-heroku/": "20260624182555",
+  "https://docs.digitalocean.com/products/app-platform/llms.txt": "20260613125257",
+  "https://docs.dokploy.com/docs/core/databases": "20261208155510",
+  "https://docs.dokploy.com/docs/core/docker-compose": "20261029050125",
+  "https://docs.fly.io/about/billing.md": "20261127111354",
+  "https://docs.fly.io/about/free-plan.md": "20261216050724",
+  "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits": "20261216061637",
+  "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages": "20261213162136",
+  "https://docs.railway.com/builds/dockerfiles.md": "20260428025321",
+  "https://docs.railway.com/cron-jobs.md": "20260428025107",
+  "https://docs.railway.com/databases.md": "20260428030139",
+  "https://docs.railway.com/databases/postgresql.md": "20260428025101",
+  "https://docs.railway.com/deployments/pre-deploy-command.md": "20260428025453",
+  "https://docs.railway.com/deployments/regions.md": "20260428025142",
+  "https://docs.railway.com/deployments/github-autodeploys.md": "20260428025452",
+  "https://docs.railway.com/deployments/serverless.md": "20261127111319",
+  "https://docs.railway.com/environments.md": "20260428025217",
+  "https://docs.railway.com/pricing/cost-control.md": "20261127111319",
+  "https://docs.railway.com/templates/deploy.md": "20260428025121",
+  "https://docs.railway.com/services.md": "20260428025442",
+  "https://docs.railway.com/networking/public-networking/specs-and-limits.md": "20260428025459",
+  "https://docs.sevalla.com/applications/deployments.md": "20260713001405",
+  "https://docs.sevalla.com/billing/usage.md": "20260713001511",
+  "https://docs.sevalla.com/databases/backups.md": "20260713002649",
+  "https://docs.sevalla.com/databases/overview.md": "20260713001323",
+  "https://docs.sliplane.io/databases/backups": "20261230174504",
+  "https://docs.railway.com/volumes/backups.md": "20260428030452",
+  "https://dokploy.com/": "20261228002936",
+  "https://fastapi.tiangolo.com/advanced/behind-a-proxy/": "20261210222752",
+  "https://dokploy.com/llms.txt": "20261009053718",
+  "https://fastapi.tiangolo.com/deployment/server-workers/": "20261203131357",
+  "https://fastapi.tiangolo.com/release-notes/": "20261207192744",
+  "https://fastapi.tiangolo.com/deployment/docker/": "20261210222744",
+  "https://docs.digitalocean.com/products/app-platform/details/availability/index.html.md": "20261231125544",
+  "https://github.com/northflank/skills/blob/master/skills/northflank/SKILL.md": "20261224020244",
+  "https://help.heroku.com/RSBRUH58/removal-of-heroku-free-product-plans-faq": "20261221161405",
+  "https://help.pikapods.com/manage/backup": "20261212180425",
+  "https://hostim.dev/": "20261114105537",
+  "https://fly.io/changelog/managed-postgres-point-in-time-restore/": "20261231125538",
+  "https://neon.com/docs/introduction/regions.md": "20261231125601",
+  "https://neon.com/docs/introduction/restore-window.md": "20261231125609",
+  "https://github.com/openpouch/openpouch": "20261231125554",
+  "https://neon.com/docs/introduction/scale-to-zero.md": "20260815134739",
+  "https://neon.com/docs/postgres/backup-restore/history-window.md": "20261231125609",
+  "https://nextjs.org/docs/app/getting-started/deploying.md": "20261231125617",
+  "https://nextjs.org/support-policy": "20261217151952",
+  "https://northflank.com/docs/v1/application/billing/billing-thresholds.md": "20260412092601",
+  "https://northflank.com/docs/v1/application/billing/pricing-on-northflank": "20260829214203",
+  "https://github.com/CleverCloud/mcp-simple-server/blob/main/src/catalog/command-catalog.json": "20261231125640",
+  "https://northflank.com/docs/v1/application/databases-and-persistence/deploy-databases-on-northflank/deploy-postgresql-on-northflank.md": "20260817201704",
+  "https://northflank.com/docs/v1/application/databases-and-persistence/stateful-workloads-on-northflank": "20261031225747",
+  "https://northflank.com/docs/v1/application/release/pipeline/set-up-a-preview-environment.md": "20261231125705",
+  "https://northflank.com/docs/v1/application/run/deploy-to-a-region": "20251130171644",
+  "https://northflank.com/legal/terms": "20261202103530",
+  "https://northflank.com/stacks": "20261031160802",
+  "https://opennext.js.org/cloudflare": "20261221142022",
+  "https://pethost.dev/docs/api/": "20261224010614",
+  "https://pethost.dev/postgres/": "20261224020413",
+  "https://planetscale.com/docs/postgres/backups.md": "20260521201252",
+  "https://planetscale.com/docs/postgres/pricing.md": "20260814132405",
+  "https://ploi.cloud/documentation/managed-databases/backups": "20260413194730",
+  "https://railway.com/guides/docker-compose.md": "20261231125718",
+  "https://railway.com/guides/fastapi.md": "20261231125718",
+  "https://registry.npmjs.org/next/latest": "20260814212700",
+  "https://render.com/docs/background-workers.md": "20261224020505",
+  "https://render.com/docs/blueprint-spec.md": "20261112001115",
+  "https://render.com/docs/build-pipeline.md": "20261107190030",
+  "https://render.com/docs/cronjobs.md": "20261208075753",
+  "https://render.com/docs/deploy-fastapi.md": "20260826172857",
+  "https://render.com/docs/deploy-to-render.md": "20250917171656",
+  "https://render.com/docs/deploy-nextjs-app.md": "20261120220314",
+  "https://render.com/docs/deploys.md": "20261207173909",
+  "https://render.com/docs/key-value.md": "20261106025158",
+  "https://render.com/docs/free.md": "20261222211723",
+  "https://render.com/docs/llms.txt": "20260715111014",
+  "https://render.com/docs/outbound-bandwidth.md": "20261026000156",
+  "https://render.com/docs/postgresql-backups.md": "20261222211802",
+  "https://render.com/docs/postgresql.md": "20261208131428",
+  "https://render.com/docs/postgresql-creating-connecting.md": "20261222211841",
+  "https://render.com/docs/regions.md": "20261215232751",
+  "https://render.com/docs/web-services.md": "20261118103808",
+  "https://render.com/docs/preview-environments.md": "20261213101728",
+  "https://render.com/docs/websocket.md": "20261205150709",
+  "https://sevalla.com/pricing/": "20261123053929",
+  "https://supabase.com/docs/guides/platform/billing-on-supabase.md": "20261231125812",
+  "https://supabase.com/docs/guides/platform/free-project-pausing.md": "20261231125819",
+  "https://vercel.com/docs/cron-jobs.md": "20261029063840",
+  "https://vercel.com/docs/cron-jobs/usage-and-pricing.md": "20261029065628",
+  "https://vercel.com/docs/daemons.md": "20261029033547",
+  "https://vercel.com/docs/frameworks/full-stack/nextjs.md": "20261029035742",
+  "https://vercel.com/docs/frameworks/backend/fastapi.md": "20261029010515",
+  "https://vercel.com/docs/functions/configuring-functions/region.md": "20261029090621",
+  "https://vercel.com/docs/functions/limitations.md": "20261029023155",
+  "https://vercel.com/docs/functions/runtimes.md": "20261029075711",
+  "https://vercel.com/docs/functions/runtimes/edge.md": "20261029030618",
+  "https://vercel.com/docs/functions/websockets.md": "20261029045901",
+  "https://vercel.com/docs/git.md": "20261029083932",
+  "https://vercel.com/docs/limits/fair-use-guidelines.md": "20261029054620",
+  "https://vercel.com/docs/marketplace-storage.md": "20261029085917",
+  "https://vercel.com/docs/plans/hobby.md": "20261029043953",
+  "https://vercel.com/docs/postgres.md": "20261029034314",
+  "https://vercel.com/docs/queues.md": "20261029073506",
+  "https://vercel.com/docs/regions.md": "20261029063226",
+  "https://vercel.com/docs/spend-management.md": "20261029061833",
+  "https://vercel.com/kb/guide/migrate-a-python-api-from-render-to-vercel": "20261028221748",
+  "https://vercel.com/legal/terms": "20261229164357",
+  "https://vercel.com/marketplace/neon": "20261221183805",
+  "https://vercel.com/pricing.md": "20261029010357",
+  "https://workers.cloudflare.com/": "20260519053042",
+  "https://www.clever.cloud/developers/doc/ai-llms/": "20261224010609",
+  "https://www.cloudflare.com/plans/developer-platform/": "20261215102910",
+  "https://www.digitalocean.com/pricing/app-platform": "20261215103015",
+  "https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_3_2018_territorial_scope_after_public_consultation_en_1.pdf": "20260613130127",
+  "https://www.edpb.europa.eu/sme-data-protection-guide/data-controller-data-processor_en": "20260515201615",
+  "https://www.heroku.com/pricing": "20261224015056",
+  "https://www.koyeb.com/blog/koyeb-is-joining-mistral-ai-to-build-the-future-of-ai-infrastructure": "20261224020324",
+  "https://www.koyeb.com/deploy": "20261218144429",
+  "https://www.koyeb.com/docs/databases": "20260721010036",
+  "https://www.koyeb.com/docs/deploy/fastapi": "20261221053804",
+  "https://www.koyeb.com/docs/faqs/pricing": "20261207030932",
+  "https://www.koyeb.com/docs/reference/instances": "20261207065048",
+  "https://www.koyeb.com/docs/reference/organizations": "20261220202110",
+  "https://www.koyeb.com/docs/reference/regions": "20260710025437",
+  "https://www.koyeb.com/docs/reference/services": "20261030082700",
+  "https://www.koyeb.com/docs/run-and-scale/scale-to-zero": "20261129094125",
+  "https://www.koyeb.com/pricing": "20261222022916",
+  "https://www.koyeb.com/tutorials/deploy-a-cron-job-with-supercronic-twilio-and-openai-gpt-oss-20b": "20260715141717",
+  "https://www.koyeb.com/tutorials/deploy-apps-using-docker-compose-on-koyeb": "20261116111718",
+  "https://www.netlify.com/pricing/": "20261230211855",
+  "https://www.prisma.io/docs/compute.md": "20261027180928",
+  "https://supabase.com/docs/guides/platform/billing-faq.md": "20261231125929",
+  "https://www.prisma.io/pricing": "20261224060405",
+  "https://www.prisma.io/docs/postgres/database/backups.md": "20261231130024",
+  "https://www.prisma.io/docs/compute/environment-variables.md": "20261231130033",
+  "https://zeabur.com/blogs/migrate-from-zeabur": "20261206204329",
+  "https://zeabur.com/blogs/migrate-to-zeabur-oss": "20261206014629",
+  "https://zeabur.com/blogs/migration-refunds-and-security-claims": "20261231000201",
+  "https://zeabur.com/blogs/october-2026-security-incident-follow-up": "20261204102700",
+  "https://zeabur.com/blogs/zeabur-is-shutting-down": "20261204050317",
+  "https://zeabur.com/pricing": "20261211170720",
+  "https://zerops.io/": "20261220194107",
+  "https://www.prisma.io/docs/compute/deploy-on-push.md": "20261231130032",
+  "https://www.scaleway.com/en/docs/serverless-containers/faq.md": "20261231130145",
+  "https://cli.netlify.com/commands/logs/": "20260718082350",
+  "https://devcenter.heroku.com/articles/provisioning-heroku-postgres": "20260818043218",
+  "https://devcenter.heroku.com/articles/heroku-postgresql": "20261122000059",
+  "https://devcenter.heroku.com/articles/releases": "20260810070230",
+  "https://devcenter.heroku.com/articles/regions": "20261222211253",
+  "https://devcenter.heroku.com/articles/usage-and-billing": "20261222211331",
+  "https://developers.cloudflare.com/workers/platform/limits/": "20261222194737",
+  "https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/": "20261217174733",
+  "https://docs.cloud.google.com/docs/buildpacks/python": "20261009072722",
+  "https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run": "20261223095702",
+  "https://docs.digitalocean.com/products/app-platform/how-to/add-deploy-do-button/": "20260710135245",
+  "https://docs.digitalocean.com/products/app-platform/how-to/deploy-from-monorepo/": "20260905175008",
+  "https://docs.digitalocean.com/products/app-platform/how-to/manage-databases/": "20261103100122",
+  "https://docs.digitalocean.com/products/app-platform/how-to/manage-jobs/": "20261103100121",
+  "https://docs.digitalocean.com/products/app-platform/reference/buildpacks/nodejs/": "20261105090514",
+  "https://docs.digitalocean.com/products/databases/": "20261203210839",
+  "https://docs.digitalocean.com/products/app-platform/reference/buildpacks/python/": "20260701162347",
+  "https://docs.digitalocean.com/products/databases/postgresql/details/limits/": "20261203121206",
+  "https://docs.digitalocean.com/support/how-do-i-back-up-my-dev-database-on-app-platform/": "20260814224012",
+  "https://docs.fly.io/blueprints/review-apps-guide": "20261102182320",
+  "https://docs.fly.io/blueprints/task-scheduling": "20261108033659",
+  "https://docs.fly.io/launch/autostop-autostart": "20261129094219",
+  "https://docs.fly.io/launch/continuous-deployment-with-github-actions": "20261014225219",
+  "https://docs.fly.io/launch/processes": "20261220203240",
+  "https://docs.fly.io/machines/guides-examples/multi-container-machines": "20261102182157",
+  "https://docs.fly.io/mpg": "20260924123647",
+  "https://docs.fly.io/networking/websockets": "20261124051542",
+  "https://docs.fly.io/postgres": "20261220202825",
+  "https://docs.fly.io/postgres/create-and-connect": "20261223164833",
+  "https://docs.fly.io/app-guides/mysql-on-fly": "20261231130234",
+  "https://docs.fly.io/reference/regions": "20261219152003",
+  "https://docs.fly.io/upstash/redis": "20261204114405",
+  "https://docs.netlify.com/build/data-and-storage/netlify-database/": "20261119121938",
+  "https://docs.netlify.com/build/data-and-storage/netlify-database/api": "20260914224437",
+  "https://docs.netlify.com/build/data-and-storage/netlify-database/backup-and-recovery": "20261119121949",
+  "https://docs.netlify.com/build/data-and-storage/netlify-database/billing-and-usage": "20260810133315",
+  "https://docs.netlify.com/build/data-and-storage/netlify-database/configure-sleep-on-inactivity": "20261119121949",
+  "https://docs.netlify.com/build/data-and-storage/netlify-database/migrations": "20261011025800",
+  "https://docs.netlify.com/build/data-and-storage/netlify-database/tooling": "20261119121949",
+  "https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview": "20261205123054",
+  "https://docs.netlify.com/build/functions/configuration": "20261229164017",
+  "https://docs.netlify.com/build/server": "20261215225008",
+  "https://docs.netlify.com/build/server/limits": "20261119121925",
+  "https://docs.netlify.com/deploy/deploy-types/deploy-previews": "20261228201243",
+  "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/billing-faq-for-credit-based-plans": "20261206155046",
+  "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans": "20261205123154",
+  "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work": "20261204065800",
+  "https://docs.sevalla.com/ai-agents/overview": "20261107053255",
+  "https://docs.sevalla.com/billing/pricing": "20261107053240",
+  "https://docs.sevalla.com/databases/connect": "20261107053306",
+  "https://docs.sevalla.com/pipelines/preview-apps": "20261126220420",
+  "https://docs.sevalla.com/platform/locations": "20261107053301",
+  "https://github.com/TryGhost/Ghost/blob/v6.85.1/clients/admin/src/settings/email/mailgun.tsx": "20261231130332",
+  "https://docs.zerops.io/billing/overview": "20261231130328",
+  "https://github.com/hostimdev/cli/blob/main/internal/mcp/tools_write.go": "20261231130404",
+  "https://neon.com/docs/guides/vercel-managed-integration": "20261029020435",
+  "https://nextjs.org/docs/app/guides/self-hosting": "20261226065328",
+  "https://northflank.com/docs/v1/application/billing/monitor-spending": "20260223010241",
+  "https://northflank.com/docs/v1/application/databases-and-persistence/connect-database-secrets-to-workloads": "20260312040809",
+  "https://northflank.com/docs/v1/application/release/manage-ci-cd": "20260811043248",
+  "https://github.com/TryGhost/Ghost/blob/v6.85.1/ghost/shared/mail/sender-policy.ts": "20261231130424",
+  "https://railway.com/guides/nextjs": "20261122173748",
+  "https://render.com/docs/rollbacks": "20261110195439",
+  "https://render.com/docs/render-vs-heroku-comparison": "20261205110928",
+  "https://supabase.com/docs/guides/functions/limits": "20261229164744",
+  "https://supabase.com/docs/guides/platform/regions": "20261229164533",
+  "https://vercel.com/docs/functions/container-images": "20260810044603",
+  "https://raw.githubusercontent.com/digitalocean/app_action/main/README.md": "20261231130443",
+  "https://wordpress.com/pricing/": "20261224103340",
+  "https://www.prisma.io/docs/compute/faq": "20261216082444",
+  "https://www.prisma.io/docs/compute/limitations": "20261121090223",
+  "https://www.prisma.io/docs/compute/pricing": "20261213111428",
+  "https://www.clever.cloud/developers/doc/deploy/services/mailpace/index.html.md": "20261231130453"
  }
 }

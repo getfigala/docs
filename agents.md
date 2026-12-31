@@ -127,7 +127,7 @@ WordPress, agency work). It runs nothing on your computer, so it deploys reposit
 | Claude Code | `/plugin install figala --marketplace getfigala/agent` |
 | OpenAI Codex | `codex plugin marketplace add getfigala/agent`, then `codex plugin add figala@figala` |
 | GitHub Copilot CLI | `copilot plugin install getfigala/agent` |
-| DeepSeek Harness (DSH) | `dsh plugin --profile web add github:getfigala/dsh-figala`; in DSH Desktop: **Plugins → Add plugin** |
+| DeepSeek Harness (DSH) | `dsh plugin --profile web add dsh-figala`; in DSH Desktop: **Plugins → Add plugin** |
 | any other agent | `npx skills add https://figala.dev` (skills for the CLI, which also deploys a local folder) |
 
 The [DSH plugin](https://github.com/getfigala/dsh-figala) has the skills for the CLI and the hosted server together, so it

@@ -9,7 +9,7 @@ Figala runs your Laravel app with FrankenPHP on servers in the EU, with a manage
 email. This guide was checked with a new Laravel 13 app on PHP 8.3 and Node 24 on 2026-12-24.
 
 The free plan runs one app with its own PostgreSQL without a card; the app sleeps after 15 minutes without requests and wakes on
-the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom domain, restore to any second of the last 14 days
+the next one. Pro is €12<!--ar--> a month per project: no sleep, a custom domain, restore to any minute of the last 14 days
 ([pricing](https://figala.dev/pricing.md)).
 
 ## Deploy

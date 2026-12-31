@@ -119,7 +119,7 @@ Keep the old app for a few days. To go back, point the record at the old address
 - **No virtual machine:** apps run as containers under gVisor. There is no `ssh` into the app; [one-off jobs](../cli.md#figala-job) run a command
   with the live version's image and variables.
 - **Only HTTP, WebSocket and SSE** come in from the internet: a raw TCP or UDP service cannot move.
-- **The database** has point-in-time restore on Pro: any second of the last 14 days.
+- **The database** has point-in-time restore on Pro: any minute of the last 14 days.
 
 ## Let us move it, and two months of credit
 
