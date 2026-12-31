@@ -143,7 +143,7 @@ be renewed there: ask for its transfer in the Zeabur dashboard before the shutdo
 - **The interface and the documentation are in English.** An agent can explain them in your language.
 - **A fixed price per project.** The free plan runs one web service, one cron job and a Postgres database without a card; the app sleeps after 15 minutes without requests.
   Pro is €12<!--ar--> a month for up to 3 services in 1 GB of memory, with the database in it and your own domain ([pricing](https://figala.dev/pricing.md)).
-- **Paid plans take a bank card.** There is no Alipay or WeChat Pay.
+- **Paid plans take a card:** Visa, Mastercard, American Express, UnionPay or JCB. There is no Alipay or WeChat Pay ([Paying for Figala](../payment.md)).
 - **Backups** run by themselves, and a paid database can be restored to any minute of the kept period ([Databases](../databases.md)).
 
 ## Let us move it

@@ -53,7 +53,7 @@ You pay the server and look after it: updates, backups and the day the disk is f
 ## Which one for what
 
 - **Most visitors in East or South-East Asia:** Railway, Render, Sevalla, Northflank or Fly.io have a region there. From Asia to Nuremberg every request
-  travels halfway around the world, so Figala is the wrong choice for a site that has to feel fast there. Its interface is English, and it takes bank cards, without Alipay or WeChat Pay.
+  travels halfway around the world, so Figala is the wrong choice for a site that has to feel fast there. Its interface is English, and it takes [cards](../payment.md), UnionPay among them, without Alipay or WeChat Pay.
 - **Visitors in Europe, or everywhere:** all of the above, and Figala.
 - **n8n and other ready-made tools:** Coolify lists more than 300 templates, Dokploy more than 700, and Railway has a marketplace. Figala has [n8n with Postgres](host-n8n-with-postgres.md) and 38 more.
   A tool with schedules must not sleep, so a free plan does not fit it.
